@@ -1,14 +1,14 @@
 ---
-title_meta: Chapter 1
-title: Intro to basics
+title_meta: 1. fejezet
+title: Bevezetés az alapokba
 description: >-
-  Take your first steps with R. In this chapter, you will learn how to use the
-  console as a calculator and how to assign variables. You will also get to know
-  the basic data types in R. Let's get started.
+  Tedd meg az első lépéseidet az R-ben! Ebben a fejezetben megtanulod, hogyan
+  használd a konzolt számológépként, és hogyan rendelj értéket változókhoz.
+  Megismered az R alapvető adattípusait is. Vágjunk bele!
 free_preview: true
 ---
 
-## How it works
+## Hogyan működik?
 
 ```yaml
 type: NormalExercise
@@ -18,18 +18,18 @@ skills:
   - 1
 ```
 
-In the editor, you should type R code to solve the exercises. When you submit your code, every line of code is interpreted and executed by R and you get a message whether or not your code was correct. The output of your R code is shown in the console.
+A szerkesztőbe kell beírnod az R-kódot, amivel megoldod a gyakorlatokat. Amikor beküldöd a kódot, az R minden sort értelmez és lefuttat, majd üzenetben megkapod, hogy helyes volt-e a megoldásod. Az R-kódod eredménye a konzolon jelenik meg.
 
-R makes use of the `#` sign to add comments, so that you and others can understand what the R code is about. Just like Twitter! Comments are not run as R code, so they will not influence your result. For example, <span translate="no">_Calculate 3 + 4_</span> in the editor is a comment.
+Az R a `#` jelet használja megjegyzések hozzáadásához, hogy te és mások is megértsétek, miről szól a kód – pontosan úgy, mint a Twitteren! A megjegyzéseket az R nem futtatja kódként, így nem befolyásolják az eredményt. Például a szerkesztőben a <span translate="no">_Calculate 3 + 4_</span> egy megjegyzés.
 
-You can also execute R commands straight in the console. This is a good way to experiment with R code, as your submission is not checked for correctness.
+R-parancsokat közvetlenül a konzolban is futtathatsz. Ez jó módja annak, hogy kísérletezz az R-kóddal, mivel itt a beküldésed helyességét nem ellenőrzi a rendszer.
 
 `@instructions`
-- In the editor there is already some sample code. Can you see which lines are actual R code and which are comments?
-- Add a line of code that calculates the sum of 6 and 12, and submit your code.
+- A szerkesztőben már található némi mintakód. Fel tudod ismerni, mely sorok valódi R-kód, és melyek megjegyzések?
+- Adj hozzá egy sornyi kódot, amely kiszámítja 6 és 12 összegét, majd küldd be a kódot.
 
 `@hint`
-Just add a line of R code that calculates the sum of 6 and 12, just like the example in the sample code!
+Csak adj hozzá egy sornyi R-kódot, amely kiszámítja 6 és 12 összegét, pontosan úgy, ahogy a mintakódban is látható!
 
 `@pre_exercise_code`
 ```{r}
@@ -57,14 +57,14 @@ Just add a line of R code that calculates the sum of 6 and 12, just like the exa
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("18", missing_msg = "Make sure to add `6 + 12` on a new line. Do not start the line with a `#`, otherwise your R code is not executed!")
+ex() %>% check_output_expr("18", missing_msg = "Ügyeljen arra, hogy új sorba írja be a `6 + 12` kódot. Ne kezdje a sort `#` jellel, különben az R kód nem kerül végrehajtásra!")
 
-success_msg("Awesome! See how the console shows the result of the R code you submitted? Now that you're familiar with the interface, let's get down to R business!")
+success_msg("Nagyszerű! Látja, hogyan jelenik meg a konzolban a beküldött R kód eredménye? Most, hogy már ismeri a felületet, vágjunk bele az R-be!")
 ```
 
 ---
 
-## Arithmetic with R
+## Műveletek R-ben
 
 ```yaml
 type: NormalExercise
@@ -74,30 +74,30 @@ skills:
   - 1
 ```
 
-In its most basic form, R can be used as a simple calculator. Consider the following arithmetic operators:
+Az R a legalapvetőbb formájában egyszerű számológépként is használható. Nézzük meg a következő aritmetikai operátorokat:
 
-- Addition: `+`
-- Subtraction: `-`
-- Multiplication: `*`
-- Division: `/`
-- Exponentiation: `^`
+- Összeadás: `+`
+- Kivonás: `-`
+- Szorzás: `*`
+- Osztás: `/`
+- Hatványozás: `^`
 - Modulo: `%%`
 
-The last two might need some explaining:
+Az utolsó kettő némi magyarázatra szorul:
 
-- The `^` operator raises the number to its left to the power of the number to its right: for example `3^2` is 9.
-- The modulo returns the remainder of the division of the number to the left by the number on its right, for example 5 modulo 3 or `5 %% 3` is 2.
+- A `^` operátor a tőle balra álló számot a jobbra álló szám hatványára emeli: például a `3^2` eredménye 9.
+- A modulo a tőle balra álló szám és a jobbra álló szám osztásának maradékát adja vissza: például 5 modulo 3, vagyis `5 %% 3` eredménye 2.
 
-With this knowledge, follow the instructions to complete the exercise.
+Ezekkel az ismeretekkel kövesd az útmutatót, és oldd meg a gyakorlatot!
 
 `@instructions`
-- Type `2^5` in the editor to calculate 2 to the power 5.
-- Type `28 %% 6` to calculate 28 modulo 6.
-- Submit the answer and have a look at the R output in the console.
-- Note how the `#` symbol is used to add comments on the R code.
+- Írd be a szerkesztőbe, hogy `2^5`, hogy kiszámítsd 2 ötödik hatványát.
+- Írd be, hogy `28 %% 6`, hogy kiszámítsd 28 modulo 6 értékét.
+- Küldd be a választ, és nézd meg az R kimenetét a konzolban!
+- Figyeld meg, hogyan használható a `#` szimbólum megjegyzések hozzáadására az R-kódhoz!
 
 `@hint`
-Another example of the modulo operator: `9 %% 2` equals `1`.
+Egy másik példa a modulo operátorra: `9 %% 2` eredménye `1`.
 
 `@pre_exercise_code`
 ```{r}
@@ -148,16 +148,16 @@ Another example of the modulo operator: `9 %% 2` equals `1`.
 
 `@sct`
 ```{r}
-msg = "Do not remove the other arithmetic examples!"
-ex() %>% check_output_expr("2^5", missing_msg = "The exponentiation example is not correct. Write `2 ^ 5` on a new line.")
+msg = "Ne távolítsa el a többi aritmetikai példát!"
+ex() %>% check_output_expr("2^5", missing_msg = "A hatványozási példa nem helyes. Írja be a `2 ^ 5` kifejezést egy új sorba.")
 
-ex() %>% check_output_expr("28 %% 6", missing_msg = "There seems to be an issue with the modulo example. Write `28 %% 6` on a new line.")
-success_msg("Great! Head over to the next exercise.")
+ex() %>% check_output_expr("28 %% 6", missing_msg = "Úgy tűnik, probléma van a modulo példával. Írja be a `28 %% 6` kifejezést egy új sorba.")
+success_msg("Nagyszerű! Lépjen tovább a következő gyakorlatra.")
 ```
 
 ---
 
-## Variable assignment
+## Értékadás változóknak
 
 ```yaml
 type: NormalExercise
@@ -167,21 +167,21 @@ skills:
   - 1
 ```
 
-A basic concept in (statistical) programming is called a **variable**. 
+A (statisztikai) programozás egyik alapfogalma a **változó**.
 
-A variable allows you to store a value (e.g. 4) or an object (e.g. a function description) in R. You can then later use this variable's name to easily access the value or the object that is stored within this variable. 
+Egy változó segítségével eltárolhatsz egy értéket (pl. 4) vagy egy objektumot (pl. egy függvény leírását) R-ben. Ezután a változó nevével könnyen hozzáférhetsz a benne tárolt értékhez vagy objektumhoz.
 
-You can assign a value 4 to a variable `my_var` with the command
+A 4 értéket a következő paranccsal rendelheted hozzá a `my_var` nevű változóhoz:
 
 ```
 my_var <- 4
 ```
 
 `@instructions`
-Over to you: complete the code in the editor such that it assigns the value 42 to the variable `x` in the editor. Submit the answer. Notice that when you ask R to print `x`, the value 42 appears.
+Most rajtad a sor: egészítsd ki a szerkesztőben lévő kódot úgy, hogy a 42 értéket rendelje hozzá az `x` változóhoz. Küldd be a választ. Figyeld meg, hogy amikor az R-rel kiíratod az `x` értékét, a 42 jelenik meg.
 
 `@hint`
-Look at how the value 4 was assigned to `my_var` in the exercise's assignment. Do the exact same thing in the editor, but now assign 42 to the variable `x`.
+Nézd meg, hogyan rendeltük a 4 értéket a `my_var` nevű változóhoz a gyakorlat feladatleírásában. Csináld ugyanezt a szerkesztőben, de most a 42 értéket rendeld hozzá az `x` változóhoz.
 
 `@pre_exercise_code`
 ```{r}
@@ -208,14 +208,14 @@ x
 
 `@sct`
 ```{r}
-ex() %>% check_object("x", undefined_msg = "Make sure to define a variable `x`.")  %>% check_equal(incorrect_msg = "Make sure that you assign the correct value to `x`.")
+ex() %>% check_object("x", undefined_msg = "Győződjön meg róla, hogy definiálja az `x` változót.")  %>% check_equal(incorrect_msg = "Győződjön meg róla, hogy a megfelelő értéket rendeli az `x` változóhoz.")
 
-success_msg("Good job! Have you noticed that R does not print the value of a variable to the console when you did the assignment? `x <- 42` did not generate any output, because R assumes that you will be needing this variable in the future. Otherwise you wouldn't have stored the value in a variable in the first place, right? Proceed to the next exercise!")
+success_msg("Szép munka! Észrevette, hogy az R nem írja ki a konzolra egy változó értékét, amikor az értékadást elvégezte? Az `x <- 42` nem generált semmilyen kimenetet, mivel az R feltételezi, hogy a jövőben szüksége lesz erre a változóra. Egyébként miért is tárolta volna el az értéket egy változóban, igaz? Folytassa a következő gyakorlattal!")
 ```
 
 ---
 
-## Variable assignment (2)
+## Értékadás változóknak (2)
 
 ```yaml
 type: NormalExercise
@@ -225,15 +225,15 @@ skills:
   - 1
 ```
 
-Suppose you have a fruit basket with five apples. As a data analyst in training, you want to store the number of apples in a variable with the name `my_apples`.
+Tegyük fel, hogy van egy gyümölcskosarad öt almával. Gyakorló adatelemzőként szeretnéd eltárolni az almák számát egy `my_apples` nevű változóban.
 
 `@instructions`
-- Type the following code in the editor: `my_apples <- 5`. This will assign the value 5 to `my_apples`.
-- Type: `my_apples` below the second comment. This will print out the value of `my_apples`.
-- Submit your answer, and look at the output: you see that the number 5 is printed. So R now links the variable `my_apples` to the value 5.
+- Írd be a következő kódot a szerkesztőbe: `my_apples <- 5`. Ezzel az 5 értéket rendeled hozzá a `my_apples` változóhoz.
+- Írd be a második megjegyzés alá: `my_apples`. Ezzel kiírod a `my_apples` értékét.
+- Küldd be a válaszodat, és nézd meg a kimenetet: láthatod, hogy az 5-ös szám jelenik meg. Az R tehát most összekapcsolta a `my_apples` változót az 5-ös értékkel.
 
 `@hint`
-Remember that if you want to assign a number or an object to a variable in R, you can make use of the assignment operator `<-`. Alternatively, you can use `=`, but `<-` is widely preferred in the R community.
+Ne feledd, ha egy számot vagy objektumot szeretnél hozzárendelni egy változóhoz R-ben, használhatod a `<-` értékadó operátort. Használhatod az `=` jelet is, de a `<-` a széles körben elterjedtebb az R-közösségben.
 
 `@pre_exercise_code`
 ```{r}
@@ -260,16 +260,16 @@ my_apples
 
 `@sct`
 ```{r}
-ex() %>% check_object("my_apples", undefined_msg = "Please make sure to define a variable `my_apples`.") %>% check_equal(incorrect_msg = "Make sure that you assign the correct value to `my_apples`.")
+ex() %>% check_object("my_apples", undefined_msg = "Kérjük, győződjön meg róla, hogy definiálta a(z) `my_apples` változót.") %>% check_equal(incorrect_msg = "Győződjön meg róla, hogy a megfelelő értéket rendelte hozzá a(z) `my_apples` változóhoz.")
 
-ex() %>% check_output_expr("my_apples", missing_msg = "Have you explicitly told R to print out the `my_apples` variable to the console?")
+ex() %>% check_output_expr("my_apples", missing_msg = "Megadta-e R-nek, hogy explicit módon írassa ki a(z) `my_apples` változót a konzolra?")
 
-success_msg("Great! Continue to the next exercise!")
+success_msg("Nagyszerű! Folytassa a következő gyakorlattal!")
 ```
 
 ---
 
-## Variable assignment (3)
+## Változó hozzárendelése (3)
 
 ```yaml
 type: NormalExercise
@@ -279,19 +279,19 @@ skills:
   - 1
 ```
 
-Every tasty fruit basket needs oranges, so you decide to add six oranges. As a data analyst, your reflex is to immediately create the variable `my_oranges` and assign the value 6 to it. Next, you want to calculate how many pieces of fruit you have in total. Since you have given meaningful names to these values, you can now code this in a clear way: 
+Minden ízletes gyümölcsöskosárhoz narancs is kell, ezért úgy döntesz, hozzáadsz hat narancsot. Adatelemzőként az az első dolgod, hogy létrehozd a `my_oranges` változót, és hozzárendeld a 6-os értéket. Ezután azt szeretnéd kiszámolni, összesen hány darab gyümölcsöd van. Mivel ezeknek az értékeknek beszédes nevet adtál, most már egyértelműen megírhatod a kódot: 
 
 ```
 my_apples + my_oranges
 ```
 
 `@instructions`
-- Assign to `my_oranges` the value 6.
-- Add the variables `my_apples` and `my_oranges` and have R simply print the result.
-- Assign the result of adding `my_apples` and `my_oranges` to a new variable `my_fruit`.
+- Rendeld hozzá a(z) `my_oranges` változóhoz a 6-os értéket.
+- Add össze a(z) `my_apples` és a(z) `my_oranges` változókat, és írasd ki az eredményt az R-rel.
+- A(z) `my_apples` és a(z) `my_oranges` összegét rendeld hozzá egy új, `my_fruit` nevű változóhoz.
 
 `@hint`
-`my_fruit` is just the sum of `my_apples` and `my_oranges`. You can use the `+` operator to sum the two and `<-` to assign that value to the variable `my_fruit`.
+A(z) `my_fruit` egyszerűen a(z) `my_apples` és a(z) `my_oranges` összege. A `+` operátorral összeadhatod a kettőt, a `<-` jellel pedig hozzárendelheted az eredményt a `my_fruit` változóhoz.
 
 `@pre_exercise_code`
 ```{r}
@@ -326,21 +326,20 @@ my_fruit <- my_apples + my_oranges
 
 `@sct`
 ```{r}
+msg <- "Használtad a `my_fruit <- my_apples + my_oranges` kódot a `my_fruit` változó létrehozásához?"
+ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Tartsd meg azt a sort, amely az 5 értéket adja a `my_apples` változónak.")
 
-msg <- "Have you used `my_fruit <- my_apples + my_oranges` to create the `my_fruit` variable?"
-ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Keep the line that assigns 5 to `my_apples`.")
+ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Tartsd meg azt a sort, amely a 6 értéket adja a `my_oranges` változónak.")
 
-ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Keep the line that assigns 6 to `my_oranges`.")
-
-ex() %>% check_output_expr("my_apples + my_oranges",missing_msg = "Make sure to print out the result of adding `my_apples` and `my_oranges`. The code example in the description already gives away the answer to this instruction!")
+ex() %>% check_output_expr("my_apples + my_oranges",missing_msg = "Győződj meg róla, hogy kiíratod a `my_apples` és `my_oranges` összeadásának eredményét. A leírásban szereplő kódpélda már elárulja a feladat megoldását!")
 
 ex() %>% check_object("my_fruit", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
-success_msg("Nice one! The great advantage of doing calculations with variables is reusability. If you just change `my_apples` to equal 12 instead of 5 and rerun the script, `my_fruit` will automatically update as well. Continue to the next exercise.")
+success_msg("Szép munka! A változókkal végzett számítások nagy előnye az újrafelhasználhatóság. Ha csupán annyit változtatsz, hogy a `my_apples` 12 legyen az 5 helyett, és újra lefuttatod a szkriptet, a `my_fruit` is automatikusan frissül. Folytasd a következő feladattal.")
 ```
 
 ---
 
-## Apples and oranges
+## Alma és narancs
 
 ```yaml
 type: NormalExercise
@@ -350,14 +349,14 @@ skills:
   - 1
 ```
 
-Common knowledge tells you not to add apples and oranges. But hey, that is what you just did, no :-)? The `my_apples` and `my_oranges` variables both contained a number in the previous exercise. The `+` operator works with numeric variables in R. If you really tried to add <span translate="no">"apples"</span> and <span translate="no">"oranges"</span>, and assigned a text value to the variable `my_oranges` (see the editor), you would be trying to assign the addition of a numeric and a character variable to the variable `my_fruit`. This is not possible.
+A közismert mondás szerint nem szabad összeadni az almát és a narancsot. Pedig most pontosan ezt tetted, nem igaz :-)? A `my_apples` és a `my_oranges` változó is egy számot tartalmazott az előző gyakorlatban. A `+` operátor numerikus változókkal működik R-ben. Ha valóban össze szeretnéd adni a(z) <span translate="no">"apples"</span> és a(z) <span translate="no">"oranges"</span> szavakat, és egy szöveges értéket rendelnél a `my_oranges` változóhoz (lásd a szerkesztőben), akkor egy numerikus és egy karakteres változó összeadását próbálnád a `my_fruit` változóhoz rendelni. Ez nem lehetséges.
 
 `@instructions`
-- Submit the answer and read the error message. Make sure to understand why this did not work.
-- Adjust the code so that R knows you have 6 oranges and thus a fruit basket with 11 pieces of fruit.
+- Küldd be a választ, és olvasd el a hibaüzenetet! Győződj meg róla, hogy érted, miért nem sikerült ez.
+- Módosítsd a kódot úgy, hogy az R tudja: 6 narancsod van, így a gyümölcskosaradban összesen 11 darab gyümölcs lesz.
 
 `@hint`
-You have to assign the numeric value `6` to the `my_oranges` variable instead of the character value `"six"`. Note how the quotation marks are used to indicate that `"six"` is a character.
+A `my_oranges` változóhoz a `6` numerikus értéket kell rendelned a `"six"` karakteres érték helyett. Figyeld meg, hogy az idézőjelek azt jelzik, hogy a `"six"` karakteres érték.
 
 `@pre_exercise_code`
 ```{r}
@@ -392,28 +391,28 @@ my_fruit
 
 `@sct`
 ```{r}
-ex() %>% check_error(incorrect_msg = "You can do this by setting the `my_oranges` variable to a numeric value, not a string!")
+ex() %>% check_error(incorrect_msg = "Ezt úgy teheted meg, hogy a `my_oranges` változót numerikus értékre állítod, nem pedig szövegre!")
 
-ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Make sure that `my_apples` still contains `5`.")
+ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Győződj meg róla, hogy a `my_apples` továbbra is `5`-öt tartalmaz.")
 
-ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Make sure that `my_oranges` is equal to `6`.")
+ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Győződj meg róla, hogy a `my_oranges` egyenlő `6`-tal.")
 
-ex() %>% check_object("my_fruit") %>% check_equal(incorrect_msg = "The value of `my_fruit` is not correct. It should be 11, the sum of `my_apples` and `my_oranges`.")
+ex() %>% check_object("my_fruit") %>% check_equal(incorrect_msg = "A `my_fruit` értéke nem helyes. 11-nek kellene lennie, ami a `my_apples` és a `my_oranges` összege.")
 
 ex() %>% check_object("my_fruit")%>% check_or(
-  check_code(.,"my_fruit\\s*<-\\s*my_apples\\s*\\+\\s*my_oranges", missing_msg = "Did you create `my_fruit` as the sum of variables `my_apples` and `my_oranges`?", append=F),
-  check_code(.,"my_fruit\\s*<-\\s*my_oranges\\s*\\+\\s*my_apples", missing_msg = "Did you create `my_fruit` as the sum of variables `my_apples` and `my_oranges`?", append=F)
+  check_code(.,"my_fruit\\s*<-\\s*my_apples\\s*\\+\\s*my_oranges", missing_msg = "Létrehoztad a `my_fruit`-ot a `my_apples` és a `my_oranges` változók összegeként?", append=F),
+  check_code(.,"my_fruit\\s*<-\\s*my_oranges\\s*\\+\\s*my_apples", missing_msg = "Létrehoztad a `my_fruit`-ot a `my_apples` és a `my_oranges` változók összegeként?", append=F)
  )
-ex() %>% check_output_expr("my_fruit", missing_msg = "Don't remove the line that prints out `my_fruit`.")
+ex() %>% check_output_expr("my_fruit", missing_msg = "Ne távolítsd el azt a sort, amely kiírja a `my_fruit` értékét.")
 
 
 
-success_msg("Awesome, keep up the good work! Continue to the next exercise.")
+success_msg("Szuper, csak így tovább! Folytasd a következő gyakorlattal.")
 ```
 
 ---
 
-## Basic data types in R
+## Alapvető adattípusok R-ben
 
 ```yaml
 type: NormalExercise
@@ -423,27 +422,27 @@ skills:
   - 1
 ```
 
-R works with numerous data types. Some of the most basic types to get started are:
+Az R számos adattípussal dolgozik. A legalapvetőbb típusok, amelyekkel érdemes kezdeni:
 
-- Decimal values like `4.5` are called **numerics**.
-- Whole numbers like `4` are called **integers**. Integers are also numerics.
-- Boolean values (`TRUE` or `FALSE`) are called **logical**.
-- Text (or string) values are called **characters**.
+- A tizedes értékeket, mint például a `4.5`, **numerikus** típusnak nevezzük.
+- Az egész számokat, mint például a `4`, **egész szám** (integer) típusnak nevezzük. Az egész számok egyben numerikus értékek is.
+- A logikai értékeket (`TRUE` vagy `FALSE`) **logikai** típusnak nevezzük.
+- A szöveges (vagy string) értékeket **karakter** típusnak nevezzük.
 
-Note how the quotation marks in the editor indicate that `"some text"` is a string.
+Figyeld meg, hogy az editorban lévő idézőjelek jelzik: a `"some text"` egy karakterlánc.
 
 `@instructions`
-Change the value of the:
+Módosítsd a következő értékeket:
 
-- `my_numeric` variable to `42`.
-- `my_character` variable to `"universe"`. Note that the quotation marks indicate that `"universe"` is a character.
-- `my_logical` variable to `FALSE`.
+- A `my_numeric` változó értékét `42`-re.
+- A `my_character` változó értékét `"universe"`-re. Vedd észre, hogy az idézőjelek jelzik: a `"universe"` egy karakter.
+- A `my_logical` változó értékét `FALSE`-ra.
 
-Note that R is case sensitive!
+Ne feledd, hogy az R megkülönbözteti a kis- és nagybetűket!
 
 `@hint`
-Replace the values in the editor with the values that are provided in the exercise. For example: 
-`my_numeric <- 42` assigns the value 42 to the variable `my_numeric`.
+Cseréld ki az editorban lévő értékeket a gyakorlatban megadott értékekre. Például:
+`my_numeric <- 42` a 42 értéket rendeli a `my_numeric` változóhoz.
 
 `@pre_exercise_code`
 ```{r}
@@ -476,18 +475,18 @@ my_logical <- FALSE
 
 `@sct`
 ```{r}
-ex() %>% check_object("my_numeric") %>% check_equal(incorrect_msg = "Have you correctly changed the declaration of `my_numeric` so it contains the value 42?")
+ex() %>% check_object("my_numeric") %>% check_equal(incorrect_msg = "Helyesen megváltoztattad a `my_numeric` deklarációját, hogy az a 42 értéket tartalmazza?")
 
-ex() %>% check_object("my_character") %>% check_equal(incorrect_msg = "Have you correctly changed `my_character` to `\"universe\"`? Don't forget the quotes!")
+ex() %>% check_object("my_character") %>% check_equal(incorrect_msg = "Helyesen megváltoztattad a `my_character` értékét `\"universe\"`-re? Ne felejtsd el az idézőjeleket!")
 
-ex() %>% check_object("my_logical") %>% check_equal(incorrect_msg = "Have you correctly changed `my_logical` to `FALSE`? All letters of `FALSE` should be capitalized!")
+ex() %>% check_object("my_logical") %>% check_equal(incorrect_msg = "Helyesen megváltoztattad a `my_logical` értékét `FALSE`-ra? A `FALSE` minden betűjének nagybetűsnek kell lennie!")
 
-success_msg("Great work! Continue to the next exercise.")
+success_msg("Szép munka! Folytasd a következő gyakorlattal.")
 ```
 
 ---
 
-## What's that data type?
+## Milyen ez az adattípus?
 
 ```yaml
 type: NormalExercise
@@ -497,13 +496,13 @@ skills:
   - 1
 ```
 
-Do you remember that when you added `5 + "six"`, you got an error due to a mismatch in data types? You can avoid such embarrassing situations by checking the data type of a variable beforehand. You can do this with the `class()` function, as the code in the editor shows.
+Emlékszel, hogy amikor beírtad az `5 + "six"` kifejezést, hibát kaptál az adattípusok közötti eltérés miatt? Az ilyen kellemetlen helyzeteket elkerülheted, ha előre ellenőrzöd egy változó adattípusát. Ezt a `class()` függvénnyel teheted meg, ahogyan azt a szerkesztőben látható kód is mutatja.
 
 `@instructions`
-Complete the code in the editor and also print out the classes of `my_character` and `my_logical`.
+Egészítsd ki a kódot a szerkesztőben, és írasd ki a `my_character` és a `my_logical` osztályát is.
 
 `@hint`
-The code that prints the data type of `my_numeric` is already included; do a similar things for `my_character` and `my_logical`.
+A `my_numeric` adattípusát kiíró kód már szerepel a kódban; tegyél hasonlót a `my_character` és a `my_logical` esetében is.
 
 `@pre_exercise_code`
 ```{r}
@@ -546,18 +545,18 @@ class(my_logical)
 
 `@sct`
 ```{r}
-msg <- "Do not change the declaration of the variables!"
+msg <- "Ne változtassa meg a változók deklarációját!"
 ex()  %>% check_object("my_numeric", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("my_character", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("my_logical", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
-patt <- "Have you included `class(%1$s)` to print out the data type of `%1$s`?"
-ex() %>% check_output_expr("class(my_numeric)",missing_msg = "Do not remove the code that prints out the type of `my_numeric`.")
+patt <- "Belefoglalta a `class(%1$s)` kódot, hogy kiírja a `%1$s` adattípusát?"
+ex() %>% check_output_expr("class(my_numeric)",missing_msg = "Ne távolítsa el a kódot, amely kiírja a `my_numeric` típusát.")
 
 ex() %>% check_output_expr("class(my_character)",missing_msg = sprintf(patt, "my_character"))
 
 ex() %>% check_output_expr("class(my_logical)",missing_msg = sprintf(patt, "my_logical"))
-success_msg("Congratulations! This was the last exercise for this chapter. Head over to the next chapter to get immersed in the world of vectors!")
+success_msg("Gratulálunk! Ez volt a fejezet utolsó gyakorlata. Lépjen tovább a következő fejezetre, hogy elmélyedjen a vektorok világában!")
 ```

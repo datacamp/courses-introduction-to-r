@@ -1,14 +1,13 @@
 ---
-title_meta: Chapter 5
-title: Data frames
+title_meta: 5. fejezet
+title: Adatkeretek
 description: >-
-  Most datasets you will be working with will be stored as data frames. By the
-  end of this chapter, you will be able to create a data frame, select
-  interesting parts of a data frame, and order a data frame according to certain
-  variables.
+  A legtöbb adatkészlet, amellyel dolgozni fogsz, adatkeretként lesz tárolva. A
+  fejezet végére képes leszel adatkeretet létrehozni, kiválasztani egy adatkeret
+  érdekes részeit, és rendezni az adatkeretet bizonyos változók szerint.
 ---
 
-## What's a data frame?
+## Mi az a data frame?
 
 ```yaml
 type: NormalExercise
@@ -18,24 +17,24 @@ skills:
   - 1
 ```
 
-You may remember from the chapter about matrices that all the elements that you put in a matrix should be of the same type. Back then, your dataset on Star Wars only contained numeric elements. 
+Emlékezhetsz a mátrixokról szóló fejezetre, ahol szó volt arról, hogy egy mátrixba csak azonos típusú elemeket tehetsz. Akkor a Star Wars-adatkészleted csak numerikus elemeket tartalmazott.
 
-When doing a market research survey, however, you often have questions such as:
+Egy piackutatás során azonban gyakran az alábbiakhoz hasonló kérdésekkel találkozhatsz:
 
-- 'Are you married?' or 'yes/no' questions (`logical`)
-- 'How old are you?' (`numeric`)
-- 'What is your opinion on this product?' or other 'open-ended' questions (`character`)
+- „Házas vagy?" vagy más igen/nem kérdések (`logical`)
+- „Hány éves vagy?" (`numeric`)
+- „Mi a véleményed erről a termékről?" vagy más „nyitott" kérdések (`character`)
 - ...
 
-The output, namely the respondents' answers to the questions formulated above, is a dataset of different data types. You will often find yourself working with datasets that contain different data types instead of only one. 
+Az eredmény, vagyis a válaszadók fenti kérdésekre adott válaszai, egy különböző adattípusokból álló adatkészlet. Gyakran fogsz olyan adatkészletekkel dolgozni, amelyek egyetlen adattípus helyett többfélét is tartalmaznak.
 
-A data frame has the variables of a dataset as columns and the observations as rows. This will be a familiar concept for those coming from different statistical software packages such as SAS or SPSS.
+Egy data frame-ben az adatkészlet változói az oszlopok, a megfigyelések pedig a sorok. Ez ismerős fogalom lehet azoknak, akik más statisztikai szoftvercsomagokból, például a SAS-ból vagy az SPSS-ből érkeznek.
 
 `@instructions`
-Submit the answer. The data from the built-in example data frame `mtcars` will be printed to the console.
+Küldd be a választ! A beépített `mtcars` példa data frame tartalma megjelenik majd a konzolon.
 
 `@hint`
-Submit the answer and witness the magic!
+Küldd be a választ, és nézd meg a varázslatot!
 
 `@pre_exercise_code`
 ```{r}
@@ -56,14 +55,14 @@ mtcars
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("mtcars", missing_msg = "Do not change anything about the code, Make sure that you output `mtcars`.")
+ex() %>% check_output_expr("mtcars", missing_msg = "Ne változtasson semmit a kódon! Győződjön meg arról, hogy a `mtcars`-t adja ki.")
 
-success_msg("Great! Continue to the next exercise.")
+success_msg("Remek! Folytassa a következő gyakorlattal!")
 ```
 
 ---
 
-## Quick, have a look at your dataset
+## Gyors pillantás az adatkeretre
 
 ```yaml
 type: NormalExercise
@@ -73,19 +72,19 @@ skills:
   - 1
 ```
 
-Wow, that is a lot of cars! 
+Hűha, ez aztán sok autó! 
 
-Working with large datasets is not uncommon in data analysis. When you work with (extremely) large datasets and data frames, your first task as a data analyst is to develop a clear understanding of its structure and main elements. Therefore, it is often useful to show only a small part of the entire dataset. 
+A nagy adatkészletekkel való munka nem ritka az adatelemzésben. Ha (nagyon) nagy adatkészletekkel és adatkeretekkel dolgozol, az első feladatod adatelemzőként, hogy tisztán lásd a szerkezetét és a főbb elemeit. Ezért gyakran hasznos, ha csak az adatkészlet egy kis részét jeleníted meg.
 
-So how to do this in R? Well, the function `head()` enables you to show the first observations of a data frame. Similarly, the function `tail()` prints out the last observations in your dataset.
+De hogyan csináld ezt R-ben? Nos, a `head()` függvény segítségével megjelenítheted egy adatkeret első megfigyeléseit. Hasonlóképpen, a `tail()` függvény az adatkészlet utolsó megfigyeléseit írja ki.
 
-Both `head()` and `tail()` print a top line called the 'header', which contains the names of the different variables in your dataset.
+Mind a `head()`, mind a `tail()` kiír egy felső sort, az úgynevezett „fejlécet", amely az adatkészlet különböző változóinak neveit tartalmazza.
 
 `@instructions`
-Call `head()` on the `mtcars` dataset to have a look at the header and the first observations.
+Hívd meg a `head()` függvényt a `mtcars` adatkészleten, hogy megnézd a fejlécet és az első megfigyeléseket.
 
 `@hint`
-`head(mtcars)` will show the first observations of the `mtcars` data frame.
+A `head(mtcars)` megmutatja a `mtcars` adatkeret első megfigyeléseit.
 
 `@pre_exercise_code`
 ```{r}
@@ -106,16 +105,16 @@ head(mtcars)
 
 `@sct`
 ```{r}
-ex() %>% check_function("head") %>% check_arg('x') %>% check_equal(incorrect_msg = "Have you correctly passed `mtcars` to the `head()` function?")
+ex() %>% check_function("head") %>% check_arg('x') %>% check_equal(incorrect_msg = "Helyesen adta át a `mtcars` adatkeretet a `head()` függvénynek?")
 
-ex() %>% check_output_expr("head(mtcars)", missing_msg = "Simply print out the result of the `head()` call, no need to assign it to a new variable.")
+ex() %>% check_output_expr("head(mtcars)", missing_msg = "Egyszerűen írassa ki a `head()` hívás eredményét, nincs szükség arra, hogy egy új változóhoz rendelje.")
 
-success_msg("Wonderful! So, what do we have in this dataset? For example, `hp` represents the car's horsepower; the Datsun has the lowest horse power of the 6 cars that are displayed. For a full overview of the variables' meaning, type `?mtcars` in the console and read the help page. Continue to the next exercise!");
+success_msg("Nagyszerű! Tehát mit tartalmaz ez az adathalmaz? Például a `hp` az autó lóerejét jelöli; a Datsun rendelkezik a legalacsonyabb lóerővel a megjelenített 6 autó közül. A változók jelentésének teljes áttekintéséhez írja be a `?mtcars` parancsot a konzolba, és olvassa el a súgóoldalt. Folytassa a következő gyakorlattal!");
 ```
 
 ---
 
-## Have a look at the structure
+## Nézd meg a szerkezetet
 
 ```yaml
 type: NormalExercise
@@ -125,21 +124,21 @@ skills:
   - 1
 ```
 
-Another method that is often used to get a rapid overview of your data is the function `str()`. The function `str()` shows you the structure of your dataset. For a data frame it tells you:
+Egy másik módszer, amelyet gyakran használnak az adatok gyors áttekintésére, a `str()` függvény. A `str()` függvény megmutatja az adatkészleted szerkezetét. Egy adatkeret esetében a következőket tudhatod meg belőle:
 
-- The total number of observations (e.g. 32 car types)
-- The total number of variables (e.g. 11 car features)
-- A full list of the variables names (e.g. `mpg`, `cyl` ... )
-- The data type of each variable (e.g. `num`)
-- The first observations
+- A megfigyelések teljes száma (például 32 autótípus)
+- A változók teljes száma (például 11 autójellemző)
+- A változónevek teljes listája (például `mpg`, `cyl` ...)
+- Az egyes változók adattípusa (például `num`)
+- Az első megfigyelések
 
-Applying the `str()`] function will often be the first thing that you do when receiving a new dataset or data frame. It is a great way to get more insight in your dataset before diving into the real analysis.
+A `str()` függvény használata gyakran az első lépés, amikor új adatkészletet vagy adatkeretet kapsz. Ezzel remekül átlátod az adatkészletedet, mielőtt belevágnál a tényleges elemzésbe.
 
 `@instructions`
-Investigate the structure of `mtcars`. Make sure that you see the same numbers, variables and data types as mentioned above.
+Vizsgáld meg a `mtcars` szerkezetét! Győződj meg róla, hogy ugyanazokat a számokat, változókat és adattípusokat látod, mint amelyeket fentebb említettünk.
 
 `@hint`
-Use the `str()` function on `mtcars`.
+Használd a `str()` függvényt a `mtcars`-on!
 
 `@pre_exercise_code`
 ```{r}
@@ -160,14 +159,14 @@ str(mtcars)
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("str(mtcars)", missing_msg = "Have you correctly called `str()` on `mtcars`?")
+ex() %>% check_output_expr("str(mtcars)", missing_msg = "Helyesen hívta meg a `str()` függvényt a `mtcars` adatkészleten?")
 
-success_msg("Nice work! You can find lots of information by viewing the `str()` of a dataset. Continue to the next exercise.")
+success_msg("Szép munka! Rengeteg információt megtudhat egy adatkészletről, ha megnézi annak `str()` kimenetét. Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Creating a data frame
+## Adatkeret létrehozása
 
 ```yaml
 type: NormalExercise
@@ -177,28 +176,28 @@ skills:
   - 1
 ```
 
-Since using built-in datasets is not even half the fun of creating your own datasets, the rest of this chapter is based on your personally developed dataset. Put your jet pack on because it is time for some space exploration! 
+Mivel a beépített adatkészletek használata meg sem közelíti a saját adatkészlet létrehozásának izgalmát, a fejezet hátralévő része a te saját fejlesztésű adatkészletedre épül. Vedd fel a rakétahátizsákodat, mert itt az idő egy kis űrkutatásra!
 
-As a first goal, you want to construct a data frame that describes the main characteristics of eight planets in our solar system. According to your good friend Buzz, the main features of a planet are:
+Első célként egy olyan adatkeretet szeretnél létrehozni, amely a Naprendszerünk nyolc bolygójának fő jellemzőit írja le. Jó barátod, Buzz szerint egy bolygó legfontosabb jellemzői a következők:
 
-- The type of planet (Terrestrial or Gas Giant).
-- The planet's diameter relative to the diameter of the Earth.
-- The planet's rotation across the sun relative to that of the Earth.
-- If the planet has rings or not (TRUE or FALSE).
+- A bolygó típusa (kőzetbolygó vagy gázóriás).
+- A bolygó átmérője a Föld átmérőjéhez viszonyítva.
+- A bolygó keringési ideje a Nap körül, a Föld keringési idejéhez viszonyítva.
+- Van-e a bolygónak gyűrűje vagy sem (TRUE vagy FALSE).
 
-After doing some high-quality research on [Wikipedia](https://en.wikipedia.org/wiki/Planet), you feel confident enough to create the necessary vectors: `name`, `type`, `diameter`, `rotation` and `rings`; these vectors have already been coded up in the editor. The first element in each of these vectors correspond to the first observation.
+Miután alapos kutatást végeztél a [Wikipédián](https://en.wikipedia.org/wiki/Planet), elég magabiztos vagy ahhoz, hogy létrehozd a szükséges vektorokat: `name`, `type`, `diameter`, `rotation` és `rings`; ezek a vektorok már meg vannak írva a szerkesztőben. Mindegyik vektor első eleme az első megfigyeléshez tartozik.
 
-You construct a data frame with the `data.frame()` function. As arguments, you pass the vectors from before: they will become the different columns of your data frame. Because every column has the same length, the vectors you pass should also have the same length. But don't forget that it is possible (and likely) that they contain different types of data.
+A `data.frame()` függvénnyel hozol létre egy adatkeretet. Argumentumként az előbbi vektorokat adod meg: ezek lesznek az adatkereted különböző oszlopai. Mivel minden oszlop hossza megegyezik, a megadott vektoroknál is azonos hosszúságra van szükség. Ne feledd azonban, hogy előfordulhat (sőt valószínű is), hogy különböző típusú adatokat tartalmaznak.
 
 `@instructions`
-Use the function `data.frame()` to construct a data frame. Pass the vectors `name`, `type`, `diameter`, `rotation` and `rings` as arguments to `data.frame()`, in this order. Call the resulting data frame `planets_df`.
+Használd a `data.frame()` függvényt egy adatkeret létrehozásához. Add át a `name`, `type`, `diameter`, `rotation` és `rings` vektorokat argumentumként a `data.frame()`-nek, ebben a sorrendben. Az így kapott adatkeretet nevezd el `planets_df`-nek.
 
 `@hint`
-Your `data.frame()` call starts as follows:
+A `data.frame()` hívásod a következőképpen kezdődik:
 ```
 data.frame(planets, type, diameter)
 ```
-Can you finish it?
+Be tudod fejezni?
 
 `@pre_exercise_code`
 ```{r}
@@ -250,7 +249,7 @@ planets_df <- data.frame(name, type, diameter, rotation, rings)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition of the vectors. Only add a `data.frame()` call to create `planets_df`."
+msg = "Ne változtasson semmit a vektorok definícióján. Csak egy `data.frame()` hívást adjon hozzá a `planets_df` létrehozásához."
 ex() %>% check_object("name", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("type", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
@@ -261,15 +260,15 @@ ex() %>% check_object("rotation", undefined_msg = msg) %>% check_equal(incorrect
 
 ex() %>% check_object("rings", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("planets_df") %>% check_equal(incorrect_msg = "Have you correctly called `data.frame()` to create `planets_df`. Inside `data.frame()`, make sure to pass all vectors in the correct order: `name`, `type`, `diameter`, `rotation` and finally `rings`.")
+ex() %>% check_object("planets_df") %>% check_equal(incorrect_msg = "Helyesen hívta meg a `data.frame()` függvényt a `planets_df` létrehozásához? A `data.frame()` függvényen belül ügyeljen arra, hogy az összes vektort a megfelelő sorrendben adja meg: `name`, `type`, `diameter`, `rotation` és végül `rings`.")
 
 
-success_msg("Great job! The logical next step, as you know by now, is inspecting the data frame you just created. Head over to the next exercise.");
+success_msg("Szép munka! A logikus következő lépés, ahogy azt már tudja, a most létrehozott adatkeret megvizsgálása. Lépjen tovább a következő gyakorlatra.");
 ```
 
 ---
 
-## Creating a data frame (2)
+## Egy data frame létrehozása (2)
 
 ```yaml
 type: NormalExercise
@@ -279,13 +278,13 @@ skills:
   - 1
 ```
 
-The `planets_df` data frame should have 8 observations and 5 variables. It has been made available in the workspace, so you can directly use it.
+A `planets_df` data frame-nek 8 megfigyelést és 5 változót kell tartalmaznia. Ez már elérhető a munkaterületeden, így közvetlenül használhatod.
 
 `@instructions`
-Use `str()` to investigate the structure of the new `planets_df` variable.
+Használd a `str()` függvényt az új `planets_df` változó szerkezetének vizsgálatára.
 
 `@hint`
-`planets_df` is already available in your workspace, so `str(planets_df)` will do the trick.
+A `planets_df` már elérhető a munkaterületeden, úgyhogy a `str(planets_df)` megoldja a feladatot.
 
 `@pre_exercise_code`
 ```{r}
@@ -321,17 +320,17 @@ str(planets_df)
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame that is already available in the workspace!"
+msg = "Ne távolítsa el vagy írja felül a `planets_df` adatkeretet, amely már elérhető a munkaterületen!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("str(planets_df)", missing_msg = "Have you correctly displayed the structure of `planets_df`? Use `str()` to do this!")
+ex() %>% check_output_expr("str(planets_df)", missing_msg = "Megjelenítette helyesen a `planets_df` szerkezetét? Használja ehhez a `str()` függvényt!")
 
-success_msg("Awesome! Now that you have a clear understanding of the `planets_df` dataset, it's time to see how you can select elements from it. Learn all about in the next exercises!")
+success_msg("Nagyszerű! Most, hogy tisztában van a `planets_df` adathalmazzal, itt az ideje megnézni, hogyan választhat ki elemeket belőle. A következő gyakorlatokban mindent megtanulhat erről!")
 ```
 
 ---
 
-## Selection of data frame elements
+## Adatkeret elemeinek kiválasztása
 
 ```yaml
 type: NormalExercise
@@ -341,19 +340,19 @@ skills:
   - 1
 ```
 
-Similar to vectors and matrices, you select elements from a data frame with the help of square brackets `[ ]`. By using a comma, you can indicate what to select from the rows and the columns respectively. For example:
+A vektorokhoz és mátrixokhoz hasonlóan az adatkeret elemeit is szögletes zárójelek (`[ ]`) segítségével választhatod ki. Vesszővel elválasztva megadhatod, hogy mit szeretnél kiválasztani a sorokból, illetve az oszlopokból. Például:
 
-- `my_df[1,2]` selects the value at the first row and second column in `my_df`.
-- `my_df[1:3,2:4]` selects rows 1, 2, 3 and columns 2, 3, 4 in `my_df`.
+- A `my_df[1,2]` az első sor és a második oszlop értékét választja ki a `my_df`-ben.
+- A `my_df[1:3,2:4]` az 1., 2., 3. sorokat és a 2., 3., 4. oszlopokat választja ki.
 
-Sometimes you want to select all elements of a row or column. For example, `my_df[1, ]` selects all elements of the first row. Let us now apply this technique on `planets_df`!
+Néha egy sor vagy oszlop összes elemét szeretnéd kiválasztani. Például a `my_df[1, ]` az első sor összes elemét kiválasztja. Nézzük meg most ezt a technikát a `planets_df`-en!
 
 `@instructions`
-- From `planets_df`, select the diameter of Mercury: this is the value at the first row and the third column. Simply print out the result.
-- From `planets_df`, select all data on Mars (the fourth row). Simply print out the result.
+- A `planets_df`-ből válaszd ki a Merkúr átmérőjét: ez az első sor és a harmadik oszlop metszéspontjában található érték. Egyszerűen írasd ki az eredményt.
+- A `planets_df`-ből válaszd ki a Marsra vonatkozó összes adatot (a negyedik sor). Egyszerűen írasd ki az eredményt.
 
 `@hint`
-To select the diameter for Venus (the second row), you would need: `planets_df[2,3]`. What do you need for Mercury then?
+A Vénusz átmérőjének kiválasztásához (a második sor) a következőre van szükséged: `planets_df[2,3]`. Mire van szükséged a Merkúr esetében?
 
 `@pre_exercise_code`
 ```{r}
@@ -400,19 +399,19 @@ planets_df[4, ]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Ne távolítsa el és ne írja felül a `planets_df` adatkeretet!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("planets_df[1,3]", missing_msg = "Have you correctly selected and printed out the diameter for Mercury? You can use `[1,3]`.")
+ex() %>% check_output_expr("planets_df[1,3]", missing_msg = "Helyesen választotta ki és íratta ki a Merkúr átmérőjét? Használhatja a `[1,3]` kifejezést.")
 
-ex() %>% check_output_expr("planets_df[4, ]", missing_msg = "Have you correctly selected and printed out all data for Mars? You can use `[4,]`.")
+ex() %>% check_output_expr("planets_df[4, ]", missing_msg = "Helyesen választotta ki és íratta ki a Mars összes adatát? Használhatja a `[4,]` kifejezést.")
 
-success_msg("Great! Apart from selecting elements from your data frame by index, you can also use the column names. To learn how, head over to the next exercise.")
+success_msg("Remek! Az adatkeret elemeinek index szerinti kiválasztása mellett az oszlopneveket is használhatja. Hogy megtudja, hogyan, lépjen a következő gyakorlatra.")
 ```
 
 ---
 
-## Selection of data frame elements (2)
+## Adatkeret elemeinek kiválasztása (2)
 
 ```yaml
 type: NormalExercise
@@ -422,25 +421,25 @@ skills:
   - 1
 ```
 
-Instead of using numerics to select elements of a data frame, you can also use the variable names to select columns of a data frame. 
+Ahelyett, hogy számokkal választanád ki egy adatkeret elemeit, használhatod a változók neveit is az oszlopok kiválasztásához.
 
-Suppose you want to select the first three elements of the `type` column. One way to do this is
+Tegyük fel, hogy ki szeretnéd választani a `type` oszlop első három elemét. Ezt az egyik módon így teheted meg:
 
 ```
 planets_df[1:3,2]
 ```
 
-A possible disadvantage of this approach is that you have to know (or look up) the column number of `type`, which gets hard if you have a lot of variables. It is often easier to just make use of the variable name:
+Ennek a megközelítésnek az a hátránya, hogy ismerned (vagy ki kell keresned) kell a `type` oszlop számát, ami sok változó esetén nehézkessé válhat. Gyakran egyszerűbb egyszerűen a változó nevét használni:
 
 ```
 planets_df[1:3,"type"]
 ```
 
 `@instructions`
-Select and print out the first 5 values in the `"diameter"` column of `planets_df`.
+Válaszd ki, majd írasd ki a `planets_df` `"diameter"` oszlopának első 5 értékét.
 
 `@hint`
-You can select the first five values with `planets_df[1:5, ...]`. Can you fill in the `...` bit to only select the `"diameter"` column?
+Az első öt értéket a `planets_df[1:5, ...]` kóddal választhatod ki. Ki tudod egészíteni a `...` részt úgy, hogy csak a `"diameter"` oszlopot válassza ki?
 
 `@pre_exercise_code`
 ```{r}
@@ -481,17 +480,17 @@ planets_df[1:5, "diameter"]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Ne távolítsa el vagy írja felül a `planets_df` adatkeretet!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("planets_df[1:5, \"diameter\"]", missing_msg = "Have you correctly selected the first five values from the diameter column and printed them out? You can use `[1:5, \"diameter\"]` here.")
+ex() %>% check_output_expr("planets_df[1:5, \"diameter\"]", missing_msg = "Helyesen választotta ki az első öt értéket a diameter oszlopból, és ki is íratta azokat? Itt használhatja a `[1:5, \"diameter\"]` kódot.")
 
-success_msg("Nice! Continue to the next exercise!")
+success_msg("Szép munka! Folytassa a következő gyakorlattal!")
 ```
 
 ---
 
-## Only planets with rings
+## Csak a gyűrűs bolygók
 
 ```yaml
 type: NormalExercise
@@ -501,25 +500,25 @@ skills:
   - 1
 ```
 
-You will often want to select an entire column, namely one specific variable from a data frame. If you want to select all elements of the variable `diameter`, for example, both of these will do the trick:
+Gyakran szeretnél majd kiválasztani egy teljes oszlopot, vagyis egy adott változót egy adatkeretből. Ha például a `diameter` változó összes elemét ki szeretnéd választani, mindkét alábbi megoldás működik:
 
 ```
 planets_df[,3]
 planets_df[,"diameter"]
 ```
 
-However, there is a short-cut. If your columns have names, you can use the `$` sign:
+Ez azonban rövidebben is megoldható. Ha az oszlopaidnak van nevük, használhatod a `$` jelet:
 
 ```
 planets_df$diameter
 ```
 
 `@instructions`
-- Use the `$` sign to select the `rings` variable from `planets_df`. Store the vector that results as `rings_vector`.
-- Print out `rings_vector` to see if you got it right.
+- Használd a `$` jelet, hogy kiválaszd a `rings` változót a `planets_df`-ből. Tárold az eredményül kapott vektort `rings_vector` néven.
+- Írasd ki a `rings_vector` tartalmát, hogy ellenőrizd, jól csináltad-e.
 
 `@hint`
-`planets_df$diameter` selects the `diameter` column from `planets_df`; what do you need to select the `rings` column then?
+A `planets_df$diameter` kiválasztja a `diameter` oszlopot a `planets_df`-ből. Mit kell írnod ahhoz, hogy a `rings` oszlopot válaszd ki?
 
 `@pre_exercise_code`
 ```{r}
@@ -565,19 +564,19 @@ rings_vector
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Ne távolítsa el vagy írja felül a(z) `planets_df` adatkeretet!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("rings_vector") %>% check_equal(incorrect_msg = "Have you correctly selected the `rings` variable from `planets_df`? Use `$rings`. Store the result as `rings_vector`.")
+ex() %>% check_object("rings_vector") %>% check_equal(incorrect_msg = "Helyesen választotta ki a `rings` változót a(z) `planets_df`-ből? Használja a `$rings`-et. Az eredményt tárolja `rings_vector` néven.")
 
-ex() %>% check_output_expr("rings_vector", missing_msg = "Don't forget to print out `rings_vector` after you've created it!")
+ex() %>% check_output_expr("rings_vector", missing_msg = "Ne felejtse el kiíratni a `rings_vector`-t, miután létrehozta!")
 
-success_msg("Great! Continue to the next exercise and discover yet another way of subsetting!")
+success_msg("Nagyszerű! Folytassa a következő gyakorlattal, és fedezzen fel egy újabb módot a részhalmazok kiválasztására!")
 ```
 
 ---
 
-## Only planets with rings (2)
+## Csak a gyűrűvel rendelkező bolygók (2)
 
 ```yaml
 type: NormalExercise
@@ -587,21 +586,21 @@ skills:
   - 1
 ```
 
-You probably remember from high school that some planets in our solar system have rings and others do not. Unfortunately you can not recall their names. Could R help you out?
+Valószínűleg emlékszel még a középiskolából, hogy naprendszerünk néhány bolygójának van gyűrűje, másoknak pedig nincs. Sajnos a neveikre már nem emlékszel. Tud neked segíteni az R?
 
-If you type `rings_vector` in the console, you get:
+Ha beírod a konzolba, hogy `rings_vector`, ezt kapod:
 
 ```
 [1] FALSE FALSE FALSE FALSE  TRUE  TRUE  TRUE  TRUE
 ```
 
-This means that the first four observations (or planets) do not have a ring (`FALSE`), but the other four do (`TRUE`). However, you do not get a nice overview of the names of these planets, their diameter, etc. Let's try to use `rings_vector` to select the data for the four planets with rings.
+Ez azt jelenti, hogy az első négy megfigyelésnek (vagyis bolygónak) nincs gyűrűje (`FALSE`), a másik négynek viszont van (`TRUE`). Ez azonban nem ad áttekinthető képet a bolygók nevéről, átmérőjéről stb. Próbáljuk meg a `rings_vector` segítségével kiválasztani a négy gyűrűs bolygó adatait.
 
 `@instructions`
-The code in the editor selects the `name` column of all planets that have rings. Adapt the code so that instead of only the `name` column, _all_ columns for planets that have rings are selected.
+A szerkesztőben lévő kód kiválasztja az összes gyűrűvel rendelkező bolygó `name` oszlopát. Alakítsd át a kódot úgy, hogy a `name` oszlop helyett a gyűrűvel rendelkező bolygók _összes_ oszlopát kiválassza.
 
 `@hint`
-Remember that to select _all_ columns, you simply have to leave the columns part inside the `[ ]` empty! This means you'll need `[rings_vector, ]`.
+Ne feledd: ha _minden_ oszlopot ki szeretnél választani, elég üresen hagynod az oszlopok részét a `[ ]` zárójelen belül! Ez azt jelenti, hogy `[rings_vector, ]`-re lesz szükséged.
 
 `@pre_exercise_code`
 ```{r}
@@ -644,19 +643,19 @@ planets_df[rings_vector, ]
 
 `@sct`
 ```{r}
-msg <- "Do not remove or overwrite `planets_df` or `rings_vector`!"
+msg <- "Ne távolítsa el, és ne írja felül a(z) `planets_df` vagy `rings_vector` objektumot!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("rings_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr('planets_df[rings_vector, ]', missing_msg = "Have you correctly adapted the code to select _all_ columns for the planets that have rings? You can use `planets_df[rings_vector, ]`. Make sure to include the comma here, it's crucial!")
+ex() %>% check_output_expr('planets_df[rings_vector, ]', missing_msg = "Helyesen alakította át a kódot úgy, hogy _az összes_ oszlopot kiválassza azoknál a bolygóknál, amelyeknek van gyűrűjük? Használhatja a `planets_df[rings_vector, ]` kódot. Ügyeljen arra, hogy a vesszőt is beírja, ez elengedhetetlen!")
 
-success_msg("Wonderful! This is a rather tedious solution. The next exercise will teach you how to do it in a more concise way.")
+success_msg("Csodálatos! Ez meglehetősen fárasztó megoldás. A következő gyakorlat megtanítja, hogyan csinálja ezt tömörebb módon.")
 ```
 
 ---
 
-## Only planets with rings but shorter
+## Gyűrűvel rendelkező, de kisebb bolygók
 
 ```yaml
 type: NormalExercise
@@ -666,27 +665,27 @@ skills:
   - 1
 ```
 
-So what exactly did you learn in the previous exercises? You selected a subset from a data frame (`planets_df`) based on whether or not a certain condition was true (rings or no rings), and you managed to pull out all relevant data. Pretty awesome! By now, NASA is probably already flirting with your CV ;-). 
+Szóval mit is tanultál pontosan az előző gyakorlatokban? Egy adatkeretből (`planets_df`) választottál ki egy részhalmazt aszerint, hogy egy adott feltétel igaz volt-e vagy sem (van gyűrű vagy nincs), és sikerült kinyerned az összes releváns adatot. Remek munka! Mostanra a NASA valószínűleg már kacsingat az önéletrajzodra ;-).
 
-Now, let us move up one level and use the function `subset()`. You should see the `subset()` function as a short-cut to do exactly the same as what you did in the previous exercises. 
+Most lépjünk egy szinttel feljebb, és használjuk a `subset()` függvényt! A `subset()` függvényt tekintsd egyfajta rövidítésnek ugyanahhoz, amit az előző gyakorlatokban csináltál.
 
 ```
 subset(my_df, subset = some_condition)
 ``` 
 
-The first argument of `subset()` specifies the dataset for which you want a subset. By adding the second argument, you give R the necessary information and conditions to select the correct subset. 
+A `subset()` első argumentuma megadja, hogy melyik adatkészletből szeretnél részhalmazt kiválasztani. A második argumentum hozzáadásával megadod az R-nek a szükséges információkat és feltételeket a megfelelő részhalmaz kiválasztásához.
 
-The code below will give the exact same result as you got in the previous exercise, but this time, you didn't need the `rings_vector`!
+Az alábbi kód pontosan ugyanazt az eredményt adja, mint amit az előző gyakorlatban kaptál, de ezúttal nem volt szükséged a `rings_vector`-ra!
 
 ```
 subset(planets_df, subset = rings)
 ```
 
 `@instructions`
-Use `subset()` on `planets_df` to select planets that have a diameter smaller than Earth. Because the `diameter` variable is a relative measure of the planet's diameter w.r.t that of planet Earth, your condition is `diameter < 1`.
+Használd a `subset()` függvényt a `planets_df`-en, hogy kiválaszd azokat a bolygókat, amelyeknek kisebb az átmérőjük, mint a Földé. Mivel a `diameter` változó a bolygó átmérőjét a Föld átmérőjéhez viszonyítva adja meg, a feltételed `diameter < 1` lesz.
 
 `@hint`
-`subset(planets_df, subset = ...)` almost solves it; can you fill in the `...`?
+A `subset(planets_df, subset = ...)` majdnem megoldja a feladatot; ki tudod egészíteni a `...`-ot?
 
 `@pre_exercise_code`
 ```{r}
@@ -727,22 +726,22 @@ subset(planets_df, subset = diameter < 1)
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Ne távolítsd el és ne írd felül a `planets_df` adatkeretet!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_correct({
-  ex() %>% check_output_expr("subset(planets_df, subset = diameter < 1)", missing_msg = "Have you correctly specified the `subset = ...` part inside `subset()`. The condition in this case is `diameter < 1`. Simply print out the result.")  
+  ex() %>% check_output_expr("subset(planets_df, subset = diameter < 1)", missing_msg = "Megadtad helyesen a `subset = ...` részt a `subset()` függvényen belül? Ebben az esetben a feltétel `diameter < 1`. Egyszerűen írasd ki az eredményt.")  
 
 }, {
-  ex() %>% check_function("subset") %>% check_arg('x') %>% check_equal(incorrect_msg = "The first argument you pass to `subset()` should be `planets_df`.")
+  ex() %>% check_function("subset") %>% check_arg('x') %>% check_equal(incorrect_msg = "Az első argumentumnak, amelyet a `subset()` függvénynek átadsz, `planets_df`-nek kell lennie.")
 
 })
-success_msg("Great! Not only is the `subset()` function more concise, it is probably also more understandable for people who read your code. Continue to the next exercise.");
+success_msg("Nagyszerű! A `subset()` függvény nemcsak tömörebb, hanem valószínűleg azok számára is érthetőbb, akik elolvassák a kódodat. Folytasd a következő gyakorlattal.");
 ```
 
 ---
 
-## Sorting
+## Rendezés
 
 ```yaml
 type: NormalExercise
@@ -752,11 +751,11 @@ skills:
   - 1
 ```
 
-Making and creating rankings is one of mankind's favorite affairs. These rankings can be useful (best universities in the world), entertaining (most influential movie stars) or pointless (best 007 look-a-like).
+A rangsorok készítése és felállítása az emberiség egyik kedvenc időtöltése. Ezek a rangsorok lehetnek hasznosak (a világ legjobb egyetemei), szórakoztatók (a legbefolyásosabb filmsztárok) vagy akár teljesen feleslegesek is (a legjobb 007-hasonmás).
 
-In data analysis you can sort your data according to a certain variable in the dataset. In R, this is done with the help of the function `order()`. 
+Az adatelemzés során az adataidat egy adott változó szerint is rendezheted. R-ben ezt az `order()` függvény segítségével teheted meg.
 
-`order()` is a function that gives you the ranked position of each element when it is applied on a variable, such as a vector for example:
+Az `order()` egy olyan függvény, amely megadja az egyes elemek rangsorbeli helyét, ha egy változóra, például egy vektorra alkalmazod:
 
 ```
 a <- c(100, 10, 1000)
@@ -764,9 +763,9 @@ order(a)
 [1] 2 1 3
 ```
 
-10, which is the second element in `a`, is the smallest element, so 2 comes first in the output of `order(a)`. 100, which is the first element in `a` is the second smallest element, so 1 comes second in the output of `order(a)`.
+A 10-es, amely az `a` második eleme, a legkisebb elem, ezért a 2-es áll elsőként az `order(a)` kimenetében. A 100-as, amely az `a` első eleme, a második legkisebb elem, ezért az 1-es áll másodikként az `order(a)` kimenetében.
 
-This means we can use the output of `order(a)` to reshuffle `a`:
+Ez azt jelenti, hogy az `order(a)` kimenetével átrendezhetjük `a`-t:
     
 ```
 a[order(a)]
@@ -774,10 +773,10 @@ a[order(a)]
 ```
 
 `@instructions`
-Experiment with the `order()` function in the console. Submit the answer when you are ready to continue.
+Próbáld ki az `order()` függvényt a konzolban. Ha készen állsz a folytatásra, küldd be a választ.
 
 `@hint`
-Just play with the `order()` function in the console!
+Próbáld ki az `order()` függvényt a konzolban!
 
 `@pre_exercise_code`
 ```{r}
@@ -796,12 +795,12 @@ Just play with the `order()` function in the console!
 
 `@sct`
 ```{r}
-success_msg("Great! Now let's use the `order()` function to sort your data frame!")
+success_msg("Nagyszerű! Most használjuk az `order()` függvényt az adatkeret rendezéséhez!")
 ```
 
 ---
 
-## Sorting your data frame
+## A data frame rendezése
 
 ```yaml
 type: NormalExercise
@@ -811,15 +810,15 @@ skills:
   - 1
 ```
 
-Alright, now that you understand the `order()` function, let us do something useful with it. You would like to rearrange your data frame such that it starts with the smallest planet and ends with the largest one. A sort on the `diameter` column.
+Rendben, most hogy már érted az `order()` függvény működését, csináljunk is vele valami hasznosat! Szeretnéd úgy átrendezni a data frame-et, hogy a legkisebb bolygóval kezdődjön, és a legnagyobbal végződjön - vagyis rendezd a `diameter` oszlop szerint.
 
 `@instructions`
-- Call `order()` on `planets_df$diameter` (the `diameter` column of `planets_df`). Store the result as `positions`.
-- Now reshuffle `planets_df` with the `positions` vector as row indexes inside square brackets. Keep all columns. Simply print out the result.
+- Hívd meg az `order()` függvényt a `planets_df$diameter` oszlopon (a `planets_df` `diameter` oszlopán). Az eredményt mentsd el `positions` néven.
+- Most rendezd át a `planets_df`-et úgy, hogy a `positions` vektort sorindexként add meg szögletes zárójelben. Tartsd meg az összes oszlopot. Egyszerűen írasd ki az eredményt.
 
 `@hint`
-- Use `order(planets_df$diameter)` to create `positions`.
-- Now, you can use `positions` inside square brackets: `planets_df[...]`; can you fill in the `...`?
+- Használd az `order(planets_df$diameter)`-t a `positions` létrehozásához.
+- Most felhasználhatod a `positions`-t szögletes zárójelben: `planets_df[...]`; ki tudod tölteni a `...`-ot?
 
 `@pre_exercise_code`
 ```{r}
@@ -866,12 +865,12 @@ planets_df[positions, ]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Ne távolítsa el és ne írja felül a `planets_df` adatkeretet!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("positions") %>% check_equal(incorrect_msg = "Have you correctly calculated the `positions` variable? You can use `order(planets_df$diameter)`.")
+ex() %>% check_object("positions") %>% check_equal(incorrect_msg = "Helyesen számította ki a `positions` változót? Használhatja az `order(planets_df$diameter)` kifejezést.")
 
-ex() %>% check_output_expr("planets_df[positions,]",missing_msg = "Use `planets_df[positions, ]` to sort `planets_df`; the comma inside the square brackets is crucial!")
+ex() %>% check_output_expr("planets_df[positions,]",missing_msg = "Használja a `planets_df[positions, ]` kifejezést a `planets_df` rendezéséhez; a vessző a szögletes zárójelen belül kulcsfontosságú!")
 
-success_msg("Wonderful! This exercise concludes the chapter on data frames. Remember that data frames are extremely important in R, you will need them all the time. Another very often used data structure is the list. This will be the subject of the next chapter!")
+success_msg("Csodálatos! Ezzel a feladattal véget ér az adatkeretekről szóló fejezet. Ne feledje, hogy az adatkeretek rendkívül fontosak az R nyelvben, folyamatosan szüksége lesz rájuk. Egy másik, nagyon gyakran használt adatszerkezet a lista. Ez lesz a következő fejezet témája!")
 ```

@@ -1,13 +1,14 @@
 ---
-title_meta: Chapter 6
-title: Lists
+title_meta: 6. fejezet
+title: Listák
 description: >-
-  As opposed to vectors, lists can hold components of different types, just as
-  your to-do lists can contain different categories of tasks. This chapter will
-  teach you how to create, name, and subset these lists.
+  A vektorokkal ellentétben a listák különböző típusú elemeket is
+  tartalmazhatnak, ahogyan a teendőlistád is különböző kategóriájú feladatokat
+  foglalhat magában. Ebben a fejezetben megtanulod, hogyan hozz létre, nevezz el
+  és szűkíts le ilyen listákat.
 ---
 
-## Lists, why would you need them?
+## Listák, miért van rájuk szükséged?
 
 ```yaml
 type: NormalExercise
@@ -17,19 +18,19 @@ skills:
   - 1
 ```
 
-Congratulations! At this point in the course you are already familiar with:
+Gratulálunk! A tanfolyam ezen pontjáig már megismerkedtél a következőkkel:
 
-- **Vectors** (one dimensional array): can hold numeric, character or logical values. The elements in a vector all have the same data type.
-- **Matrices** (two dimensional array): can hold numeric, character or logical values. The elements in a matrix all have the same data type.
-- **Data frames** (two-dimensional objects): can hold numeric, character or logical values. Within a column all elements have the same data type, but different columns can be of different data type.
+- **Vektorok** (egydimenziós tömb): numerikus, karakteres vagy logikai értékeket tartalmazhatnak. Egy vektor elemei mindig azonos adattípusúak.
+- **Mátrixok** (kétdimenziós tömb): numerikus, karakteres vagy logikai értékeket tartalmazhatnak. Egy mátrix elemei mindig azonos adattípusúak.
+- **Adatkeretek** (kétdimenziós objektumok): numerikus, karakteres vagy logikai értékeket tartalmazhatnak. Egy oszlopon belül minden elem azonos adattípusú, de a különböző oszlopok eltérő adattípusúak lehetnek.
 
-Pretty sweet for an R newbie, right? ;-)
+Egész ügyes vagy egy R-kezdőhöz képest, nem igaz? ;-)
 
 `@instructions`
-Submit the answer to start learning everything about lists!
+Küldd be a választ, hogy elkezdhesd felfedezni a listák világát!
 
 `@hint`
-Just submit the answer!
+Csak küldd be a választ!
 
 `@pre_exercise_code`
 ```{r}
@@ -48,12 +49,12 @@ Just submit the answer!
 
 `@sct`
 ```{r}
-success_msg("Ready, set, go! Continue to the next exercise.")
+success_msg("Készen állsz, kezdődhet! Folytasd a következő gyakorlattal.")
 ```
 
 ---
 
-## Lists, why would you need them? (2)
+## Listák, mire jók? (2)
 
 ```yaml
 type: NormalExercise
@@ -63,17 +64,17 @@ skills:
   - 1
 ```
 
-A **list** in R is similar to your to-do list at work or school: the different items on that list most likely differ in length, characteristic, and type of activity that has to be done. 
+Egy **lista** R-ben hasonlít a munkahelyi vagy iskolai tennivalólistádhoz: a listán szereplő tételek valószínűleg eltérnek hosszukban, jellegükben és abban is, milyen típusú feladatot kell elvégezni velük.
 
-A list in R allows you to gather a variety of objects under one name (that is, the name of the list) in an ordered way. These objects can be matrices, vectors, data frames, even other lists, etc. It is not even required that these objects are related to each other in any way.
+Egy R-beli lista lehetővé teszi, hogy különféle objektumokat gyűjts össze egyetlen név alatt (vagyis a lista nevénél) rendezett módon. Ezek az objektumok lehetnek mátrixok, vektorok, adatkeretek, sőt akár más listák is. Az sem feltétel, hogy ezek az objektumok bármilyen módon kapcsolódjanak egymáshoz.
 
-You could say that a list is some kind super data type: you can store practically any piece of information in it!
+Azt is mondhatnánk, hogy a lista egyfajta szuper adattípus: gyakorlatilag bármilyen információt tárolhatsz benne!
 
 `@instructions`
-Just submit the answer to start the first exercise on lists.
+Csak küldd be a választ, hogy elkezdhesd a listákról szóló első gyakorlatot.
 
 `@hint`
-Submit the answer to start the first exercise on lists.
+Küldd be a választ, hogy elkezdhesd a listákról szóló első gyakorlatot.
 
 `@pre_exercise_code`
 ```{r}
@@ -92,12 +93,12 @@ Submit the answer to start the first exercise on lists.
 
 `@sct`
 ```{r}
-success_msg("Cool. Let's get our hands dirty!")
+success_msg("Klassz! Vágjunk is bele!")
 ```
 
 ---
 
-## Creating a list
+## Lista létrehozása
 
 ```yaml
 type: NormalExercise
@@ -107,19 +108,19 @@ skills:
   - 1
 ```
 
-Let us create our first list! To construct a list you use the function `list()`: 
+Hozzuk létre az első listánkat! Lista létrehozásához a `list()` függvényt használjuk: 
 
 ```
 my_list <- list(comp1, comp2 ...)
 ```
 
-The arguments to the list function are the list components. Remember, these components can be matrices, vectors, other lists, ...
+A `list()` függvény argumentumai a lista elemei. Ne feledd, ezek az elemek lehetnek mátrixok, vektorok, más listák, ...
 
 `@instructions`
-Construct a list, named `my_list`, that contains the variables `my_vector`, `my_matrix` and `my_df` as list components.
+Hozz létre egy `my_list` nevű listát, amely a `my_vector`, a `my_matrix` és a `my_df` változókat tartalmazza lista-elemként.
 
 `@hint`
-Use the `list()` function with `my_vector`, `my_matrix` and `my_df` as arguments separated by a comma.
+Használd a `list()` függvényt úgy, hogy a `my_vector`, a `my_matrix` és a `my_df` legyen az argumentuma, vesszővel elválasztva.
 
 `@pre_exercise_code`
 ```{r}
@@ -158,21 +159,21 @@ my_list <- list(my_vector, my_matrix, my_df)
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definition of the variables `my_vector`, `my_matrix` or `my_df`!"
+msg = "Ne távolítsa el és ne módosítsa a `my_vector`, `my_matrix` vagy `my_df` változók definícióját!"
 ex() %>% check_object("my_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_matrix", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "It looks like `my_list` does not contain the correct elements. Make sure to pass the variables `my_vector`, `my_matrix` and `my_df` to the `list()` function, separated by commas, in this order.")
+ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "Úgy tűnik, hogy a `my_list` nem a megfelelő elemeket tartalmazza. Ügyeljen arra, hogy a `my_vector`, `my_matrix` és `my_df` változókat ebben a sorrendben, vesszővel elválasztva adja át a `list()` függvénynek.")
 
-success_msg("Wonderful! Head over to the next exercise.")
+success_msg("Nagyszerű! Lépjen tovább a következő gyakorlatra.")
 ```
 
 ---
 
-## Creating a named list
+## Nevekkel ellátott lista létrehozása
 
 ```yaml
 type: NormalExercise
@@ -182,16 +183,16 @@ skills:
   - 1
 ```
 
-Well done, you're on a roll!
+Szép munka, nagyon jól haladsz!
 
-Just like on your to-do list, you want to avoid not knowing or remembering what the components of your list stand for. That is why you should give names to them: 
+Ahogy a teendőlistádnál sem szeretnéd elfelejteni, mit is jelentenek az egyes pontok, ugyanúgy a lista összetevőinél is érdemes elkerülnöd, hogy ne tudd vagy ne emlékezz rá, mire valók. Ezért célszerű neveket adnod nekik:
 
 ```
 my_list <- list(name1 = your_comp1, 
                 name2 = your_comp2)
 ``` 
 
-This creates a list with components that are named `name1`, `name2`, and so on. If you want to name your lists after you've created them, you can use the `names()` function as you did with vectors. The following commands are fully equivalent to the assignment above:
+Ezzel egy olyan listát hozol létre, amelynek összetevői a `name1`, `name2` stb. nevet kapják. Ha a lista létrehozása után szeretnéd elnevezni az összetevőket, használhatod a `names()` függvényt, ahogy a vektoroknál is tetted. A következő parancsok teljesen egyenértékűek a fenti hozzárendeléssel:
 
 ```
 my_list <- list(your_comp1, your_comp2)
@@ -199,15 +200,15 @@ names(my_list) <- c("name1", "name2")
 ```
 
 `@instructions`
-- Change the code of the previous exercise (see editor) by adding names to the components. Use for `my_vector` the name `vec`, for `my_matrix` the name `mat` and for `my_df` the name `df`. 
-- Print out `my_list` so you can inspect the output.
+- Módosítsd az előző gyakorlat kódját (lásd a szerkesztőben) úgy, hogy nevet adsz az összetevőknek. Használd a `vec` nevet a `my_vector`-hoz, a `mat` nevet a `my_matrix`-hoz, a `df` nevet pedig a `my_df`-hez.
+- Írasd ki a `my_list`-et, hogy megnézhesd az eredményt.
 
 `@hint`
-The first method of assigning names to your list components is the easiest. It starts like this: 
+A lista összetevőihez nevek hozzárendelésének első módja a legegyszerűbb. Így kezdődik:
 ```
 my_list <- list(vec = my_vector)
 ```
-Add the other two components in a similar fashion.
+Add hozzá a másik két összetevőt is hasonló módon.
 
 `@pre_exercise_code`
 ```{r}
@@ -251,25 +252,25 @@ my_list
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definiton of the variables `my_vector`, `my_matrix` or `my_df`!"
+msg = "Ne távolítsa el és ne változtassa meg a `my_vector`, `my_matrix` vagy `my_df` változók definícióját!"
 ex() %>% check_object("my_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_matrix", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "It looks like `my_list` does not contain the correct elements.")
+ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "Úgy tűnik, a `my_list` nem a megfelelő elemeket tartalmazza.")
 
-ex() %>% check_object("my_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "It looks like `my_list` does not contain the correct naming for the components. Make sure you use the names `vec`, `mat` and `df`, respectively. Check out the hint if you're struggling.")
+ex() %>% check_object("my_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "Úgy tűnik, a `my_list` nem a megfelelő elnevezéseket tartalmazza a komponensekhez. Győződjön meg róla, hogy a `vec`, `mat` és `df` neveket használja, ebben a sorrendben. Ha elakadt, nézze meg a tippet.")
 
-ex() %>% check_output_expr("my_list", missing_msg = "Don't forget to print `my_list` to the console! Simply add `my_list` on a new line in the editor.")
+ex() %>% check_output_expr("my_list", missing_msg = "Ne felejtse el kiíratni a `my_list`-et a konzolra! Egyszerűen adja hozzá a `my_list`-et egy új sorban a szerkesztőben.")
 
-success_msg("Great! Not only do you know how to construct lists now, you can also name them; a skill that will prove most useful in practice. Continue to the next exercise.")
+success_msg("Szép munka! Most már nemcsak azt tudja, hogyan kell listákat létrehozni, hanem azt is, hogyan kell elnevezni őket; ez a képesség a gyakorlatban rendkívül hasznosnak bizonyul majd. Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Creating a named list (2)
+## Elnevezett lista létrehozása (2)
 
 ```yaml
 type: NormalExercise
@@ -279,21 +280,21 @@ skills:
   - 1
 ```
 
-Being a huge movie fan (remember your job at LucasFilms), you decide to start storing information on good movies with the help of lists. 
+Mivel nagy filmrajongó vagy (emlékezz a LucasFilmsnél betöltött állásodra), úgy döntesz, hogy listák segítségével kezded el tárolni a jó filmekkel kapcsolatos információkat.
 
-Start by creating a list for the movie "The Shining". We have already created the variables `mov`, `act` and `rev` in your R workspace. Feel free to check them out in the console.
+Kezdd azzal, hogy létrehozol egy listát "A ragyogás" című filmhez. Az R-munkaterületeden már létrehoztuk a `mov`, az `act` és a `rev` változókat. Nyugodtan nézd meg őket a konzolban.
 
 `@instructions`
-Complete the code in the editor to create `shining_list`; it contains three elements:
+Egészítsd ki a szerkesztőben lévő kódot úgy, hogy létrehozd a `shining_list`-et; ez három elemet tartalmaz:
 
-- `moviename`: a character string with the movie title (stored in `mov`)
-- `actors`: a vector with the main actors' names (stored in `act`)
-- `reviews`: a data frame that contains some reviews (stored in `rev`)
+- `moviename`: egy karakterlánc a film címével (ez a `mov`-ban van tárolva)
+- `actors`: egy vektor a főszereplők nevével (ez az `act`-ban van tárolva)
+- `reviews`: egy data frame, amely néhány kritikát tartalmaz (ez a `rev`-ben van tárolva)
 
-Do not forget to name the list components accordingly (names are `moviename`, `actors` and `reviews`).
+Ne felejtsd el elnevezni a lista elemeit ennek megfelelően (a nevek: `moviename`, `actors` és `reviews`).
 
 `@hint`
-`shining_list <- list(moviename = mov)` is only part of the solution; it's your job to also add `act` and `rev` to the list, with the appropriate names.
+A `shining_list <- list(moviename = mov)` csak a megoldás egy része; a te feladatod, hogy az `act`-ot és a `rev`-et is hozzáadd a listához, a megfelelő nevekkel.
 
 `@pre_exercise_code`
 ```{r}
@@ -324,23 +325,23 @@ shining_list <- list(moviename = mov, actors = act, reviews = rev)
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definition of the pre-set variables!"
+msg = "Ne távolítsa el és ne módosítsa az előre beállított változók definícióját!"
 ex()  %>% check_object("mov", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("rev", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("act", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("shining_list") %>% check_equal(incorrect_msg = "It looks like `shining_list` does not contain the correct elements: the first element should be `mov`, the second element `act`, and the third `rev`.")
+ex() %>% check_object("shining_list") %>% check_equal(incorrect_msg = "Úgy tűnik, a `shining_list` nem a megfelelő elemeket tartalmazza: az első elemnek `mov`-nak, a másodiknak `act`-nak, a harmadiknak pedig `rev`-nek kell lennie.")
 
-ex() %>% check_object("shining_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "It looks like `shining_list` does not contain the correct naming for the components: name the first element `moviename`, the second element `actors`, and the third element `reviews`.")
+ex() %>% check_object("shining_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "Úgy tűnik, a `shining_list` nem a megfelelő elnevezéseket tartalmazza a komponensekhez: nevezze el az első elemet `moviename`-nek, a másodikat `actors`-nak, a harmadikat pedig `reviews`-nak.")
 
-success_msg("Wonderful! You now know how to construct and name lists. As in the previous chapters, let's look at how to select elements for lists. Head over to the next exercise.")
+success_msg("Nagyszerű! Most már tudja, hogyan kell listákat létrehozni és elnevezni. Az előző fejezetekhez hasonlóan nézzük meg, hogyan lehet elemeket kiválasztani a listákból. Lépjen tovább a következő gyakorlatra.")
 ```
 
 ---
 
-## Selecting elements from a list
+## Elemek kiválasztása listából
 
 ```yaml
 type: NormalExercise
@@ -350,32 +351,32 @@ skills:
   - 1
 ```
 
-Your list will often be built out of numerous elements and components. Therefore, getting a single element, multiple elements, or a component out of it is not always straightforward. 
+A listád gyakran számos elemből és komponensből fog felépülni. Emiatt nem mindig egyértelmű, hogyan válassz ki belőle egyetlen elemet, több elemet vagy egy komponenst.
 
-One way to select a component is using the numbered position of that component. For example, to "grab" the first component of `shining_list` you type 
+Egy komponens kiválasztásának egyik módja az adott komponens sorszámának megadása. Ha például a `shining_list` első komponensét szeretnéd „megragadni", ezt írod:
 
 ```
 shining_list[[1]]
 ```
 
-A quick way to check this out is typing it in the console. Important to remember: to select elements from vectors, you use single square brackets: `[ ]`. Don't mix them up!
+Ezt gyorsan ki tudod próbálni, ha beírod a konzolba. Fontos megjegyezni: vektorokból egyszeres szögletes zárójellel, `[ ]`, választasz ki elemeket. Ne keverd össze a kettőt!
 
-You can also refer to the names of the components, with `[[ ]]` or with the `$` sign. Both will select the data frame representing the reviews: 
+A komponensekre a nevükkel is hivatkozhatsz, akár `[[ ]]`, akár a `$` jel segítségével. Mindkettő a kritikákat tartalmazó adatkeretet választja ki:
 
 ```
 shining_list[["reviews"]]
 shining_list$reviews
-``` 
+```
 
-Besides selecting components, you often need to select specific elements out of these components. For example, with `shining_list[[2]][1]` you select from the second component, `actors` (`shining_list[[2]]`), the first element (`[1]`). When you type this in the console, you will see the answer is Jack Nicholson.
+A komponensek kiválasztása mellett gyakran ezeken a komponenseken belül is ki kell választanod bizonyos elemeket. Például a `shining_list[[2]][1]` kóddal a második komponensből, az `actors`-ból (`shining_list[[2]]`), az első elemet (`[1]`) választod ki. Ha ezt beírod a konzolba, azt látod, hogy a válasz Jack Nicholson.
 
 `@instructions`
-- Select from `shining_list` the vector representing the actors. Simply print out this vector.
-- Select from `shining_list` the second element in the vector representing the actors. Do a printout like before.
+- Válaszd ki a `shining_list`-ből a színészeket tartalmazó vektort. Egyszerűen írasd ki ezt a vektort.
+- Válaszd ki a `shining_list`-ből a színészeket tartalmazó vektor második elemét. Ezt is írasd ki, ahogy korábban.
 
 `@hint`
-- To select the vector representing the actors, you can use `$actors`.
-- To select the third element in the vector representing the actors, you use `shining_list$actors[3]`. What needs to change to select the second element?
+- A színészeket tartalmazó vektor kiválasztásához használhatod a `$actors` kifejezést.
+- A színészeket tartalmazó vektor harmadik elemének kiválasztásához a `shining_list$actors[3]` kódot használod. Mit kell módosítanod ahhoz, hogy a második elemet válaszd ki?
 
 `@pre_exercise_code`
 ```{r}
@@ -405,19 +406,19 @@ shining_list$actors[2]
 
 `@sct`
 ```{r}
-msg <- "Do not remove or change the definition of `shining_list`, which is pre-loaded in the workspace!"
+msg <- "Ne távolítsa el és ne módosítsa a `shining_list` definícióját, amely előre be van töltve a munkaterületre!"
 ex() %>% check_object("shining_list", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("shining_list$actors", missing_msg = "Have you correctly selected and printed out the vector representing actors? You can use `shining_list$actors`, for example.")
+ex() %>% check_output_expr("shining_list$actors", missing_msg = "Megfelelően kiválasztotta és íratta ki a színészeket reprezentáló vektort? Használhatja például a `shining_list$actors` kifejezést.")
 
-ex() %>% check_output_expr("shining_list$actors[2]", missing_msg = "To select the second actor from the vector representing actors, you should chain your selections: `shining_list$actors` represents the actors, so you can add a `[2]` to select the second element.")
+ex() %>% check_output_expr("shining_list$actors[2]", missing_msg = "A színészeket reprezentáló vektorból a második színész kiválasztásához a kiválasztásokat láncolnia kell: a `shining_list$actors` reprezentálja a színészeket, így hozzáadhat egy `[2]`-t a második elem kiválasztásához.")
 
-success_msg("Great! Selecting elements from lists is rather easy isn't it? Continue to the next exercise.")
+success_msg("Nagyszerű! A listákból való elemkiválasztás elég egyszerű, nem igaz? Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Creating a new list for another movie
+## Új lista létrehozása egy másik filmhez
 
 ```yaml
 type: NormalExercise
@@ -425,30 +426,30 @@ key: ce10c83e5b
 xp: 100
 ```
 
-You found reviews of another, more recent, Jack Nicholson movie: The Departed!
+Találtál kritikákat egy másik, újabb Jack Nicholson-filmről: A tégláról!
 
-| Scores | Comments               |
+| Pontszámok | Vélemények               |
 |--------|------------------------|
-| 4.6    | <span translate="no">I would watch it again</span> |
+| 4,6    | <span translate="no">I would watch it again</span> |
 | 5      | <span translate="no">Amazing!</span>               |
-| 4.8    | <span translate="no">I liked it</span>             |
+| 4,8    | <span translate="no">I liked it</span>             |
 | 5      | <span translate="no">One of the best movies</span> |
-| 4.2    | <span translate="no">Fascinating plot</span>       |
+| 4,2    | <span translate="no">Fascinating plot</span>       |
 
-It would be useful to collect together all the pieces of information about the movie, like the title, actors, and reviews into a single variable. Since these pieces of data are different shapes, it is natural to combine them in a list variable.
+Hasznos lenne egyetlen változóba gyűjteni a filmmel kapcsolatos összes információt, például a címet, a szereplőket és a kritikákat. Mivel ezek az adatok különböző formájúak, természetes módon egy lista típusú változóban kombinálhatók.
 
-`movie_title`, containing the title of the movie, and `movie_actors`, containing the names of some of the actors in the movie, are available in your workspace.
+A munkaterületeden elérhető a `movie_title`, amely a film címét tartalmazza, és a `movie_actors`, amely néhány szereplő nevét tartalmazza.
 
 `@instructions`
-- Create two vectors, called `scores` and `comments`, that contain the information from the reviews shown in the table.
-- Find the average of the `scores` vector and save it as `avg_review`. 
-- Combine the `scores` and `comments` vectors into a data frame called `reviews_df`. 
-- Create a list, called `departed_list`, that contains the `movie_title`, `movie_actors`, reviews data frame as `reviews_df`, and the average review score as `avg_review`, and print it out.
+- Hozz létre két vektort, `scores` és `comments` néven, amelyek a táblázatban szereplő kritikák adatait tartalmazzák.
+- Számítsd ki a `scores` vektor átlagát, és mentsd el `avg_review` néven.
+- Kombináld a `scores` és `comments` vektorokat egy `reviews_df` nevű adatkeretbe.
+- Hozz létre egy `departed_list` nevű listát, amely tartalmazza a `movie_title`-t, a `movie_actors`-t, a kritikákat tartalmazó `reviews_df` adatkeretet, valamint az átlagos kritikai pontszámot `avg_review` néven, majd írasd ki.
 
 `@hint`
-- You'll use the `c()` function to create the vectors. 
-- To find the average of a vector, pass the name of the vector to the `mean()` function. 
-- Use the `data.frame()` function to create the `reviews_df` data frame.
+- A vektorok létrehozásához használd a `c()` függvényt.
+- Egy vektor átlagának kiszámításához add át a vektor nevét a `mean()` függvénynek.
+- A `reviews_df` adatkeret létrehozásához használd a `data.frame()` függvényt.
 
 `@pre_exercise_code`
 ```{r}
@@ -492,25 +493,25 @@ departed_list
 
 `@sct`
 ```{r}
-msg <- "Do not change or remove the preloaded objects."
+msg <- "Ne változtassa meg és ne távolítsa el az előre betöltött objektumokat."
 
 ex() %>% check_object("movie_title") %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 ex() %>% check_object("movie_actors")  %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
-ex() %>% check_object("scores") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `scores` vector correctly?")
-ex() %>% check_object("comments") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `comments` vector correctly?")
+ex() %>% check_object("scores") %>% check_equal(eq_condition = "equal", incorrect_msg = "Helyesen hozta létre a `scores` vektort?")
+ex() %>% check_object("comments") %>% check_equal(eq_condition = "equal", incorrect_msg = "Helyesen hozta létre a `comments` vektort?")
 ex() %>% check_correct(
-  check_object(.,"avg_review") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `avg_review` object correctly?"),
+  check_object(.,"avg_review") %>% check_equal(eq_condition = "equal", incorrect_msg = "Helyesen hozta létre az `avg_review` objektumot?"),
   check_function(.,"mean") %>% check_arg("x") %>% check_equal()
 )
 ex() %>% check_correct(
-  check_object(.,"reviews_df") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create `reviews_df` correctly?"),
+  check_object(.,"reviews_df") %>% check_equal(eq_condition = "equal", incorrect_msg = "Helyesen hozta létre a `reviews_df` objektumot?"),
   check_function(.,"data.frame") %>% {
     check_arg(.,"..1") %>% check_equal()
     check_arg(.,"..2") %>% check_equal()
   }
 )
 ex() %>% check_correct(
-  check_object(.,"departed_list") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create `departed_list` correctly?"),
+  check_object(.,"departed_list") %>% check_equal(eq_condition = "equal", incorrect_msg = "Helyesen hozta létre a `departed_list` objektumot?"),
   check_function(.,"list") %>% {
     check_arg(.,"..1") %>% check_equal()
     check_arg(.,"..2") %>% check_equal()
@@ -518,7 +519,7 @@ ex() %>% check_correct(
     check_arg(.,"..4") %>% check_equal()
   }
 )
-ex() %>% check_output_expr("departed_list", missing_msg = "Did you print the `departed_list`?")
+ex() %>% check_output_expr("departed_list", missing_msg = "Kiíratta a `departed_list` objektumot?")
 
-success_msg("Good work! You successfully created another list of movie information, and combined different components into a single list. Congratulations on finishing the course!")
+success_msg("Szép munka! Sikeresen létrehozott egy újabb listát a filmekkel kapcsolatos információkról, és különböző összetevőket kombinált egyetlen listába. Gratulálunk a kurzus befejezéséhez!")
 ```

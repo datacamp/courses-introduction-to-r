@@ -1,14 +1,14 @@
 ---
-title_meta: Chapter 2
-title: Vectors
+title_meta: 2. fejezet
+title: Vektorok
 description: >-
-  We take you on a trip to Vegas, where you will learn how to analyze your
-  gambling results using vectors in R. After completing this chapter, you will
-  be able to create vectors in R, name them, select elements from them, and
-  compare different vectors.
+  Elviszünk egy vegasi kirándulásra, ahol megtanulod, hogyan elemezd a
+  szerencsejáték-eredményeidet vektorok segítségével R-ben. A fejezet végére
+  képes leszel vektorokat létrehozni R-ben, elnevezni őket, elemeket
+  kiválasztani belőlük, és különböző vektorokat összehasonlítani.
 ---
 
-## Create a vector
+## Vektor létrehozása
 
 ```yaml
 type: NormalExercise
@@ -18,15 +18,15 @@ skills:
   - 1
 ```
 
-Feeling lucky? You better, because this chapter takes you on a trip to the City of Sins, also known as *Statisticians Paradise*!
+Szerencsésnek érzed magad? Jobb, ha igen, mert ebben a fejezetben elutazunk a Bűn Városába, más néven *a statisztikusok paradicsomába*!
 
-Thanks to R and your new data-analytical skills, you will learn how to uplift your performance at the tables and fire off your career as a professional gambler. This chapter will show how you can easily keep track of your betting progress and how you can do some simple analyses on past actions. Next stop, Vegas Baby... VEGAS!!
+Az R-nek és az új adatelemzési tudásodnak köszönhetően megtanulod, hogyan javíthatod a teljesítményed az asztaloknál, és hogyan indíthatod el a profi szerencsejátékos karrieredet. Ebben a fejezetben megmutatjuk, hogyan követheted nyomon egyszerűen a fogadási eredményeidet, és hogyan végezhetsz egyszerű elemzéseket a korábbi tippjeiden. Következő megálló: Vegas, bébi... VEGAS!!
 
 `@instructions`
-- Do you still remember what you have learned in the first chapter? Assign the value `"Go!"` to the variable `vegas`. Remember: R is case sensitive!
+- Emlékszel még arra, amit az első fejezetben tanultál? Rendeld a `"Go!"` értéket a `vegas` változóhoz! Ne feledd: az R megkülönbözteti a kis- és nagybetűket!
 
 `@hint`
-Just type the following line in the editor:
+Egyszerűen írd be a következő sort a szerkesztőbe:
 ```
 vegas <- "Go!"
 ```
@@ -50,14 +50,14 @@ vegas <- "Go!"
 
 `@sct`
 ```{r}
-ex() %>% check_object("vegas") %>% check_equal(incorrect_msg = "Make sure that you assign the correct value to `vegas`. Do not forget that R is case sensitive!")
+ex() %>% check_object("vegas") %>% check_equal(incorrect_msg = "Győződjön meg róla, hogy a helyes értéket rendeli a `vegas` változóhoz. Ne feledje, hogy az R megkülönbözteti a kis- és nagybetűket!")
 
-success_msg("Great! Head over to the next exercise.")
+success_msg("Nagyszerű! Lépjen tovább a következő gyakorlatra.")
 ```
 
 ---
 
-## Create a vector (2)
+## Vektor létrehozása (2)
 
 ```yaml
 type: NormalExercise
@@ -67,24 +67,24 @@ skills:
   - 1
 ```
 
-Let us focus first! 
+Koncentráljunk!
 
-On your way from rags to riches, you will make extensive use of vectors. Vectors are one-dimension arrays that can hold numeric data, character data, or logical data. In other words, a vector is a simple tool to store data. For example, you can store your daily gains and losses in the casinos. 
+Ahogy a rongyoktól a gazdagság felé tartasz, rengeteget fogsz dolgozni vektorokkal. A vektorok egydimenziós tömbök, amelyek tárolhatnak numerikus adatokat, karakteres adatokat vagy logikai adatokat. Vagyis a vektor egy egyszerű eszköz adatok tárolására. Például eltárolhatod benne a napi nyereségeidet és veszteségeidet a kaszinókban.
 
-In R, you create a vector with the combine function `c()`. You place the vector elements separated by a comma between the parentheses. For example:
+R-ben a `c()` kombináló függvénnyel hozol létre egy vektort. A vektor elemeit vesszővel elválasztva add meg a zárójelek között. Például:
 
 ```
 numeric_vector <- c(1, 2, 3)
 character_vector <- c("a", "b", "c")
 ```
 
-Once you have created these vectors in R, you can use them to do calculations.
+Ha már létrehoztad ezeket a vektorokat R-ben, felhasználhatod őket számításokhoz.
 
 `@instructions`
-Complete the code such that `boolean_vector` contains the three elements: `TRUE`, `FALSE` and `TRUE` (in that order).
+Egészítsd ki a kódot úgy, hogy a `boolean_vector` a következő három elemet tartalmazza: `TRUE`, `FALSE` és `TRUE` (ebben a sorrendben).
 
 `@hint`
-Assign `c(TRUE, FALSE, TRUE)` to the variable `boolean_vector` with the `<-` operator.
+Add meg a `c(TRUE, FALSE, TRUE)` értéket a `boolean_vector` változónak a `<-` operátorral.
 
 `@pre_exercise_code`
 ```{r}
@@ -111,20 +111,20 @@ boolean_vector <- c(TRUE, FALSE, TRUE)
 
 `@sct`
 ```{r}
-msg <- "Do not change the code that defined `numeric_vector` and `character_vector`!"
+msg <- "Ne változtassa meg a `numeric_vector` és a `character_vector` definiálásához használt kódot!"
 ex() %>% check_object("numeric_vector", undefined_msg = msg) %>% check_equal(, incorrect_msg = msg)
 
 ex() %>% check_object("character_vector", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("boolean_vector") %>% check_equal(incorrect_msg = "Make sure that you assign the correct values to `boolean_vector`. Use `c(TRUE, FALSE, TRUE)`. Don't place quotes around `TRUE` and `FALSE`! Also, make sure to adopt the same order as listed in the instructions.")
+ex() %>% check_object("boolean_vector") %>% check_equal(incorrect_msg = "Győződjön meg arról, hogy a helyes értékeket rendeli a `boolean_vector`-hoz. Használja a `c(TRUE, FALSE, TRUE)` kódot. Ne tegyen idézőjelet a `TRUE` és a `FALSE` köré! Emellett ügyeljen arra, hogy az utasításokban felsorolt sorrendet kövesse.")
 
 
-success_msg("Perfect! Notice that adding a space behind the commas in the `c()` function improves the readability of your code. Let's practice some more with vector creation in the next exercise.")
+success_msg("Tökéletes! Figyelje meg, hogy a vesszők utáni szóköz hozzáadása a `c()` függvényben javítja a kód olvashatóságát. A következő gyakorlatban folytassuk a vektorok létrehozásának gyakorlását.")
 ```
 
 ---
 
-## Create a vector (3)
+## Vektor létrehozása (3)
 
 ```yaml
 type: NormalExercise
@@ -134,33 +134,33 @@ skills:
   - 1
 ```
 
-After one week in Las Vegas and still zero Ferraris in your garage, you decide that it is time to start using your data analytical superpowers.
+Miután egy hetet Las Vegasban töltöttél, és a garázsodban még mindig nulla Ferrari áll, úgy döntesz, itt az ideje, hogy bevesd adatelemzői szupererőidet.
 
-Before doing a first analysis, you decide to first collect all the winnings and losses for the last week: 
+Mielőtt elvégeznéd az első elemzést, úgy döntesz, hogy először összegyűjtöd az elmúlt hét összes nyereségét és veszteségét:
 
-For `poker_vector`: 
+A `poker_vector`-hoz:
 
-- On Monday you won $140
-- Tuesday you lost $50
-- Wednesday you won $20 
-- Thursday you lost $120
-- Friday you won $240
+- Hétfőn 140 dollárt nyertél
+- Kedden 50 dollárt vesztettél
+- Szerdán 20 dollárt nyertél
+- Csütörtökön 120 dollárt vesztettél
+- Pénteken 240 dollárt nyertél
 
-For `roulette_vector`: 
+A `roulette_vector`-hoz:
 
-- On Monday you lost $24
-- Tuesday you lost $50
-- Wednesday you won $100
-- Thursday you lost $350
-- Friday you won $10
+- Hétfőn 24 dollárt vesztettél
+- Kedden 50 dollárt vesztettél
+- Szerdán 100 dollárt nyertél
+- Csütörtökön 350 dollárt vesztettél
+- Pénteken 10 dollárt nyertél
 
-You only played poker and roulette, since there was a delegation of mediums that occupied the craps tables. To be able to use this data in R, you decide to create the variables `poker_vector` and `roulette_vector`.
+Csak pókerben és rulettben játszottál, mivel a craps-asztalokat egy médiumokból álló küldöttség foglalta le. Ahhoz, hogy ezeket az adatokat használni tudd R-ben, úgy döntesz, létrehozod a `poker_vector` és a `roulette_vector` változókat.
 
 `@instructions`
-Assign the winnings/losses for roulette to the variable `roulette_vector`. You lost $24, then lost $50, won $100, lost $350, and won $10.
+Rendeld hozzá a rulett nyereségeit/veszteségeit a `roulette_vector` változóhoz. Vesztettél 24 dollárt, majd 50 dollárt, nyertél 100 dollárt, vesztettél 350 dollárt, és nyertél 10 dollárt.
 
 `@hint`
-To help you with this step, the editor already contains the code for creating `poker_vector`. Assign the correct values to `roulette_vector` based on the numbers in the assignment. Do not forget that losses are negative numbers.
+Ehhez a lépéshez segítségül a szerkesztő már tartalmazza a `poker_vector` létrehozásához szükséges kódot. Rendeld hozzá a megfelelő értékeket a `roulette_vector`-hoz a feladatban szereplő számok alapján. Ne feledd, hogy a veszteségeket negatív számokkal kell jelölni.
 
 `@pre_exercise_code`
 ```{r}
@@ -187,16 +187,16 @@ roulette_vector <- c(-24, -50, 100, -350, 10)
 
 `@sct`
 ```{r}
-ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Make sure that you assign the correct values to `poker_vector`.")
+ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Győződj meg róla, hogy a megfelelő értékeket rendeled a `poker_vector` változóhoz.")
 
-ex() %>% check_object("roulette_vector") %>% check_equal(incorrect_msg = "Make sure that you assign the correct values to `roulette_vector`. Make sure to adopt the correct order!")
+ex() %>% check_object("roulette_vector") %>% check_equal(incorrect_msg = "Győződj meg róla, hogy a megfelelő értékeket rendeled a `roulette_vector` változóhoz. Ügyelj arra, hogy a helyes sorrendet alkalmazd!")
 
-success_msg("Very good! To check out the contents of your vectors, remember that you can always simply type the variable in the console and hit Enter. Proceed to the next exercise!")
+success_msg("Nagyon jó! Ahhoz, hogy megnézd a vektoraid tartalmát, ne feledd, hogy bármikor egyszerűen beírhatod a változó nevét a konzolba, és lenyomhatod az Enter billentyűt. Folytasd a következő gyakorlattal!")
 ```
 
 ---
 
-## Naming a vector
+## Vektor elnevezése
 
 ```yaml
 type: NormalExercise
@@ -206,18 +206,18 @@ skills:
   - 1
 ```
 
-As a data analyst, it is important to have a clear view on the data that you are using. Understanding what each element refers to is therefore essential. 
+Adatelemzőként fontos, hogy tisztán lásd, milyen adatokkal dolgozol. Éppen ezért elengedhetetlen, hogy tudd, melyik elem mire utal. 
 
-In the previous exercise, we created a vector with your winnings over the week. Each vector element refers to a day of the week but it is hard to tell which element belongs to which day. It would be nice if you could show that in the vector itself. 
+Az előző gyakorlatban létrehoztunk egy vektort a heti nyereményeiddel. Minden vektorelem a hét egy napjára utal, de nehéz megállapítani, melyik elem melyik naphoz tartozik. Jó lenne, ha ezt magában a vektorban is fel tudnád tüntetni. 
 
-You can give a name to the elements of a vector with the `names()` function. Have a look at this example:
+A `names()` függvénnyel nevet adhatsz a vektor elemeinek. Nézd meg ezt a példát:
 
 ```
 some_vector <- c("John Doe", "poker player")
 names(some_vector) <- c("Name", "Profession")
 ```
 
-This code first creates a vector `some_vector` and then gives the two elements a name. The first element is assigned the name `Name`, while the second element is labeled `Profession`. Printing the contents to the console yields following output:
+Ez a kód először létrehoz egy `some_vector` nevű vektort, majd elnevezi a két elemét. Az első elem neve `Name` lesz, a másodiké pedig `Profession`. Ha kiírod a tartalmát a konzolra, a következő kimenetet kapod:
 
 ```
           Name     Profession 
@@ -225,10 +225,10 @@ This code first creates a vector `some_vector` and then gives the two elements a
 ```
 
 `@instructions`
-- The code in the editor names the elements in `poker_vector` with the days of the week. Add code to do the same thing for `roulette_vector`.
+- A szerkesztőben lévő kód elnevezi a `poker_vector` elemeit a hét napjaival. Egészítsd ki a kódot úgy, hogy ugyanezt tegye a `roulette_vector` esetében is.
 
 `@hint`
-You can use `names(roulette_vector)` to set the names of the variable `roulette_vector`. Make sure to use the same vector with the days of the week as names. Remember that R is case sensitive!
+A(z) `names(roulette_vector)` paranccsal állíthatod be a(z) `roulette_vector` változó neveit. Ügyelj rá, hogy ugyanazt a hét napjait tartalmazó vektort használd névként. Ne feledd, hogy az R megkülönbözteti a kis- és nagybetűket!
 
 `@pre_exercise_code`
 ```{r}
@@ -267,21 +267,21 @@ names(roulette_vector) <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 
 `@sct`
 ```{r}
-ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Do not change the values inside `poker_vector`; they were already coded for you.")
+ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Ne változtassa meg a `poker_vector` belsejében lévő értékeket; azok már elő voltak készítve Önnek.")
 
-ex() %>% check_object("roulette_vector") %>% check_equal(incorrect_msg = "Do not change the values inside `roulette_vector`; they were already coded for you.")
+ex() %>% check_object("roulette_vector") %>% check_equal(incorrect_msg = "Ne változtassa meg a `roulette_vector` belsejében lévő értékeket; azok már elő voltak készítve Önnek.")
 
-ex() %>% check_object("poker_vector") %>% check_equal(eq_condition = 'equal', incorrect_msg = "Do not change the code that names the elements in `poker_vector`; focus on `roulette_vector`!")
+ex() %>% check_object("poker_vector") %>% check_equal(eq_condition = 'equal', incorrect_msg = "Ne változtassa meg a kódot, amely elnevezi a `poker_vector` elemeit; koncentráljon a `roulette_vector`-ra!")
 
-ex() %>% check_object("roulette_vector") %>% check_equal(eq_condition = 'equal',incorrect_msg = "Make sure that you assign the correct names vector to `roulette_vector`. Use the exact same vector as the one that was used to name `poker_vector`.")
+ex() %>% check_object("roulette_vector") %>% check_equal(eq_condition = 'equal',incorrect_msg = "Győződjön meg róla, hogy a megfelelő névvektort rendeli a `roulette_vector`-hoz. Használja pontosan ugyanazt a vektort, amelyet a `poker_vector` elnevezéséhez is használtak.")
 
 
-success_msg("Well done! Continue to the next exercise.")
+success_msg("Szép munka! Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Naming a vector (2)
+## Vektor elnevezése (2)
 
 ```yaml
 type: NormalExercise
@@ -291,18 +291,18 @@ skills:
   - 1
 ```
 
-If you want to become a good statistician, you have to become efficient.
+Ha jó statisztikus szeretnél lenni, hatékonnyá kell válnod.
 
-In the previous exercises you probably experienced that it is boring and frustrating to type and retype information such as the days of the week. However, when you look at it from a higher perspective, there is a more efficient way to do this, namely, to assign the days of the week vector to a **variable**! 
+Az előző gyakorlatokban valószínűleg megtapasztaltad, mennyire unalmas és bosszantó újra és újra begépelni az olyan információkat, mint a hét napjai. Ha azonban kicsit távolabbról nézzük a dolgot, van erre egy hatékonyabb megoldás is: rendeld a hét napjait tartalmazó vektort egy **változóhoz**!
 
-Just like you did with your poker and roulette returns, you can also create a variable that contains the days of the week. This way you can use and re-use it.
+Ugyanúgy, ahogyan a póker- és rulettnyereményeiddel tetted, létrehozhatsz egy olyan változót is, amely a hét napjait tartalmazza. Így újra és újra felhasználhatod.
 
 `@instructions`
-- A variable `days_vector` that contains the days of the week has already been created for you.
-- Use `days_vector` to set the names of `poker_vector` and `roulette_vector`.
+- Már létrehoztunk neked egy `days_vector` nevű változót, amely a hét napjait tartalmazza.
+- A `days_vector` segítségével állítsd be a `poker_vector` és a `roulette_vector` neveit.
 
 `@hint`
-You can use `names(poker_vector) <- days_vector` to set the names of the elements `poker_vector`. Do a similar thing for `roulette_vector`.
+A `names(poker_vector) <- days_vector` paranccsal beállíthatod a `poker_vector` elemeinek neveit. Tedd meg ugyanezt a `roulette_vector` esetében is.
 
 `@pre_exercise_code`
 ```{r}
@@ -343,7 +343,7 @@ names(roulette_vector) <- days_vector
 
 `@sct`
 ```{r}
-msg <- "Do not changes the predefined variables `poker_vector`, `roulette_vector` or `days_vector`."
+msg <- "Ne változtassa meg az előre definiált `poker_vector`, `roulette_vector` vagy `days_vector` változókat."
 
 ex() %>% check_object("poker_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -351,17 +351,17 @@ ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(in
 
 ex() %>% check_object("days_vector", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Make sure that you assign `days_vector` to the names of `poker_vector`.", eq_condition = "equal",)
+ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Győződjön meg róla, hogy a `days_vector`-t rendeli hozzá a `poker_vector` neveihez.", eq_condition = "equal",)
 
-ex() %>% check_object("roulette_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = "Make sure that you assign `days_vector` to the names of `roulette_vector`.")
+ex() %>% check_object("roulette_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = "Győződjön meg róla, hogy a `days_vector`-t rendeli hozzá a `roulette_vector` neveihez.")
 
 
-success_msg("Nice one! A word of advice: try to avoid code duplication at all times. Continue to the next exercise and learn how to do arithmetic with vectors!")
+success_msg("Szép munka! Egy jó tanács: mindig igyekezzen elkerülni a kód duplikálását. Folytassa a következő gyakorlattal, és tanulja meg, hogyan végezhet számtani műveleteket vektorokkal!")
 ```
 
 ---
 
-## Calculating total winnings
+## A teljes nyeremény kiszámítása
 
 ```yaml
 type: NormalExercise
@@ -371,17 +371,17 @@ skills:
   - 1
 ```
 
-Now that you have the poker and roulette winnings nicely as named vectors, you can start doing some data analytical magic. 
+Most, hogy a póker- és rulettnyereményeid szépen elnevezett vektorokként állnak rendelkezésre, elkezdhetsz némi adatelemzési varázslatot végezni.
 
-You want to find out the following type of information:
+A következő típusú információkra vagy kíváncsi:
 
-- How much has been your overall profit or loss per day of the week?
-- Have you lost money over the week in total?
-- Are you winning/losing money on poker or on roulette?
+- Mekkora volt az összesített napi nyereséged vagy veszteséged a hét egyes napjain?
+- Veszítettél-e összesen pénzt a hét folyamán?
+- Nyersz vagy veszítesz pénzt pókeren vagy ruletten?
 
-To get the answers, you have to do arithmetic calculations on vectors. 
+A válaszokhoz számtani műveleteket kell végezned a vektorokon.
 
-It is important to know that if you sum two vectors in R, it takes the element-wise sum. For example, the following three statements are completely equivalent:
+Fontos tudni, hogy ha R-ben összeadsz két vektort, az elemenkénti összeget kapod. Például a következő három utasítás teljesen egyenértékű:
 
 ```
 c(1, 2, 3) + c(4, 5, 6)
@@ -389,7 +389,7 @@ c(1 + 4, 2 + 5, 3 + 6)
 c(5, 7, 9)
 ```
 
-You can also do the calculations with variables that represent vectors:
+A számításokat vektorokat tartalmazó változókkal is elvégezheted:
 
 ```
 a <- c(1, 2, 3) 
@@ -398,11 +398,11 @@ c <- a + b
 ```
 
 `@instructions`
-- Take the sum of the variables `A_vector` and `B_vector` and assign it to `total_vector`.
-- Inspect the result by printing out `total_vector`.
+- Add össze az `A_vector` és a `B_vector` változókat, majd rendeld az eredményt a `total_vector`-hoz.
+- Ellenőrizd az eredményt a `total_vector` kiíratásával.
 
 `@hint`
-Use the `+` operator to sum `A_vector` and `B_vector`. Use `<-` to assign the result to `total_vector`.
+Használd a `+` operátort az `A_vector` és a `B_vector` összeadásához. A `<-` jellel rendeld az eredményt a `total_vector`-hoz.
 
 `@pre_exercise_code`
 ```{r}
@@ -435,21 +435,21 @@ total_vector
 
 `@sct`
 ```{r}
-msg <- "Do not change the contents of `A_vector` or `B_vector`!"
+msg <- "Ne változtassa meg az `A_vector` vagy a `B_vector` tartalmát!"
 ex() %>% check_object("A_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("B_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("total_vector") %>% check_equal(incorrect_msg = "Make sure that `total_vector` contains the sum of `A_vector` and `B_vector`.")
+ex() %>% check_object("total_vector") %>% check_equal(incorrect_msg = "Győződjön meg róla, hogy a `total_vector` az `A_vector` és a `B_vector` összegét tartalmazza.")
 
-ex() %>% check_output_expr("total_vector", missing_msg = "Don't forget to print out `total_vector`! Simply write `total_vector` on a new line.")
+ex() %>% check_output_expr("total_vector", missing_msg = "Ne felejtse el kiíratni a `total_vector`-t! Egyszerűen írja be, hogy `total_vector`, egy új sorba.")
 
-success_msg("Good job! Continue to the next exercise.")
+success_msg("Szép munka! Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Calculating total winnings (2)
+## A teljes nyereség kiszámítása (2)
 
 ```yaml
 type: NormalExercise
@@ -459,15 +459,15 @@ skills:
   - 1
 ```
 
-Now you understand how R does arithmetic with vectors, it is time to get those Ferraris in your garage! First, you need to understand what the overall profit or loss per day of the week was. The total daily profit is the sum of the profit/loss you realized on poker per day, and the profit/loss you realized on roulette per day. 
+Most, hogy már érted, hogyan végez R-ben aritmetikai műveleteket vektorokkal, ideje beszerezni azokat a Ferrarikat a garázsodba! Először is tudnod kell, mekkora volt a teljes napi nyereség vagy veszteség a hét egyes napjain. A teljes napi profit a pókeren és a rulettasztalnál elért napi nyereség vagy veszteség összege.
 
-In R, this is just the sum of `roulette_vector` and `poker_vector`.
+R-ben ez egyszerűen a `roulette_vector` és a `poker_vector` összege.
 
 `@instructions`
-Assign to the variable `total_daily` how much you won or lost on each day in total (poker and roulette combined).
+Rendeld a `total_daily` változóhoz, hogy az egyes napokon mennyit nyertél vagy vesztettél összesen (pókeren és rulettasztalnál együtt).
 
 `@hint`
-Similar to the previous exercise, assign the sum of two vectors to a new variable, `total_daily`.
+Az előző gyakorlathoz hasonlóan add össze a két vektort, és az eredményt rendeld hozzá egy új, `total_daily` nevű változóhoz.
 
 `@pre_exercise_code`
 ```{r}
@@ -502,22 +502,22 @@ total_daily <- poker_vector + roulette_vector
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "Ne változtasson semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal( incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
-ex() %>% check_object("total_daily") %>% check_equal(incorrect_msg = "Make sure that you assign the sum of `poker_vector` and `roulette_vector` to `total_daily`.")
+ex() %>% check_object("total_daily") %>% check_equal(incorrect_msg = "Győződjön meg arról, hogy a `poker_vector` és a `roulette_vector` összegét a `total_daily` változóhoz rendeli.")
 
 
-success_msg("Great! Continue to the next exercise.")
+success_msg("Nagyszerű! Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Calculating total winnings (3)
+## A nyeremény összesítése (3)
 
 ```yaml
 type: NormalExercise
@@ -527,21 +527,21 @@ skills:
   - 1
 ```
 
-Based on the previous analysis, it looks like you had a mix of good and bad days. This is not what your ego expected, and you wonder if there may be a very tiny chance you have lost money over the week in total? 
+Az eddigi elemzés alapján úgy tűnik, vegyesen voltak jó és rossz napjaid. Ez nem egészen az, amit az önbizalmad várt, és felmerül benned a kérdés: vajon van-e esély arra, hogy a héten összességében veszítettél pénzt?
 
-A function that helps you to answer this question is `sum()`. It calculates the sum of all elements of a vector. For example, to calculate the total amount of money you have lost/won with poker you do: 
+Ennek kiderítésében segít a `sum()` függvény. Ez egy vektor összes elemének összegét számítja ki. Például a pókerrel elért teljes nyereséged/veszteséged kiszámításához ezt írnád:
 
 ```
 total_poker <- sum(poker_vector)
 ```
 
 `@instructions`
-- Calculate the total amount of money that you have won/lost with roulette and assign to the variable `total_roulette`.
-- Now that you have the totals for roulette and poker, you can easily calculate `total_week` (which is the sum of all gains and losses of the week).
-- Print out `total_week`.
+- Számítsd ki a rulettel nyert/vesztett teljes pénzösszeget, és rendeld hozzá a `total_roulette` változóhoz.
+- Most, hogy megvan a rulett és a póker összesített eredménye, könnyen kiszámíthatod a `total_week` értékét (ami a hét összes nyereségének és veszteségének összege).
+- Írasd ki a `total_week` értékét.
 
 `@hint`
-Use the `sum()` function to get the total of the `roulette_vector`. `total_week` is then the sum of `total_roulette` and `total_poker`.
+Használd a `sum()` függvényt, hogy megkapd a `roulette_vector` összegét. A `total_week` ezután a `total_roulette` és a `total_poker` összege lesz.
 
 `@pre_exercise_code`
 ```{r}
@@ -594,27 +594,27 @@ total_week
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "Ne változtass semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 ex()  %>% check_object("days_vector", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 ex() %>% check_object("poker_vector",  undefined_msg = msg, ) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 
-ex() %>% check_object("total_poker") %>% check_equal(incorrect_msg = "Make sure that you assign to `total_poker` the sum of the `poker_vector`.")
+ex() %>% check_object("total_poker") %>% check_equal(incorrect_msg = "Győződj meg róla, hogy a `total_poker`-hez a `poker_vector` összegét rendeled hozzá.")
 
-ex() %>% check_object("total_roulette") %>% check_equal(incorrect_msg = "Make sure that you assign to `total_roulette` the sum of the `roulette_vector`.")
+ex() %>% check_object("total_roulette") %>% check_equal(incorrect_msg = "Győződj meg róla, hogy a `total_roulette`-hez a `roulette_vector` összegét rendeled hozzá.")
 
-ex() %>% check_object("total_week") %>% check_equal(incorrect_msg = "Make sure that you assign to `total_week` the sum of the other two total vectors: `total_roulette` and `total_poker`.")
+ex() %>% check_object("total_week") %>% check_equal(incorrect_msg = "Győződj meg róla, hogy a `total_week`-hez a másik két összegvektor összegét rendeled hozzá: `total_roulette` és `total_poker`.")
 
-ex() %>% check_output_expr("total_week", missing_msg = "Don't forget to write `total_week` on a new line to print out the variable.")
+ex() %>% check_output_expr("total_week", missing_msg = "Ne felejtsd el új sorba írni a `total_week`-et, hogy kiírd a változó értékét.")
 
-success_msg("Well done. This is pretty bad news...")
+success_msg("Szép munka. Ez elég rossz hír...")
 ```
 
 ---
 
-## Comparing total winnings
+## Az összesített nyeremények összehasonlítása
 
 ```yaml
 type: NormalExercise
@@ -624,17 +624,17 @@ skills:
   - 1
 ```
 
-Oops, it seems like you are losing money. Time to rethink and adapt your strategy! This will require some deeper analysis... 
+Hoppá, úgy tűnik, hogy veszítesz! Ideje újragondolni és módosítani a stratégiádat! Ehhez egy kicsit mélyebb elemzésre lesz szükség…
 
-After a short brainstorm in your hotel's jacuzzi, you realize that a possible explanation might be that your skills in roulette are not as well developed as your skills in poker. So maybe your total gains in poker are higher (or `>` ) than in roulette.
+Egy rövid tűnődés után a hotel jakuzzijában rájössz, hogy ennek az lehet az oka, hogy a rulettben nem vagy annyira jó, mint a pókerben. Lehet, hogy a pókerben elért összesített nyereményed magasabb (vagyis `>`), mint a rulettben.
 
 `@instructions`
-- Calculate `total_poker` and `total_roulette` as in the previous exercise. Use the `sum()` function twice.
-- Check if your total gains in poker are higher than for roulette by using a comparison. Simply print out the result of this comparison. What do you conclude, should you focus on roulette or on poker?
+- Számítsd ki a `total_poker` és a `total_roulette` értékeket ugyanúgy, mint az előző gyakorlatban. Használd kétszer a `sum()` függvényt.
+- Egy összehasonlítással ellenőrizd, hogy a pókerben elért összesített nyereményed magasabb-e, mint a rulettben. Egyszerűen írasd ki ennek az összehasonlításnak az eredményét. Mi a következtetésed: a rulettre vagy a pókerre érdemes koncentrálnod?
 
 `@hint`
-- You partly calculated the answer to this question in the previous exercise already!
-- To check if 6 is larger than 5, you type `6 > 5`. This returns a logical value (`TRUE` or `FALSE`).
+- Az előző gyakorlatban már részben kiszámoltad a választ erre a kérdésre!
+- Ha ellenőrizni szeretnéd, hogy a 6 nagyobb-e, mint az 5, írd be, hogy `6 > 5`. Ez egy logikai értéket ad eredményül (`TRUE` vagy `FALSE`).
 
 `@pre_exercise_code`
 ```{r}
@@ -677,7 +677,7 @@ total_poker > total_roulette
 
 `@sct`
 ```{r}
-msg <- "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg <- "Ne változtasson semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 ex()  %>% check_object("days_vector", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector", undefined_msg = msg)  %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
@@ -685,16 +685,16 @@ ex() %>% check_object("poker_vector", undefined_msg = msg)  %>% check_equal(eq_c
 ex() %>% check_object("roulette_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 
-ex()  %>% check_object("total_poker")  %>% check_equal(incorrect_msg = "Make sure that you assign to `total_poker` the sum of the `poker_vector`. Use `sum()`.")
-ex()  %>% check_object("total_roulette")  %>% check_equal(incorrect_msg = "Make sure that you assign to `total_roulette` the sum of the `roulette_vector`. Use `sum()`.")
-ex() %>% check_output_expr("total_poker > total_roulette",missing_msg = "Have you correctly carried out the comparison? To check if `total_poker` is greater than `total_roulette`, you can use `total_poker > total_roulette`.")
+ex()  %>% check_object("total_poker")  %>% check_equal(incorrect_msg = "Győződjön meg arról, hogy a `total_poker` értékéül a `poker_vector` összegét adja. Használja a `sum()` függvényt.")
+ex()  %>% check_object("total_roulette")  %>% check_equal(incorrect_msg = "Győződjön meg arról, hogy a `total_roulette` értékéül a `roulette_vector` összegét adja. Használja a `sum()` függvényt.")
+ex() %>% check_output_expr("total_poker > total_roulette",missing_msg = "Helyesen végezte el az összehasonlítást? Annak ellenőrzéséhez, hogy a `total_poker` nagyobb-e, mint a `total_roulette`, használhatja a `total_poker > total_roulette` kifejezést.")
 
-success_msg("Good job! Continue to the next exercise.")
+success_msg("Szép munka! Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Vector selection: the good times
+## Vektorválasztás: a jó napok
 
 ```yaml
 type: NormalExercise
@@ -704,17 +704,17 @@ skills:
   - 1
 ```
 
-Your hunch seemed to be right. It appears that the poker game is more your cup of tea than roulette. 
+Úgy tűnik, jó megérzésed volt. A póker jobban megy neked, mint a rulett.
 
-Another possible route for investigation is your performance at the beginning of the working week compared to the end of it. You did have a couple of Margarita cocktails at the end of the week... 
+Érdemes azt is megvizsgálnod, hogyan teljesítesz a hét elején a hét végéhez képest. A hét végén azért meg is ittál pár margaritát...
 
-To answer that question, you only want to focus on a selection of the `total_vector`. In other words, our goal is to select specific elements of the vector. To select elements of a vector (and later matrices, data frames, ...), you can use square brackets. Between the square brackets, you indicate what elements to select. For example, to select the first element of the vector, you type `poker_vector[1]`. To select the second element of the vector, you type `poker_vector[2]`, etc. Notice that the first element in a vector has index 1, not 0 as in many other programming languages.
+Ehhez a kérdéshez csak a `total_vector` egy részére lesz szükséged. Vagyis a cél az, hogy a vektor meghatározott elemeit válaszd ki. Vektorok (és később mátrixok, adatkeretek stb.) elemeinek kiválasztásához szögletes zárójeleket használhatsz. A szögletes zárójelek között adod meg, hogy mely elemeket szeretnéd kiválasztani. Például a vektor első elemének kiválasztásához a `poker_vector[1]` kódot írod be. A második elem kiválasztásához a `poker_vector[2]` kódot használod, és így tovább. Figyeld meg, hogy egy vektor első eleme az 1-es indexet kapja, nem a 0-t, mint sok más programozási nyelvben.
 
 `@instructions`
-Assign the poker results of <span translate="no">Wednesday</span> to the variable `poker_wednesday`.
+Rendeld a <span translate="no">szerdai</span> póker eredményt a `poker_wednesday` változóhoz.
 
 `@hint`
-Wednesday is the third element of `poker_vector`, and can thus be selected with `poker_vector[3]`.
+A szerda a `poker_vector` harmadik eleme, tehát a `poker_vector[3]` paranccsal választhatod ki.
 
 `@pre_exercise_code`
 ```{r}
@@ -749,22 +749,22 @@ poker_wednesday <- poker_vector[3]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "Ne változtass semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("poker_wednesday", undefined_msg = "Please make sure to define a variable `poker_wednesday`.") %>% check_equal(incorrect_msg = "It looks like `poker_wednesday` does not contain the correct value of the `poker_vector`.")
+ex() %>% check_object("poker_wednesday", undefined_msg = "Kérjük, győződjön meg róla, hogy definiálta a `poker_wednesday` változót.") %>% check_equal(incorrect_msg = "Úgy tűnik, a `poker_wednesday` nem a `poker_vector` megfelelő értékét tartalmazza.")
 
 
-success_msg("Great! R also makes it possible to select multiple elements from a vector at once. Learn how in the next exercise!")
+success_msg("Nagyszerű! Az R lehetővé teszi azt is, hogy egyszerre több elemet válasszunk ki egy vektorból. A következő gyakorlatban megtudhatja, hogyan!")
 ```
 
 ---
 
-## Vector selection: the good times (2)
+## Vektorok kiválasztása: a jó napok (2)
 
 ```yaml
 type: NormalExercise
@@ -774,19 +774,19 @@ skills:
   - 1
 ```
 
-How about analyzing your midweek results? 
+Mi a helyzet a hét közepi eredményeid elemzésével?
 
-To select multiple elements from a vector, you can add square brackets at the end of it. You can indicate between the brackets what elements should be selected. For example: suppose you want to select the first and the fifth day of the week: use the vector `c(1, 5)` between the square brackets. For example, the code below selects the first and fifth element of `poker_vector`:
+Ahhoz, hogy több elemet is kiválassz egy vektorból, szögletes zárójeleket adhatsz a végéhez. A zárójelek között megadhatod, mely elemeket szeretnéd kiválasztani. Például: tegyük fel, hogy a hét első és ötödik napját szeretnéd kiválasztani - ekkor a `c(1, 5)` vektort add meg a szögletes zárójelek között. Az alábbi kód például a `poker_vector` első és ötödik elemét választja ki:
 
 ```
 poker_vector[c(1, 5)]
 ```
 
 `@instructions`
-Assign the poker results of <span translate="no">Tuesday, Wednesday</span> and <span translate="no">Thursday</span> to the variable `poker_midweek`.
+Rendeld hozzá a <span translate="no">Tuesday, Wednesday</span> és <span translate="no">Thursday</span> napok póker eredményeit a `poker_midweek` változóhoz.
 
 `@hint`
-Use the vector `c(2, 3, 4)` between square brackets to select the correct elements of `poker_vector`.
+Használd a `c(2, 3, 4)` vektort a szögletes zárójelek között, hogy kiválaszd a `poker_vector` megfelelő elemeit.
 
 `@pre_exercise_code`
 ```{r}
@@ -821,21 +821,21 @@ poker_midweek <- poker_vector[c(2, 3, 4)]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "Ne változtasson semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("poker_midweek") %>% check_equal(incorrect_msg = "It looks like `poker_midweek` does not contain the correct values from `poker_vector`. You can use the vector `c(2, 3, 4)` inside square brackets.")
+ex() %>% check_object("poker_midweek") %>% check_equal(incorrect_msg = "Úgy tűnik, hogy a `poker_midweek` nem a megfelelő értékeket tartalmazza a `poker_vector`-ból. Használhatja a `c(2, 3, 4)` vektort szögletes zárójelek között.")
 
-success_msg("Well done! Continue to the next exercise to specialize in vector selection some more!");
+success_msg("Szép munka! Folytassa a következő gyakorlattal, hogy még jobban elmélyedjen a vektorok kiválasztásában!");
 ```
 
 ---
 
-## Vector selection: the good times (3)
+## Vektor kiválasztása: a szép napok (3)
 
 ```yaml
 type: NormalExercise
@@ -845,15 +845,15 @@ skills:
   - 1
 ```
 
-Selecting multiple elements of `poker_vector` with `c(2, 3, 4)` is not very convenient. Statisticians created an easier way to do this: `c(2, 3, 4)` can be abbreviated to`2:4`, which generates a vector with all natural numbers from 2 up to 4.
+A `poker_vector` több elemét kiválasztani a `c(2, 3, 4)` segítségével nem túl kényelmes. A statisztikusok kitaláltak egy egyszerűbb módot: a `c(2, 3, 4)` rövidíthető `2:4`-re, ami egy vektort hoz létre a 2-től 4-ig terjedő összes természetes számmal.
 
-So, another way to find the mid-week results is `poker_vector[2:4]`. Notice how the vector `2:4` is placed between the square brackets to select element 2 up to 4.
+Így a hét közepi eredmények megtalálásának másik módja a `poker_vector[2:4]`. Figyeld meg, hogy a `2:4` vektort hogyan helyezzük a szögletes zárójelek közé a 2. és 4. elem közötti kiválasztáshoz.
 
 `@instructions`
-Assign to `roulette_selection_vector` the roulette results from <span translate="no">Tuesday</span> up to <span translate="no">Friday</span>; make use of `:` if it makes things easier for you.
+Rendeld hozzá a `roulette_selection_vector`-hoz a <span translate="no">kedd</span>től <span translate="no">péntek</span>ig tartó rulett-eredményeket; használd a `:`-ot, ha ezzel egyszerűbb dolgod van.
 
 `@hint`
-Assign a selection of `roulette_vector` to `roulette_selection_vector` by placing `2:5` between square brackets.
+Rendeld hozzá a `roulette_vector` egy részletét a `roulette_selection_vector`-hoz úgy, hogy a `2:5`-öt tedd szögletes zárójelek közé.
 
 `@pre_exercise_code`
 ```{r}
@@ -888,21 +888,21 @@ roulette_selection_vector <- roulette_vector[2:5]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "Ne változtasson semmit a `poker_vector` és a `roulette_vector` meghatározásán és elnevezésén."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal( eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("roulette_selection_vector", undefined_msg = "Please make sure to define a variable `roulette_selection_vector`.") %>% check_equal(incorrect_msg = "It looks like `roulette_selection_vector` does not contain the correct selection from `roulette_vector`. Make sure to to use the right indexes.")
+ex() %>% check_object("roulette_selection_vector", undefined_msg = "Kérjük, győződjön meg róla, hogy definiálta a `roulette_selection_vector` nevű változót.") %>% check_equal(incorrect_msg = "Úgy tűnik, hogy a `roulette_selection_vector` nem a megfelelő kiválasztást tartalmazza a `roulette_vector`-ból. Győződjön meg róla, hogy a megfelelő indexeket használja.")
 
-success_msg("Awesome! The colon operator is extremely useful and very often used in R programming, so remember it well. Proceed to the next exercise.")
+success_msg("Nagyszerű! A kettőspont operátor rendkívül hasznos, és nagyon gyakran használják az R programozásban, ezért jegyezze meg jól. Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Vector selection: the good times (4)
+## Vektorok kiválasztása: a jó napok (4)
 
 ```yaml
 type: NormalExercise
@@ -912,27 +912,27 @@ skills:
   - 1
 ```
 
-Another way to tackle the previous exercise is by using the names of the vector elements (<span translate="no">Monday, Tuesday,</span> ...) instead of their numeric positions. For example, 
+Az előző gyakorlat egy másik megoldása, ha a vektor elemeinek nevét (<span translate="no">Monday, Tuesday,</span> ...) használod a numerikus pozíciók helyett. Például:
 
 ```
 poker_vector["Monday"]
 ```
 
-will select the first element of `poker_vector` since `"Monday"` is the name of that first element.
+ez kiválasztja a `poker_vector` első elemét, mivel a `"Monday"` az első elem neve.
 
-Just like you did in the previous exercise with numerics, you can also use the element names to select multiple elements, for example: 
+Ahogy az előző gyakorlatban a számokkal tetted, az elemek nevét is használhatod több elem kiválasztására, például:
 
 ```
 poker_vector[c("Monday","Tuesday")]
 ```
 
 `@instructions`
-- Select the first three elements in `poker_vector` by using their names: `"Monday"`, `"Tuesday"` and `"Wednesday"`. Assign the result of the selection to `poker_start`.
-- Calculate the average of the values in `poker_start` with the `mean()` function. Simply print out the result so you can inspect it.
+- Válaszd ki a `poker_vector` első három elemét a nevük alapján: `"Monday"`, `"Tuesday"` és `"Wednesday"`. A kiválasztás eredményét rendeld hozzá a `poker_start` nevű változóhoz.
+- Számítsd ki a `poker_start`-ban lévő értékek átlagát a `mean()` függvénnyel. Egyszerűen írasd ki az eredményt, hogy megnézhesd.
 
 `@hint`
-- You can use `c("Monday", "Tuesday", "Wednesday")` inside square brackets to subset `poker_vector` appropriately.
-- You can use `mean(poker_start)` to get the mean of the elements in `poker_start`. You do not need the mean of all poker elements, but only of the first three days.
+- A `c("Monday", "Tuesday", "Wednesday")` kódot használhatod szögletes zárójelben a `poker_vector` megfelelő leválogatásához.
+- A `mean(poker_start)` függvénnyel kiszámíthatod a `poker_start` elemeinek átlagát. Nincs szükséged az összes poker elem átlagára, csak az első három napéra.
 
 `@pre_exercise_code`
 ```{r}
@@ -973,23 +973,23 @@ mean(poker_start)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "Ne változtass semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("poker_start") %>% check_equal(incorrect_msg = "It looks like `poker_start` does not contain the first three values of `poker_vector`. You can use `c(\"Monday\", \"Tuesday\", \"Wednesday\")` inside square brackets to do this.")
+ex() %>% check_object("poker_start") %>% check_equal(incorrect_msg = "Úgy tűnik, hogy a `poker_start` nem tartalmazza a `poker_vector` első három értékét. Ehhez használhatod a `c(\"Monday\", \"Tuesday\", \"Wednesday\")` kifejezést szögletes zárójelek között.")
 
-ex() %>% check_output_expr("mean(poker_start)", missing_msg = "Have you correctly calculated the average of the values in `poker_start` and printed it out? Use `mean(poker_start)`.")
+ex() %>% check_output_expr("mean(poker_start)", missing_msg = "Helyesen kiszámoltad és kiírattad a `poker_start` értékeinek átlagát? Használd a `mean(poker_start)` kifejezést.")
 
-success_msg("Good job! Apart from subsetting vectors by index or by name, you can also subset vectors by comparison. The next exercises will show you how!")
+success_msg("Szép munka! A vektorok index vagy név szerinti részhalmazának képzése mellett a vektorokat összehasonlítás alapján is lehet részhalmazokra bontani. A következő gyakorlatok megmutatják, hogyan!")
 ```
 
 ---
 
-## Selection by comparison - Step 1
+## Kiválasztás összehasonlítással – 1. lépés
 
 ```yaml
 type: NormalExercise
@@ -999,32 +999,32 @@ skills:
   - 1
 ```
 
-By making use of comparison operators, we can approach the previous question in a more proactive way. 
+Az összehasonlító operátorok segítségével proaktívabban is megközelíthetjük az előző kérdést.
 
-The (logical) comparison operators known to R are:
+Az R által ismert (logikai) összehasonlító operátorok:
 
-- `<` for less than
-- `>` for greater than
-- `<=` for less than or equal to
-- `>=` for greater than or equal to
-- `==` for equal to each other
-- `!=` not equal to each other
+- `<` kisebb, mint
+- `>` nagyobb, mint
+- `<=` kisebb vagy egyenlő, mint
+- `>=` nagyobb vagy egyenlő, mint
+- `==` egyenlő egymással
+- `!=` nem egyenlő egymással
 
-As seen in the previous chapter, stating `6 > 5` returns `TRUE`. The nice thing about R is that you can use these comparison operators also on vectors. For example:
+Ahogy azt az előző fejezetben láttuk, a `6 > 5` kiértékelése `TRUE` értéket ad vissza. Az R-ben az a jó, hogy ezeket az összehasonlító operátorokat vektorokon is használhatod. Például:
 
 ```
 c(4, 5, 6) > 5
 [1] FALSE FALSE TRUE
 ```
 
-This command tests for every element of the vector if the condition stated by the comparison operator is `TRUE` or `FALSE`.
+Ez a parancs a vektor minden egyes elemére megvizsgálja, hogy az összehasonlító operátor által megadott feltétel `TRUE` vagy `FALSE`.
 
 `@instructions`
-- Check which elements in `poker_vector` are positive (i.e. > 0) and assign this to `selection_vector`. 
-- Print out `selection_vector` so you can inspect it. The printout tells you whether you won (`TRUE`) or lost (`FALSE`) any money for each day.
+- Ellenőrizd, mely elemek pozitívak (azaz > 0) a `poker_vector`-ban, és add az eredményt a `selection_vector`-hoz. 
+- Írasd ki a `selection_vector`-t, hogy megvizsgálhasd. A kiírt eredmény megmutatja, hogy az adott napon nyertél (`TRUE`) vagy vesztettél (`FALSE`) pénzt.
 
 `@hint`
-In order to check for which days your poker gains are positive, R should check for each element of `poker_vector` whether it is larger than zero. `some_vector > 0` is the way to tell R what you are after.
+Ahhoz, hogy megnézd, mely napokon pozitív a pókernyereményed, az R-nek minden egyes eleménél ellenőriznie kell a `poker_vector`-ban, hogy nagyobb-e nullánál. A `some_vector > 0` segítségével tudod megmondani az R-nek, hogy mit szeretnél.
 
 `@pre_exercise_code`
 ```{r}
@@ -1065,23 +1065,23 @@ selection_vector
 
 `@sct`
 ```{r}
-msg <- "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg <- "Ne változtasson semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "It looks like `selection_vector` does not contain the correct result. Remember that R uses element wise operations for vectors.")
+ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "Úgy tűnik, hogy a `selection_vector` nem tartalmazza a helyes eredményt. Ne feledje, hogy az R elemenkénti műveleteket használ a vektorok esetében.")
 
-ex() %>% check_output_expr("selection_vector", missing_msg = "Don't forget to print out `selection_vector` by writing the variable name on a new line.")
+ex() %>% check_output_expr("selection_vector", missing_msg = "Ne felejtse el kiíratni a `selection_vector` értékét úgy, hogy a változó nevét egy új sorba írja.")
 
-success_msg("Great!")
+success_msg("Szép munka!")
 ```
 
 ---
 
-## Selection by comparison - Step 2
+## Kiválasztás összehasonlítással – 2. lépés
 
 ```yaml
 type: NormalExercise
@@ -1091,23 +1091,23 @@ skills:
   - 1
 ```
 
-Working with comparisons will make your data analytical life easier. Instead of selecting a subset of days to investigate yourself (like before), you can simply ask R to return only those days where you realized a positive return for poker. 
+Az összehasonlítások használatával sokkal könnyebb lesz az adatelemzés. Ahelyett, hogy magad válogatnád ki a megvizsgálandó napokat (mint korábban), egyszerűen megkérheted R-t, hogy csak azokat a napokat adja vissza, amelyeken pozitív nyereséget értél el pókeren. 
 
-In the previous exercises you used `selection_vector <- poker_vector > 0` to find the days on which you had a positive poker return. Now, you would like to know not only the days on which you won, but also how much you won on those days. 
+Az előző gyakorlatokban a `selection_vector <- poker_vector > 0` kóddal találtad meg azokat a napokat, amelyeken pozitív volt a pókeres eredményed. Most azonban nemcsak azt szeretnéd tudni, mely napokon nyertél, hanem azt is, hogy mennyit nyertél ezeken a napokon. 
 
-You can select the desired elements, by putting `selection_vector` between the square brackets that follow `poker_vector`:
+A kívánt elemeket úgy választhatod ki, hogy a `poker_vector` utáni szögletes zárójelek közé beírod a `selection_vector`-t:
 
 ```
 poker_vector[selection_vector]
 ```
 
-R knows what to do when you pass a logical vector in square brackets: it will only select the elements that correspond to `TRUE` in `selection_vector`.
+Az R tudja, mit kell tennie, ha egy logikai vektort adsz meg szögletes zárójelben: csak azokat az elemeket választja ki, amelyek a `selection_vector`-ban `TRUE` értéknek felelnek meg.
 
 `@instructions`
-Use `selection_vector` in square brackets to assign the amounts that you won on the profitable days to the variable `poker_winning_days`.
+Használd a `selection_vector`-t szögletes zárójelben, hogy a nyereséges napokon elért összegeket a `poker_winning_days` változóhoz rendeld.
 
 `@hint`
-Use `poker_vector[selection_vector]` to select the desired elements from `poker_vector`, and assign the result to `poker_winning_days`.
+A `poker_vector[selection_vector]` segítségével válaszd ki a kívánt elemeket a `poker_vector`-ból, és add az eredményt a `poker_winning_days` változónak.
 
 `@pre_exercise_code`
 ```{r}
@@ -1148,23 +1148,23 @@ poker_winning_days <- poker_vector[selection_vector]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "Ne változtasson semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "Don't change the way `selection_vector` is calculated.")
+ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "Ne változtassa meg a `selection_vector` kiszámításának módját.")
 
-ex() %>% check_object("poker_winning_days") %>% check_equal(incorrect_msg = "It looks like `poker_winning_days` does not contain the correct result. Use `poker_vector[selection_vector]`.")
+ex() %>% check_object("poker_winning_days") %>% check_equal(incorrect_msg = "Úgy tűnik, a `poker_winning_days` nem a megfelelő eredményt tartalmazza. Használja a `poker_vector[selection_vector]` kifejezést.")
 
-success_msg("Good job! Continue to the next exercise.")
+success_msg("Szép munka! Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Advanced selection
+## Haladó kiválasztás
 
 ```yaml
 type: NormalExercise
@@ -1174,14 +1174,14 @@ skills:
   - 1
 ```
 
-Just like you did for poker, you also want to know those days where you realized a positive return for roulette.
+Ahogy a pókernél is tetted, most a rulettnél szeretnéd megtudni, mely napokon értél el pozitív eredményt.
 
 `@instructions`
-- Create the variable `selection_vector`, this time to see if you made profit with roulette for different days.
-- Assign the amounts that you made on the days that you ended positively for roulette to the variable `roulette_winning_days`. This vector thus contains the positive winnings of `roulette_vector`.
+- Hozd létre a `selection_vector` nevű változót, ezúttal annak eldöntésére, hogy mely napokon voltál nyereséges a rulettnél.
+- Rendeld hozzá a `roulette_winning_days` változóhoz azokat az összegeket, amelyeket a rulettnél pozitívan zárult napokon nyertél. Ez a vektor tehát a `roulette_vector` pozitív nyereségeit tartalmazza.
 
 `@hint`
-Once you've correctly calculated `selection_vector`, you can again use `roulette_vector[selection_vector]` to select the positive results from `roulette_vector`.
+Ha helyesen kiszámoltad a `selection_vector`-t, ismét használhatod a `roulette_vector[selection_vector]` kifejezést, hogy kiválaszd a pozitív eredményeket a `roulette_vector`-ból.
 
 `@pre_exercise_code`
 ```{r}
@@ -1222,7 +1222,7 @@ roulette_winning_days <- roulette_vector[selection_vector]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "Ne változtass semmit a `poker_vector` és a `roulette_vector` definícióján és elnevezésén."
 
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -1230,10 +1230,10 @@ ex() %>% check_object("poker_vector", undefined_msg = msg) %>% check_equal(eq_co
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
-ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "It looks like `selection_vector` does not contain the correct result. Use `roulette_vector > 0`.")
+ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "Úgy tűnik, a `selection_vector` nem a helyes eredményt tartalmazza. Használd a `roulette_vector > 0` kifejezést.")
 
-ex() %>% check_object("roulette_winning_days") %>% check_equal(incorrect_msg = "It looks like `roulette_winning_days` does not contain the correct result. Use `roulette_vector[selection_vector]`.")
+ex() %>% check_object("roulette_winning_days") %>% check_equal(incorrect_msg = "Úgy tűnik, a `roulette_winning_days` nem a helyes eredményt tartalmazza. Használd a `roulette_vector[selection_vector]` kifejezést.")
 
 
-success_msg("Great! This exercise concludes the chapter on vectors. The next chapter will introduce you to the two-dimensional version of vectors: matrices.")
+success_msg("Szép munka! Ezzel a gyakorlattal véget ér a vektorokról szóló fejezet. A következő fejezet a vektorok kétdimenziós változatát, a mátrixokat mutatja be.")
 ```

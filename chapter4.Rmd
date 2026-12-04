@@ -1,15 +1,16 @@
 ---
-title_meta: Chapter 4
-title: Factors
+title_meta: 4. fejezet
+title: Faktorok
 description: >-
-  Data often falls into a limited number of categories. For example, human hair
-  color can be categorized as black, brown, blond, red, grey, or white—and
-  perhaps a few more options for people who color their hair. In R, categorical
-  data is stored in factors. Factors are very important in data analysis, so
-  start learning how to create, subset, and compare them now.
+  Az adatok gyakran korlátozott számú kategóriába sorolhatók. Például az emberi
+  hajszín lehet fekete, barna, szőke, vörös, ősz vagy fehér – és persze néhány
+  további lehetőség azoknál, akik festik a hajukat. Az R-ben a kategorikus
+  adatokat faktorokban tároljuk. A faktorok nagyon fontosak az adatelemzésben,
+  úgyhogy kezdd el most megtanulni, hogyan hozd létre, szűkítsd és hasonlítsd
+  össze őket.
 ---
 
-## What's a factor and why would you use it?
+## Mi az a faktor, és miért van rá szükség?
 
 ```yaml
 type: NormalExercise
@@ -19,19 +20,19 @@ skills:
   - 1
 ```
 
-In this chapter you dive into the wonderful world of **factors**.
+Ebben a fejezetben belemerülsz a **faktorok** csodálatos világába.
 
-The term factor refers to a statistical data type used to store categorical variables. The difference between a categorical variable and a continuous variable is that a categorical variable can belong to a **limited number of categories**. A continuous variable, on the other hand, can correspond to an infinite number of values.
+A faktor egy statisztikai adattípus, amelyet kategorikus változók tárolására használnak. A kategorikus és a folytonos változó közötti különbség az, hogy egy kategorikus változó csak **korlátozott számú kategóriába** tartozhat. Egy folytonos változó ezzel szemben végtelen sok értéket vehet fel.
 
-It is important that R knows whether it is dealing with a continuous or a categorical variable, as the statistical models you will develop in the future treat both types differently. (You will see later why this is the case.)
+Fontos, hogy az R tudja, folytonos vagy kategorikus változóval dolgozik-e, mivel a később elkészítendő statisztikai modellek eltérően kezelik a kétféle típust. (Ennek okát majd később látni fogod.)
 
-A good example of a categorical variable is sex. In many circumstances you can limit the sex categories to "Male" or "Female". (Sometimes you may need different categories. For example, you may need to consider chromosomal variation, hermaphroditic animals, or different cultural norms, but you will always have a finite number of categories.)
+A kategorikus változóra jó példa a nem. Sok esetben a nem kategóriáit le lehet szűkíteni „férfi" vagy „nő" kategóriára. (Néha más kategóriákra is szükség lehet. Előfordulhat például, hogy figyelembe kell venned a kromoszómális eltéréseket, a hermafrodita állatokat vagy a különböző kulturális normákat, de a kategóriák száma mindig véges marad.)
 
 `@instructions`
-Assign to variable `theory` the value `"factors"`.
+Rendeld hozzá a `theory` változóhoz a `"factors"` értéket.
 
 `@hint`
-Simply assign a variable (`<-`); make sure to capitalize correctly.
+Egyszerűen rendelj hozzá egy értéket egy változóhoz (`<-`); ügyelj a helyes nagybetűhasználatra.
 
 `@pre_exercise_code`
 ```{r}
@@ -51,20 +52,20 @@ theory <- "factors"
 
 `@sct`
 ```{r}
-msg_undef <- "It looks like you haven't defined the variable `theory`."
-msg_incor <- "The value of `theory` looks incorrect. Make sure to assign it the character string `\"factors\"`. Remember that R is case sensitive."
-msg_err <- "Make sure that you defined `theory` correctly, using `<-` for assignment."
+msg_undef <- "Úgy tűnik, nem definiáltad a `theory` változót."
+msg_incor <- "A `theory` értéke helytelennek tűnik. Győződj meg róla, hogy a `\"factors\"` karakterláncot rendeled hozzá. Ne feledd, hogy az R megkülönbözteti a kis- és nagybetűket."
+msg_err <- "Győződj meg róla, hogy helyesen definiáltad a `theory` változót, a `<-` jelet használva az értékadáshoz."
 
 # If get error and theory is undefined, point out the error
 ex()  %>% check_or(check_error(.,msg_err), check_object(.,"theory")  %>% check_equal(eval = FALSE))
 
 check_object(.,"theory", undefined_msg = msg_undef)  %>% check_equal(incorrect_msg = msg_incor)
-success_msg("Good job! Ready to start? Continue to the next exercise!")
+success_msg("Szép munka! Készen állsz a folytatásra? Lépj tovább a következő gyakorlatra!")
 ```
 
 ---
 
-## What's a factor and why would you use it? (2)
+## Mi az a faktor, és miért használnád? (2)
 
 ```yaml
 type: NormalExercise
@@ -74,26 +75,26 @@ skills:
   - 1
 ```
 
-To create factors in R, you make use of the function `factor()`. First thing that you have to do is create a vector that contains all the observations that belong to a limited number of categories. For example, `sex_vector` contains the sex of 5 different individuals:
+Ahhoz, hogy faktorokat hozz létre R-ben, a `factor()` függvényt kell használnod. Az első lépés egy olyan vektor létrehozása, amely a megfigyeléseket egy korlátozott számú kategóriába sorolva tartalmazza. Például a `sex_vector` 5 különböző személy nemét tartalmazza:
 
 ```
 sex_vector <- c("Male","Female","Female","Male","Male")
 ```
 
-It is clear that there are two categories, or in R-terms **'factor levels'**, at work here: <span translate="no">"Male"</span> and <span translate="no">"Female"</span>.
+Jól látható, hogy itt két kategória van jelen, R-es szóhasználattal **„faktorszintek"**: <span translate="no">"Male"</span> és <span translate="no">"Female"</span>.
 
-The function `factor()` will encode the vector as a factor:
+A `factor()` függvény faktorrá alakítja a vektort:
 
 ```
 factor_sex_vector <- factor(sex_vector)
 ```
 
 `@instructions`
-- Convert the character vector `sex_vector` to a factor with `factor()` and assign the result to `factor_sex_vector`
-- Print out `factor_sex_vector` and assert that R prints out the factor levels below the actual values.
+- Alakítsd át a `sex_vector` karaktervektort faktorrá a `factor()` függvénnyel, és az eredményt rendeld a `factor_sex_vector`-hoz
+- Írasd ki a `factor_sex_vector`-t, és győződj meg róla, hogy az R a faktorszinteket az értékek alatt írja ki.
 
 `@hint`
-Simply use the function `factor()` on `sex_vector`. Have a look at the assignment, the answer is already there somewhere...
+Egyszerűen használd a `factor()` függvényt a `sex_vector`-on. Nézz vissza a feladatra, a válasz már ott van valahol...
 
 `@pre_exercise_code`
 ```{r}
@@ -126,15 +127,15 @@ factor_sex_vector
 
 `@sct`
 ```{r}
-ex()  %>%  check_object("factor_sex_vector")  %>% check_equal(incorrect_msg = "Did you assign the factor of `sex_vector` to `factor_sex_vector`?")
-ex()  %>%  check_output_expr("factor_sex_vector", missing_msg = "Don't forget to print out `factor_sex_vector`!")
+ex()  %>%  check_object("factor_sex_vector")  %>% check_equal(incorrect_msg = "Hozzárendelted a `sex_vector` faktorát a `factor_sex_vector` változóhoz?")
+ex()  %>%  check_output_expr("factor_sex_vector", missing_msg = "Ne felejtsd el kiíratni a `factor_sex_vector` változót!")
 
-success_msg("Great! If you want to find out more about the `factor()` function, do not hesitate to type `?factor` in the console. This will open up a help page. Continue to the next exercise.");
+success_msg("Szép munka! Ha szeretnél többet megtudni a `factor()` függvényről, nyugodtan írd be a konzolba, hogy `?factor`. Ez megnyit egy súgóoldalt. Folytasd a következő gyakorlattal.");
 ```
 
 ---
 
-## What's a factor and why would you use it? (3)
+## Mi az a faktor, és miért érdemes használni? (3)
 
 ```yaml
 type: NormalExercise
@@ -144,17 +145,17 @@ skills:
   - 1
 ```
 
-There are two types of categorical variables: a **nominal categorical variable** and an **ordinal categorical variable**.
+A kategoriális változóknak két típusa van: a **nominális kategoriális változó** és az **ordinális kategoriális változó**.
 
-A nominal variable is a categorical variable without an implied order. This means that it is impossible to say that 'one is worth more than the other'. For example, think of the categorical variable `animals_vector` with the categories `"Elephant"`, `"Giraffe"`, `"Donkey"` and `"Horse"`. Here, it is impossible to say that one stands above or below the other. (Note that some of you might disagree ;-) ).
+A nominális változó olyan kategoriális változó, amelynek nincs meghatározott sorrendje. Ez azt jelenti, hogy nem mondható meg, hogy „az egyik többet ér, mint a másik". Vegyük például az `animals_vector` kategoriális változót a `"Elephant"`, `"Giraffe"`, `"Donkey"` és `"Horse"` kategóriákkal. Itt lehetetlen megmondani, hogy valamelyik a másik fölött vagy alatt állna. (Lehet, hogy páran nem értenek majd ezzel egyet ;-) ).
 
-In contrast, ordinal variables do have a natural ordering. Consider for example the categorical variable `temperature_vector` with the categories: `"Low"`, `"Medium"` and `"High"`. Here it is obvious that `"Medium"` stands above `"Low"`, and `"High"` stands above `"Medium"`.
+Ezzel szemben az ordinális változóknak van természetes sorrendjük. Vegyük például a `temperature_vector` kategoriális változót a `"Low"`, `"Medium"` és `"High"` kategóriákkal. Itt egyértelmű, hogy a `"Medium"` a `"Low"` fölött, a `"High"` pedig a `"Medium"` fölött áll.
 
 `@instructions`
-Submit the answer to check how R constructs and prints nominal and ordinal variables. Do not worry if you do not understand all the code just yet, we will get to that.
+Küldd be a választ, hogy megnézhesd, hogyan hozza létre és jeleníti meg az R a nominális és ordinális változókat. Ne aggódj, ha még nem érted a kód minden részét, ezt hamarosan átvesszük.
 
 `@hint`
-Just submit the answer and look at the console. Notice how R indicates the ordering of the factor levels for ordinal categorical variables.
+Csak küldd be a választ, és nézd meg a konzolt. Figyeld meg, hogyan jelzi az R a faktorszintek sorrendjét az ordinális kategoriális változóknál.
 
 `@pre_exercise_code`
 ```{r}
@@ -189,7 +190,7 @@ factor_temperature_vector
 
 `@sct`
 ```{r}
-msg <- "Do not change anything about the sample code. Simply submit the answer and inspect the solution!"
+msg <- "Ne változtasson semmit a minta kódon. Egyszerűen küldje be a megoldást, és vizsgálja meg azt!"
 
 ex() %>% check_object("animals_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -204,12 +205,12 @@ ex() %>% check_object("factor_temperature_vector", undefined_msg = msg) %>% chec
 ex() %>% check_output_expr("factor_temperature_vector", missing_msg = msg)
 
 
-success_msg("Can you already tell what's happening in this exercise? Awesome! Continue to the next exercise and get into the details of factor levels.")
+success_msg("Meg tudja már mondani, mi történik ebben a gyakorlatban? Kiváló! Folytassa a következő gyakorlattal, és ismerje meg a faktorszintek részleteit.")
 ```
 
 ---
 
-## Factor levels
+## Faktorszintek
 
 ```yaml
 type: NormalExercise
@@ -219,28 +220,28 @@ skills:
   - 1
 ```
 
-When you first get a dataset, you will often notice that it contains factors with specific factor levels. However, sometimes you will want to change the names of these levels for clarity or other reasons. R allows you to do this with the function `levels()`:
+Amikor először kapsz meg egy adatkészletet, gyakran azt veszed észre, hogy az adott faktorszintekkel rendelkező faktorokat tartalmaz. Néha azonban szeretnéd megváltoztatni ezeknek a szinteknek a nevét, akár az érthetőség kedvéért, akár más okból. Erre az R lehetőséget ad a `levels()` függvénnyel:
 
 ```
 levels(factor_vector) <- c("name1", "name2",...)
 ```
 
-A good illustration is the raw data that is provided to you by a survey. A common question for every questionnaire is the sex of the respondent. Here, for simplicity, just two categories were recorded, `"M"` and `"F"`. (You usually need more categories for survey data; either way, you use a factor to store the categorical data.) 
+Jó példa erre egy kérdőívből származó nyers adat. Szinte minden kérdőívben szerepel a válaszadó neme. Itt, az egyszerűség kedvéért, csak két kategóriát rögzítettek: `"M"` és `"F"`. (A valóságban a felmérési adatoknál általában több kategóriára van szükség, de mindenképp faktorban tárolod a kategorikus adatokat.)
 
 ```
 survey_vector <- c("M", "F", "F", "M", "M")
 ```
 
-Recording the sex with the abbreviations `"M"` and `"F"` can be convenient if you are collecting data with pen and paper, but it can introduce confusion when analyzing the data. At that point, you will often want to change the factor levels to `"Male"` and `"Female"` instead of `"M"` and `"F"` for clarity.
+Ha papíron és tollal gyűjtöd az adatokat, kényelmes lehet a nemet a `"M"` és `"F"` rövidítésekkel rögzíteni, de ez zavart okozhat az adatok elemzésekor. Ilyenkor gyakran szeretnéd az érthetőség kedvéért `"Male"`-re és `"Female"`-re cserélni a faktorszinteket `"M"` és `"F"` helyett.
 
-**Watch out:** the order with which you assign the levels is important. If you type `levels(factor_survey_vector)`, you'll see that it outputs `[1] "F" "M"`. If you don't specify the levels of the factor when creating the vector, `R` will automatically assign them alphabetically. To correctly map `"F"` to `"Female"` and `"M"` to `"Male"`, the levels should be set to `c("Female", "Male")`, in this order.
+**Vigyázz:** fontos, hogy milyen sorrendben rendeled hozzá a szinteket. Ha beírod, hogy `levels(factor_survey_vector)`, azt láthatod, hogy az eredmény `[1] "F" "M"`. Ha a vektor létrehozásakor nem adod meg a faktor szintjeit, az R automatikusan ábécésorrendbe rendezi őket. Ahhoz, hogy helyesen feleltesd meg `"F"`-et `"Female"`-lel és `"M"`-et `"Male"`-lel, a szinteket `c("Female", "Male")` sorrendben kell megadnod.
 
 `@instructions`
-- Check out the code that builds a factor vector from `survey_vector`. You should use `factor_survey_vector` in the next instruction.
-- Change the factor levels of `factor_survey_vector` to `c("Female", "Male")`. Mind the order of the vector elements here.
+- Nézd meg a kódot, amely a `survey_vector`-ból hoz létre egy faktorvektort. A következő lépésben a `factor_survey_vector`-t fogod használni.
+- Változtasd meg a `factor_survey_vector` faktorszintjeit `c("Female", "Male")`-re. Ügyelj a vektorelemek sorrendjére!
 
 `@hint`
-Mind the order in which you have to type in the factor levels. Hint: look at the order in which the levels are printed when typing `levels(factor_survey_vector)`.
+Figyelj oda, milyen sorrendben kell megadnod a faktorszinteket. Tipp: nézd meg, milyen sorrendben íródnak ki a szintek, amikor beírod, hogy `levels(factor_survey_vector)`.
 
 `@pre_exercise_code`
 ```{r}
@@ -275,9 +276,9 @@ factor_survey_vector
 
 `@sct`
 ```{r}
-msg = "Do not change the definition of `survey_vector`!"
+msg = "Ne változtassa meg a `survey_vector` definícióját!"
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
-msg = "Do not change or remove the code to create the factor vector."
+msg = "Ne változtassa meg és ne távolítsa el a faktorvektor létrehozásához szükséges kódot."
 ex()  %>% check_function("factor", not_called_msg = msg) %>% check_arg('x')  %>% check_equal(incorrect_msg = msg)
 
 # MC-note: ideally would want to test assign operator `<-`, and have it highlight whole line.
@@ -285,15 +286,15 @@ ex()  %>% check_function("factor", not_called_msg = msg) %>% check_arg('x')  %>%
 # MC-note: or negate this test_student_typed, to highlight where they type this incorrect phrase
 # test_student_typed('c("Male", "Female")')
 
-ex()  %>% check_object("factor_survey_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = paste("Did you assign the correct factor levels to `factor_survey_vector`? Use `levels(factor_survey_vector) <- c(\"Female\", \"Male\")`. Remember that R is case sensitive!"))
+ex()  %>% check_object("factor_survey_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = paste("Helyesen rendelte hozzá a faktorszinteket a `factor_survey_vector`-hoz? Használja a `levels(factor_survey_vector) <- c(\"Female\", \"Male\")` kódot. Ne feledje, hogy az R megkülönbözteti a kis- és nagybetűket!"))
 
 
-success_msg("Wonderful! Proceed to the next exercise.")
+success_msg("Csodálatos! Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Summarizing a factor
+## Faktor összegzése
 
 ```yaml
 type: NormalExercise
@@ -303,19 +304,19 @@ skills:
   - 1
 ```
 
-After finishing this course, one of your favorite functions in R will be `summary()`. This will give you a quick overview of the contents of a variable:
+A tanfolyam elvégzése után a `summary()` egyike lesz a kedvenc R-függvényeidnek. Ezzel gyors áttekintést kapsz egy változó tartalmáról:
 
 ```
 summary(my_var)
 ```
 
-Going back to our survey, you would like to know how many `"Male"` responses you have in your study, and how many `"Female"` responses. The `summary` function gives you the answer to this question.
+Visszatérve a felmérésünkhöz, szeretnéd megtudni, hány `"Male"` és hány `"Female"` válasz van a vizsgálatodban. A `summary` függvény választ ad erre a kérdésre.
 
 `@instructions`
-Ask a `summary()` of the `survey_vector` and `factor_survey_vector`. Interpret the results of both vectors. Are they both equally useful in this case?
+Kérj `summary()`-t a `survey_vector`-ről és a `factor_survey_vector`-ről is. Értelmezd mindkét vektor eredményét. Vajon mindkettő egyformán hasznos ebben az esetben?
 
 `@hint`
-Call the `summary()` function on both `survey_vector` and `factor_survey_vector`, it's as simple as that!
+Hívd meg a `summary()` függvényt a `survey_vector`-ön és a `factor_survey_vector`-ön is, ennyire egyszerű!
 
 `@pre_exercise_code`
 ```{r}
@@ -354,24 +355,24 @@ summary(factor_survey_vector)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the first few lines that define `survey_vector` and `factor_survey_vector`."
+msg = "Ne változtasson semmit az első pár soron, amelyek a `survey_vector` és `factor_survey_vector` változókat definiálják."
 
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("factor_survey_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-msg <- "Have you correctly used `summary()` to generate a summary for `%s`?"
+msg <- "Megfelelően használta a `summary()` függvényt a(z) `%s` összegzésének előállításához?"
 
 ex() %>% check_output_expr("summary(survey_vector)", missing_msg = sprintf(msg, "survey_vector"))
 
 ex() %>% check_output_expr("summary(factor_survey_vector)", missing_msg = sprintf(msg, "factor_survey_vector"))
 
-success_msg("Nice! Have a look at the output. The fact that you identified `\"Male\"` and `\"Female\"` as factor levels in `factor_survey_vector` enables R to show the number of elements for each category.")
+success_msg("Szép munka! Vessen egy pillantást a kimenetre. Annak köszönhetően, hogy azonosította a `\"Male\"` és `\"Female\"` értékeket mint a `factor_survey_vector` faktorszintjeit, az R meg tudja jeleníteni az egyes kategóriákhoz tartozó elemek számát.")
 ```
 
 ---
 
-## Battle of the sexes
+## A nemek harca
 
 ```yaml
 type: NormalExercise
@@ -381,13 +382,13 @@ skills:
   - 1
 ```
 
-You might wonder what happens when you try to compare elements of a factor.  In `factor_survey_vector` you have a factor with two levels: `"Male"` and `"Female"`. But how does R value these relative to each other?
+Vajon mi történik, ha egy faktor elemeit próbálod összehasonlítani? A `factor_survey_vector` egy olyan faktor, amelynek két szintje van: `"Male"` és `"Female"`. De hogyan értékeli ezeket egymáshoz képest az R?
 
 `@instructions`
-Read the code in the editor and submit the answer to test if `male` is greater than (`>`) `female`.
+Olvasd el a szerkesztőben lévő kódot, és küldd be a választ annak ellenőrzésére, hogy a `male` nagyobb-e (`>`), mint a `female`.
 
 `@hint`
-Just submit the answer and have a look at output that gets printed to the console.
+Csak küldd be a választ, és nézd meg a konzolra kiírt eredményt.
 
 `@pre_exercise_code`
 ```{r}
@@ -430,7 +431,7 @@ male > female
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the code; simply submit the answer and look at the result."
+msg = "Ne változtasson semmit a kódon; egyszerűen küldje el a választ, és nézze meg az eredményt."
 
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -443,12 +444,12 @@ ex() %>% check_object("female", undefined_msg = msg) %>% check_equal(incorrect_m
 ex() %>% check_output_expr("male > female", missing_msg = msg)
 
 
-success_msg("How interesting! By default, R returns `NA` when you try to compare values in a factor, since the idea doesn't make sense. Next you'll learn about ordered factors, where more meaningful comparisons are possible.")
+success_msg("Milyen érdekes! Alapértelmezés szerint az R `NA` értéket ad vissza, ha egy faktor értékeit próbálja összehasonlítani, mivel ennek nincs értelme. Ezután megismerkedhet a rendezett faktorokkal, amelyeknél értelmesebb összehasonlítások lehetségesek.")
 ```
 
 ---
 
-## Ordered factors
+## Rendezett faktorok
 
 ```yaml
 type: NormalExercise
@@ -458,25 +459,25 @@ skills:
   - 1
 ```
 
-Since `"Male"` and `"Female"` are unordered (or nominal) factor levels, R returns a warning message, telling you that the greater than operator is not meaningful. As seen before, R attaches an equal value to the levels for such factors.
+Mivel a `"Male"` és a `"Female"` rendezetlen (vagyis nominális) faktorszintek, az R egy figyelmeztető üzenetet ad vissza, jelezve, hogy a nagyobb mint operátornak nincs értelme. Ahogy korábban láttad, az R egyenértékűnek kezeli az ilyen faktorok szintjeit.
 
-But this is not always the case! Sometimes you will also deal with factors that do have a natural ordering between its categories. If this is the case, we have to make sure that we pass this information to R...
+Ez azonban nem mindig van így! Néha olyan faktorokkal is dolgozol majd, amelyek kategóriái között természetes sorrend áll fenn. Ilyenkor gondoskodnod kell arról, hogy ezt az információt átadd az R-nek...
 
-Let us say that you are leading a research team of five data analysts and that you want to evaluate their performance. To do this, you track their speed, evaluate each analyst as `"slow"`, `"medium"` or `"fast"`, and save the results in `speed_vector`.
+Tegyük fel, hogy öt adatelemzőből álló kutatócsoportot vezetsz, és szeretnéd kiértékelni a teljesítményüket. Ehhez nyomon követed a sebességüket, minden egyes elemzőt `"slow"`, `"medium"` vagy `"fast"` kategóriába sorolsz, és az eredményeket a `speed_vector`-ban tárolod.
 
 `@instructions`
-As a first step, assign `speed_vector` a vector with 5 entries, one for each analyst. Each entry should be either `"slow"`, `"medium"`, or `"fast"`. Use the list below:
+Első lépésként rendeld a `speed_vector`-höz egy 5 elemű vektort, egyet minden elemzőhöz. Minden elem `"slow"`, `"medium"` vagy `"fast"` lehet. Használd az alábbi listát:
 
-- Analyst 1 is medium,
-- Analyst 2 is slow,
-- Analyst 3 is slow,
-- Analyst 4 is medium and
-- Analyst 5 is fast.
+- Az 1. elemző közepes,
+- a 2. elemző lassú,
+- a 3. elemző lassú,
+- a 4. elemző közepes, és
+- az 5. elemző gyors.
 
-No need to specify these are factors yet.
+Még nem kell megadnod, hogy ezek faktorok.
 
 `@hint`
-Assign to `speed_vector` a vector containing the character strings `"slow"`, `"medium"`, or `"fast"`.
+Rendeld a `speed_vector`-höz egy olyan vektort, amely a `"slow"`, `"medium"` vagy `"fast"` karakterláncokat tartalmazza.
 
 `@pre_exercise_code`
 ```{r}
@@ -497,14 +498,14 @@ speed_vector <- c("medium", "slow", "slow", "medium", "fast")
 
 `@sct`
 ```{r}
-ex() %>% check_object("speed_vector") %>% check_equal(incorrect_msg = "`speed_vector` should be a vector with 5 entries, one for each analyst's speed rating. Don't use capital letters; R is case sensitive!")
+ex() %>% check_object("speed_vector") %>% check_equal(incorrect_msg = "A(z) `speed_vector` legyen egy vektor 5 elemmel, mindegyik egy-egy elemző sebességértékeléséhez. Ne használj nagybetűket; az R megkülönbözteti a kis- és nagybetűket!")
 
-success_msg("A job well done! Continue to the next exercise.")
+success_msg("Szép munka! Folytasd a következő gyakorlattal.")
 ```
 
 ---
 
-## Ordered factors (2)
+## Rendezett faktorok (2)
 
 ```yaml
 type: NormalExercise
@@ -514,7 +515,7 @@ skills:
   - 1
 ```
 
-`speed_vector` should be converted to an ordinal factor since its categories have a natural ordering. By default, the function `factor()` transforms `speed_vector` into an unordered factor. To create an ordered factor, you have to add two additional arguments: `ordered` and `levels`.
+A `speed_vector`-t ordinális faktorrá kell alakítani, mivel a kategóriái között természetes sorrend van. Alapértelmezés szerint a `factor()` függvény rendezetlen faktorrá alakítja a `speed_vector`-t. Rendezett faktor létrehozásához két további argumentumot kell megadnod: `ordered` és `levels`.
 
 ```
 factor(some_vector,
@@ -522,13 +523,13 @@ factor(some_vector,
        levels = c("lev1", "lev2" ...))
 ```
 
-By setting the argument `ordered` to `TRUE` in the function `factor()`, you indicate that the factor is ordered. With the argument `levels` you give the values of the factor in the correct order.
+Ha a `factor()` függvényben az `ordered` argumentumot `TRUE` értékre állítod, azzal jelzed, hogy a faktor rendezett. A `levels` argumentummal pedig megadod a faktor értékeit a megfelelő sorrendben.
 
 `@instructions`
-From `speed_vector`, create an ordered factor vector: `factor_speed_vector`. Set `ordered` to `TRUE`, and set `levels` to `c("slow", "medium", "fast")`.
+A `speed_vector`-ból hozz létre egy rendezett faktorvektort: `factor_speed_vector`. Állítsd az `ordered` argumentumot `TRUE` értékre, a `levels` argumentumot pedig `c("slow", "medium", "fast")` értékre.
 
 `@hint`
-Use the function `factor()` to create `factor_speed_vector` based on `speed_character_vector`. The argument `ordered` should be set to `TRUE` since there is a natural ordering. Also, set `levels = c("slow", "medium", "fast")`.
+Használd a `factor()` függvényt a `factor_speed_vector` létrehozásához a `speed_character_vector` alapján. Az `ordered` argumentumot állítsd `TRUE` értékre, mivel természetes sorrend van a kategóriák között. Emellett állítsd be a `levels = c("slow", "medium", "fast")` értéket is.
 
 `@pre_exercise_code`
 ```{r}
@@ -563,26 +564,26 @@ summary(factor_speed_vector)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the command that specifies the `speed_vector` variable."
+msg = "Ne változtasson semmit a `speed_vector` változót meghatározó parancson."
 
 ex() %>% check_object("speed_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_function("factor") %>% {
-	check_arg(., 'x') %>% check_equal(incorrect_msg="The first argument you pass to `factor()` should be `speed_vector`.")
-	check_arg(., 'ordered') %>% check_equal(incorrect_msg="Make sure to set `ordered = TRUE` inside your call of `factor()`.")
-	check_arg(., 'levels') %>% check_equal(incorrect_msg="Make sure to set `levels = c(\"slow\", \"medium\", \"fast\")` inside your call of `factor()`.")
+	check_arg(., 'x') %>% check_equal(incorrect_msg="Az első argumentumnak, amelyet a `factor()` függvénynek átad, `speed_vector`-nak kell lennie.")
+	check_arg(., 'ordered') %>% check_equal(incorrect_msg="Győződjön meg róla, hogy a `factor()` hívásán belül beállítja az `ordered = TRUE` értéket.")
+	check_arg(., 'levels') %>% check_equal(incorrect_msg="Győződjön meg róla, hogy a `factor()` hívásán belül beállítja a `levels = c(\"slow\", \"medium\", \"fast\")` értéket.")
 	}
 
-ex() %>% check_object("factor_speed_vector") %>% check_equal(eq_condition = "equal", incorrect_msg="There's still something wrong with `factor_speed_vector`; make sure to only pass `speed_vector`, `ordered = TRUE` and `levels = c(\"slow\", \"medium\", \"fast\")` inside your call of `factor()`.")
+ex() %>% check_object("factor_speed_vector") %>% check_equal(eq_condition = "equal", incorrect_msg="Még mindig van valami probléma a `factor_speed_vector`-ral; győződjön meg róla, hogy a `factor()` hívásán belül csak a `speed_vector`, `ordered = TRUE` és `levels = c(\"slow\", \"medium\", \"fast\")` argumentumokat adja át.")
 
                       
                       
-success_msg("Great! Have a look at the console. It is now indicated that the Levels indeed have an order associated, with the `<` sign. Continue to the next exercise.")
+success_msg("Nagyszerű! Vessen egy pillantást a konzolra. Most már jelezve van, hogy a Levels (Szintek) valóban rendelkeznek egy hozzájuk rendelt sorrenddel, a `<` jellel jelölve. Folytassa a következő gyakorlattal.")
 ```
 
 ---
 
-## Comparing ordered factors
+## Rendezett faktorok összehasonlítása
 
 ```yaml
 type: NormalExercise
@@ -592,18 +593,18 @@ skills:
   - 1
 ```
 
-Having a bad day at work, 'data analyst number two' enters your office and starts complaining that 'data analyst number five' is slowing down the entire project. Since you know that 'data analyst number two' has the reputation of being a smarty-pants, you first decide to check if his statement is true.
+Rossz napja van: „2. számú adatelemző" beront az irodádba, és panaszkodni kezd, hogy „5. számú adatelemző" lassítja az egész projektet. Mivel tudod, hogy „2. számú adatelemzőről" az a hír járja, hogy nagyképű, úgy döntesz, hogy először ellenőrzöd, igaz-e az állítása.
 
-The fact that `factor_speed_vector` is now ordered enables us to compare different elements (the data analysts in this case). You can simply do this by using the well-known operators.
+Mivel a `factor_speed_vector` most már rendezett, összehasonlíthatod a különböző elemeket (jelen esetben az adatelemzőket) egyszerűen a jól ismert operátorok segítségével.
 
 `@instructions`
-- Use `[2]` to select from `factor_speed_vector` the factor value for the second data analyst. Store it as `da2`.
-- Use `[5]` to select the `factor_speed_vector` factor value for the fifth data analyst. Store it as `da5`.
-- Check if `da2` is greater than `da5`; simply print out the result. Remember that you can use the `>` operator to check whether one element is larger than the other.
+- A `[2]` használatával válaszd ki a `factor_speed_vector`-ból a második adatelemző faktorértékét. Tárold el `da2` néven.
+- Az `[5]` használatával válaszd ki a `factor_speed_vector` ötödik adatelemzőhöz tartozó faktorértékét. Tárold el `da5` néven.
+- Ellenőrizd, hogy `da2` nagyobb-e, mint `da5`; egyszerűen írasd ki az eredményt. Ne feledd, hogy a `>` operátorral ellenőrizheted, hogy az egyik elem nagyobb-e, mint a másik.
 
 `@hint`
-- To select the factor value for the third data analyst, you'd need `factor_speed_vector[3]`.
-- To compare two values, you can use `>`. For example: `da3 > da4`.
+- A harmadik adatelemző faktorértékének kiválasztásához a `factor_speed_vector[3]` kódra van szükséged.
+- Két érték összehasonlításához használhatod a `>` jelet. Például: `da3 > da4`.
 
 `@pre_exercise_code`
 ```{r}
@@ -644,19 +645,19 @@ da2 > da5
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the commands that define `speed_vector` and `factor_speed_vector`!"
+msg = "Ne változtasson semmit a `speed_vector` és a `factor_speed_vector` létrehozásához használt parancsokon!"
 ex() %>% check_object("speed_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("factor_speed_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
 
-msg <- "Have you correctly selected the factor value for the %s data analyst? You can use `factor_speed_vector[%s]`."
+msg <- "Helyesen választotta ki a faktorértéket a(z) %s adatelemző számára? Használhatja a `factor_speed_vector[%s]` kódot."
 ex() %>% check_object("da2") %>% check_equal(eq_condition = "equal", incorrect_msg = sprintf(msg,"second", "2"))
 
 ex() %>% check_object("da5") %>% check_equal(eq_condition = "equal",incorrect_msg = sprintf("fifth", "5"))
 
-ex() %>% check_output_expr("da2 > da5", missing_msg = "Have you correctly compared `da2` and `da5`? You can use the `>`. Simply print out the result.")
+ex() %>% check_output_expr("da2 > da5", missing_msg = "Helyesen hasonlította össze a `da2` és a `da5` változókat? Használhatja a `>` operátort. Egyszerűen írassa ki az eredményt.")
 
 
-success_msg("Bellissimo! What does the result tell you? Data analyst two is complaining about the data analyst five while in fact they are the one slowing everything down! This concludes the chapter on factors. With a solid basis in vectors, matrices and factors, you're ready to dive into the wonderful world of data frames, a very important data structure in R!")
+success_msg("Bellissimo! Mit mond önnek az eredmény? A második adatelemző panaszkodik az ötödik adatelemzőre, miközben valójában ő az, aki mindent lelassít! Ezzel véget ért a faktorokról szóló fejezet. A vektorok, mátrixok és faktorok szilárd alapjaival felvértezve készen áll arra, hogy belevesse magát az adatkeretek csodálatos világába, amely az R egyik nagyon fontos adatszerkezete!")
 ```
