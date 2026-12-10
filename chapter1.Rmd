@@ -1,14 +1,14 @@
 ---
-title_meta: Chapter 1
-title: Intro to basics
+title_meta: 1. kapitola
+title: Úvod do základov
 description: >-
-  Take your first steps with R. In this chapter, you will learn how to use the
-  console as a calculator and how to assign variables. You will also get to know
-  the basic data types in R. Let's get started.
+  Urobte svoje prvé kroky s jazykom R. V tejto kapitole sa naučíte používať
+  konzolu ako kalkulačku a priraďovať hodnoty premenným. Zoznámite sa tiež so
+  základnými dátovými typmi v R. Poďme na to.
 free_preview: true
 ---
 
-## How it works
+## Ako to funguje
 
 ```yaml
 type: NormalExercise
@@ -18,18 +18,18 @@ skills:
   - 1
 ```
 
-In the editor, you should type R code to solve the exercises. When you submit your code, every line of code is interpreted and executed by R and you get a message whether or not your code was correct. The output of your R code is shown in the console.
+Do editora zadávate kód v jazyku R, ktorým riešite jednotlivé cvičenia. Po odoslaní kódu R každý riadok interpretuje a spustí a následne dostanete správu o tom, či bol váš kód správny. Výstup z vášho kódu R sa zobrazí v konzole.
 
-R makes use of the `#` sign to add comments, so that you and others can understand what the R code is about. Just like Twitter! Comments are not run as R code, so they will not influence your result. For example, <span translate="no">_Calculate 3 + 4_</span> in the editor is a comment.
+R využíva znak `#` na pridávanie komentárov, aby ste vy aj ostatní rozumeli, o čom daný kód je. Podobne ako na Twitteri! Komentáre sa nevykonávajú ako kód R, takže neovplyvnia výsledok. Napríklad <span translate="no">_Calculate 3 + 4_</span> v editore je komentár.
 
-You can also execute R commands straight in the console. This is a good way to experiment with R code, as your submission is not checked for correctness.
+Príkazy R môžete spúšťať aj priamo v konzole. Je to dobrý spôsob, ako experimentovať s kódom R, keďže sa pritom nekontroluje správnosť vášho riešenia.
 
 `@instructions`
-- In the editor there is already some sample code. Can you see which lines are actual R code and which are comments?
-- Add a line of code that calculates the sum of 6 and 12, and submit your code.
+- V editore sa už nachádza vzorový kód. Dokážete rozpoznať, ktoré riadky sú skutočný kód R a ktoré sú komentáre?
+- Pridajte riadok kódu, ktorý vypočíta súčet čísel 6 a 12, a kód odošlite.
 
 `@hint`
-Just add a line of R code that calculates the sum of 6 and 12, just like the example in the sample code!
+Stačí pridať riadok kódu v jazyku R, ktorý vypočíta súčet čísel 6 a 12, presne tak, ako v ukážke vo vzorovom kóde!
 
 `@pre_exercise_code`
 ```{r}
@@ -57,14 +57,14 @@ Just add a line of R code that calculates the sum of 6 and 12, just like the exa
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("18", missing_msg = "Make sure to add `6 + 12` on a new line. Do not start the line with a `#`, otherwise your R code is not executed!")
+ex() %>% check_output_expr("18", missing_msg = "Uistite sa, že ste na nový riadok pridali `6 + 12`. Nezačínajte riadok znakom `#`, inak sa váš kód v R nevykoná!")
 
-success_msg("Awesome! See how the console shows the result of the R code you submitted? Now that you're familiar with the interface, let's get down to R business!")
+success_msg("Výborne! Vidíte, ako konzola zobrazuje výsledok kódu v R, ktorý ste odoslali? Teraz, keď už poznáte rozhranie, poďme sa pustiť do práce s R!")
 ```
 
 ---
 
-## Arithmetic with R
+## Aritmetika v R
 
 ```yaml
 type: NormalExercise
@@ -74,30 +74,30 @@ skills:
   - 1
 ```
 
-In its most basic form, R can be used as a simple calculator. Consider the following arithmetic operators:
+Vo svojej najzákladnejšej podobe môžete R používať ako jednoduchú kalkulačku. Zvážte nasledujúce aritmetické operátory:
 
-- Addition: `+`
-- Subtraction: `-`
-- Multiplication: `*`
-- Division: `/`
-- Exponentiation: `^`
+- Sčítanie: `+`
+- Odčítanie: `-`
+- Násobenie: `*`
+- Delenie: `/`
+- Umocňovanie: `^`
 - Modulo: `%%`
 
-The last two might need some explaining:
+Posledné dva operátory si možno zaslúžia vysvetlenie:
 
-- The `^` operator raises the number to its left to the power of the number to its right: for example `3^2` is 9.
-- The modulo returns the remainder of the division of the number to the left by the number on its right, for example 5 modulo 3 or `5 %% 3` is 2.
+- Operátor `^` umocní číslo zľava na mocninu daného číslom sprava, napríklad `3^2` je 9.
+- Modulo vráti zvyšok po delení čísla zľava číslom sprava, napríklad 5 modulo 3, teda `5 %% 3`, je 2.
 
-With this knowledge, follow the instructions to complete the exercise.
+S týmito znalosťami postupujte podľa pokynov a dokončite cvičenie.
 
 `@instructions`
-- Type `2^5` in the editor to calculate 2 to the power 5.
-- Type `28 %% 6` to calculate 28 modulo 6.
-- Submit the answer and have a look at the R output in the console.
-- Note how the `#` symbol is used to add comments on the R code.
+- Do editora napíšte `2^5`, čím vypočítate 2 na piatu.
+- Napíšte `28 %% 6`, čím vypočítate 28 modulo 6.
+- Odošlite odpoveď a pozrite si výstup R v konzole.
+- Všimnite si, ako sa symbol `#` používa na pridávanie komentárov do kódu R.
 
 `@hint`
-Another example of the modulo operator: `9 %% 2` equals `1`.
+Ďalší príklad operátora modulo: `9 %% 2` sa rovná `1`.
 
 `@pre_exercise_code`
 ```{r}
@@ -148,16 +148,16 @@ Another example of the modulo operator: `9 %% 2` equals `1`.
 
 `@sct`
 ```{r}
-msg = "Do not remove the other arithmetic examples!"
-ex() %>% check_output_expr("2^5", missing_msg = "The exponentiation example is not correct. Write `2 ^ 5` on a new line.")
+msg = "Neodstraňujte ostatné príklady s aritmetickými operáciami!"
+ex() %>% check_output_expr("2^5", missing_msg = "Príklad na umocňovanie nie je správny. Napíšte `2 ^ 5` na nový riadok.")
 
-ex() %>% check_output_expr("28 %% 6", missing_msg = "There seems to be an issue with the modulo example. Write `28 %% 6` on a new line.")
-success_msg("Great! Head over to the next exercise.")
+ex() %>% check_output_expr("28 %% 6", missing_msg = "Zdá sa, že je problém s príkladom na modulo. Napíšte `28 %% 6` na nový riadok.")
+success_msg("Výborne! Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Variable assignment
+## Priraďovanie premenných
 
 ```yaml
 type: NormalExercise
@@ -167,21 +167,21 @@ skills:
   - 1
 ```
 
-A basic concept in (statistical) programming is called a **variable**. 
+Základný pojem (štatistického) programovania sa nazýva **premenná**.
 
-A variable allows you to store a value (e.g. 4) or an object (e.g. a function description) in R. You can then later use this variable's name to easily access the value or the object that is stored within this variable. 
+premenná vám umožňuje uložiť hodnotu (napr. 4) alebo objekt (napr. popis funkcie) v jazyku R. Pod jej názvom potom môžete kedykoľvek jednoducho pristupovať k hodnote alebo objektu, ktorý je v nej uložený.
 
-You can assign a value 4 to a variable `my_var` with the command
+hodnotu 4 priradíte do premennej `my_var` pomocou príkazu
 
 ```
 my_var <- 4
 ```
 
 `@instructions`
-Over to you: complete the code in the editor such that it assigns the value 42 to the variable `x` in the editor. Submit the answer. Notice that when you ask R to print `x`, the value 42 appears.
+teraz skúste niečo podobné sami: doplňte kód v editore tak, aby priradil hodnotu 42 do premennej `x`. Odošlite odpoveď. Všimnite si, že keď necháte R vypísať `x`, zobrazí sa hodnota 42.
 
 `@hint`
-Look at how the value 4 was assigned to `my_var` in the exercise's assignment. Do the exact same thing in the editor, but now assign 42 to the variable `x`.
+Pozrite sa, ako sa hodnota 4 priradila do `my_var` v zadaní cvičenia. Urobte v editore presne to isté, no tentoraz priraďte hodnotu 42 do premennej `x`.
 
 `@pre_exercise_code`
 ```{r}
@@ -208,14 +208,14 @@ x
 
 `@sct`
 ```{r}
-ex() %>% check_object("x", undefined_msg = "Make sure to define a variable `x`.")  %>% check_equal(incorrect_msg = "Make sure that you assign the correct value to `x`.")
+ex() %>% check_object("x", undefined_msg = "Uistite sa, že ste definovali premennú `x`.")  %>% check_equal(incorrect_msg = "Uistite sa, že ste priradili k `x` správnu hodnotu.")
 
-success_msg("Good job! Have you noticed that R does not print the value of a variable to the console when you did the assignment? `x <- 42` did not generate any output, because R assumes that you will be needing this variable in the future. Otherwise you wouldn't have stored the value in a variable in the first place, right? Proceed to the next exercise!")
+success_msg("Výborne! Všimli ste si, že R nevypíše hodnotu premennej do konzoly, keď ste vykonali priradenie? Príkaz `x <- 42` nevygeneroval žiadny výstup, pretože R predpokladá, že túto premennú budete v budúcnosti potrebovať. Inak by ste predsa hodnotu do premennej vôbec neukladali, však? Pokračujte na ďalšie cvičenie!")
 ```
 
 ---
 
-## Variable assignment (2)
+## Priradenie premennej (2)
 
 ```yaml
 type: NormalExercise
@@ -225,15 +225,15 @@ skills:
   - 1
 ```
 
-Suppose you have a fruit basket with five apples. As a data analyst in training, you want to store the number of apples in a variable with the name `my_apples`.
+Predstavte si, že máte košík s ovocím, v ktorom je päť jabĺk. Ako začínajúci dátový analytik chcete počet jabĺk uložiť do premennej s názvom `my_apples`.
 
 `@instructions`
-- Type the following code in the editor: `my_apples <- 5`. This will assign the value 5 to `my_apples`.
-- Type: `my_apples` below the second comment. This will print out the value of `my_apples`.
-- Submit your answer, and look at the output: you see that the number 5 is printed. So R now links the variable `my_apples` to the value 5.
+- Do editora napíšte nasledujúci kód: `my_apples <- 5`. Tým priradíte hodnotu 5 premennej `my_apples`.
+- Pod druhý komentár napíšte: `my_apples`. Tým sa vypíše hodnota `my_apples`.
+- Odošlite svoju odpoveď a pozrite sa na výstup: vidíte, že sa vypísalo číslo 5. R teraz spája premennú `my_apples` s hodnotou 5.
 
 `@hint`
-Remember that if you want to assign a number or an object to a variable in R, you can make use of the assignment operator `<-`. Alternatively, you can use `=`, but `<-` is widely preferred in the R community.
+Nezabudnite, že ak chcete priradiť číslo alebo objekt premennej v jazyku R, môžete použiť priraďovací operátor `<-`. Prípadne môžete použiť `=`, ale v komunite R je oveľa obľúbenejší operátor `<-`.
 
 `@pre_exercise_code`
 ```{r}
@@ -260,16 +260,16 @@ my_apples
 
 `@sct`
 ```{r}
-ex() %>% check_object("my_apples", undefined_msg = "Please make sure to define a variable `my_apples`.") %>% check_equal(incorrect_msg = "Make sure that you assign the correct value to `my_apples`.")
+ex() %>% check_object("my_apples", undefined_msg = "Uistite sa, že ste definovali premennú `my_apples`.") %>% check_equal(incorrect_msg = "Uistite sa, že do premennej `my_apples` priraďujete správnu hodnotu.")
 
-ex() %>% check_output_expr("my_apples", missing_msg = "Have you explicitly told R to print out the `my_apples` variable to the console?")
+ex() %>% check_output_expr("my_apples", missing_msg = "Oznámili ste R, aby vypísalo hodnotu premennej `my_apples` do konzoly?")
 
-success_msg("Great! Continue to the next exercise!")
+success_msg("Výborne! Pokračujte na ďalšie cvičenie!")
 ```
 
 ---
 
-## Variable assignment (3)
+## Priradenie premennej (3)
 
 ```yaml
 type: NormalExercise
@@ -279,19 +279,19 @@ skills:
   - 1
 ```
 
-Every tasty fruit basket needs oranges, so you decide to add six oranges. As a data analyst, your reflex is to immediately create the variable `my_oranges` and assign the value 6 to it. Next, you want to calculate how many pieces of fruit you have in total. Since you have given meaningful names to these values, you can now code this in a clear way: 
+Každý chutný ovocný kôš potrebuje pomaranče, preto sa rozhodnete pridať šesť pomarančov. Ako dátový analytik hneď reflexívne vytvoríte premennú `my_oranges` a priradíte jej hodnotu 6. Následne chcete vypočítať, koľko kusov ovocia máte celkovo. Keďže ste týmto hodnotám dali zmysluplné názvy, môžete to teraz zapísať prehľadne: 
 
 ```
 my_apples + my_oranges
 ```
 
 `@instructions`
-- Assign to `my_oranges` the value 6.
-- Add the variables `my_apples` and `my_oranges` and have R simply print the result.
-- Assign the result of adding `my_apples` and `my_oranges` to a new variable `my_fruit`.
+- Priraďte premennej `my_oranges` hodnotu 6.
+- Sčítajte premenné `my_apples` a `my_oranges` a nechajte R, aby jednoducho vypísal výsledok.
+- Výsledok súčtu `my_apples` a `my_oranges` priraďte do novej premennej `my_fruit`.
 
 `@hint`
-`my_fruit` is just the sum of `my_apples` and `my_oranges`. You can use the `+` operator to sum the two and `<-` to assign that value to the variable `my_fruit`.
+`my_fruit` je jednoducho súčet `my_apples` a `my_oranges`. Na ich sčítanie môžete použiť operátor `+` a na priradenie tejto hodnoty do premennej `my_fruit` operátor `<-`.
 
 `@pre_exercise_code`
 ```{r}
@@ -326,21 +326,20 @@ my_fruit <- my_apples + my_oranges
 
 `@sct`
 ```{r}
+msg <- "Použili ste `my_fruit <- my_apples + my_oranges` na vytvorenie premennej `my_fruit`?"
+ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Ponechajte riadok, ktorý priraďuje hodnotu 5 do `my_apples`.")
 
-msg <- "Have you used `my_fruit <- my_apples + my_oranges` to create the `my_fruit` variable?"
-ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Keep the line that assigns 5 to `my_apples`.")
+ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Ponechajte riadok, ktorý priraďuje hodnotu 6 do `my_oranges`.")
 
-ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Keep the line that assigns 6 to `my_oranges`.")
-
-ex() %>% check_output_expr("my_apples + my_oranges",missing_msg = "Make sure to print out the result of adding `my_apples` and `my_oranges`. The code example in the description already gives away the answer to this instruction!")
+ex() %>% check_output_expr("my_apples + my_oranges",missing_msg = "Uistite sa, že vypisujete výsledok súčtu `my_apples` a `my_oranges`. Príklad kódu v zadaní už prezrádza odpoveď na túto inštrukciu!")
 
 ex() %>% check_object("my_fruit", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
-success_msg("Nice one! The great advantage of doing calculations with variables is reusability. If you just change `my_apples` to equal 12 instead of 5 and rerun the script, `my_fruit` will automatically update as well. Continue to the next exercise.")
+success_msg("Výborne! Veľkou výhodou vykonávania výpočtov s premennými je ich opätovná použiteľnosť. Ak zmeníte `my_apples` tak, aby sa rovnala 12 namiesto 5, a znova spustíte skript, `my_fruit` sa automaticky aktualizuje tiež. Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Apples and oranges
+## Jablká a pomaranče
 
 ```yaml
 type: NormalExercise
@@ -350,14 +349,14 @@ skills:
   - 1
 ```
 
-Common knowledge tells you not to add apples and oranges. But hey, that is what you just did, no :-)? The `my_apples` and `my_oranges` variables both contained a number in the previous exercise. The `+` operator works with numeric variables in R. If you really tried to add <span translate="no">"apples"</span> and <span translate="no">"oranges"</span>, and assigned a text value to the variable `my_oranges` (see the editor), you would be trying to assign the addition of a numeric and a character variable to the variable `my_fruit`. This is not possible.
+Jablká a pomaranče sa predsa nedajú sčítavať, hovorí sa. Lenže presne to ste pred chvíľou urobili, však :-)? Premenné `my_apples` a `my_oranges` v predchádzajúcom cvičení obsahovali čísla. Operátor `+` v jazyku R funguje s číselnými premennými. Ak by ste sa naozaj pokúsili sčítať <span translate="no">"apples"</span> a <span translate="no">"oranges"</span> a premennej `my_oranges` priradili textovú hodnotu (pozrite si editor), snažili by ste sa premennej `my_fruit` priradiť súčet číselnej a znakovej premennej. To nie je možné.
 
 `@instructions`
-- Submit the answer and read the error message. Make sure to understand why this did not work.
-- Adjust the code so that R knows you have 6 oranges and thus a fruit basket with 11 pieces of fruit.
+- Odošlite odpoveď a prečítajte si chybové hlásenie. Skúste pochopiť, prečo to nefungovalo.
+- Upravte kód tak, aby R vedelo, že máte 6 pomarančov, a teda košík s 11 kusmi ovocia.
 
 `@hint`
-You have to assign the numeric value `6` to the `my_oranges` variable instead of the character value `"six"`. Note how the quotation marks are used to indicate that `"six"` is a character.
+Premennej `my_oranges` musíte priradiť číselnú hodnotu `6` namiesto textovej hodnoty `"six"`. Všimnite si, že úvodzovky signalizujú, že `"six"` je znakový reťazec.
 
 `@pre_exercise_code`
 ```{r}
@@ -392,28 +391,28 @@ my_fruit
 
 `@sct`
 ```{r}
-ex() %>% check_error(incorrect_msg = "You can do this by setting the `my_oranges` variable to a numeric value, not a string!")
+ex() %>% check_error(incorrect_msg = "Toto môžete urobiť nastavením premennej `my_oranges` na číselnú hodnotu, nie na reťazec!")
 
-ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Make sure that `my_apples` still contains `5`.")
+ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Uistite sa, že `my_apples` stále obsahuje `5`.")
 
-ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Make sure that `my_oranges` is equal to `6`.")
+ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Uistite sa, že `my_oranges` sa rovná `6`.")
 
-ex() %>% check_object("my_fruit") %>% check_equal(incorrect_msg = "The value of `my_fruit` is not correct. It should be 11, the sum of `my_apples` and `my_oranges`.")
+ex() %>% check_object("my_fruit") %>% check_equal(incorrect_msg = "Hodnota `my_fruit` nie je správna. Mala by byť 11, súčet `my_apples` a `my_oranges`.")
 
 ex() %>% check_object("my_fruit")%>% check_or(
-  check_code(.,"my_fruit\\s*<-\\s*my_apples\\s*\\+\\s*my_oranges", missing_msg = "Did you create `my_fruit` as the sum of variables `my_apples` and `my_oranges`?", append=F),
-  check_code(.,"my_fruit\\s*<-\\s*my_oranges\\s*\\+\\s*my_apples", missing_msg = "Did you create `my_fruit` as the sum of variables `my_apples` and `my_oranges`?", append=F)
+  check_code(.,"my_fruit\\s*<-\\s*my_apples\\s*\\+\\s*my_oranges", missing_msg = "Vytvorili ste `my_fruit` ako súčet premenných `my_apples` a `my_oranges`?", append=F),
+  check_code(.,"my_fruit\\s*<-\\s*my_oranges\\s*\\+\\s*my_apples", missing_msg = "Vytvorili ste `my_fruit` ako súčet premenných `my_apples` a `my_oranges`?", append=F)
  )
-ex() %>% check_output_expr("my_fruit", missing_msg = "Don't remove the line that prints out `my_fruit`.")
+ex() %>% check_output_expr("my_fruit", missing_msg = "Neodstraňujte riadok, ktorý vypisuje `my_fruit`.")
 
 
 
-success_msg("Awesome, keep up the good work! Continue to the next exercise.")
+success_msg("Skvelé, pokračujte v dobrej práci! Pokračujte ďalším cvičením.")
 ```
 
 ---
 
-## Basic data types in R
+## Základné dátové typy v R
 
 ```yaml
 type: NormalExercise
@@ -423,27 +422,27 @@ skills:
   - 1
 ```
 
-R works with numerous data types. Some of the most basic types to get started are:
+R pracuje s mnohými dátovými typmi. Medzi najzákladnejšie typy, s ktorými sa oplatí začať, patria:
 
-- Decimal values like `4.5` are called **numerics**.
-- Whole numbers like `4` are called **integers**. Integers are also numerics.
-- Boolean values (`TRUE` or `FALSE`) are called **logical**.
-- Text (or string) values are called **characters**.
+- Desatinné čísla ako `4.5` sa nazývajú **numerics**.
+- Celé čísla ako `4` sa nazývajú **integers**. Celé čísla sú zároveň aj numerics.
+- Logické hodnoty (`TRUE` alebo `FALSE`) sa nazývajú **logical**.
+- Textové (reťazcové) hodnoty sa nazývajú **characters**.
 
-Note how the quotation marks in the editor indicate that `"some text"` is a string.
+Všimnite si, že úvodzovky v editore naznačujú, že `"some text"` je reťazec.
 
 `@instructions`
-Change the value of the:
+Zmeňte hodnotu:
 
-- `my_numeric` variable to `42`.
-- `my_character` variable to `"universe"`. Note that the quotation marks indicate that `"universe"` is a character.
-- `my_logical` variable to `FALSE`.
+- premennej `my_numeric` na `42`.
+- premennej `my_character` na `"universe"`. Všimnite si, že úvodzovky naznačujú, že `"universe"` je typ character.
+- premennej `my_logical` na `FALSE`.
 
-Note that R is case sensitive!
+pamätajte, že R rozlišuje veľké a malé písmená!
 
 `@hint`
-Replace the values in the editor with the values that are provided in the exercise. For example: 
-`my_numeric <- 42` assigns the value 42 to the variable `my_numeric`.
+Nahraďte hodnoty v editore hodnotami, ktoré sú uvedené v cvičení. napríklad: 
+`my_numeric <- 42` priradí premennej `my_numeric` hodnotu 42.
 
 `@pre_exercise_code`
 ```{r}
@@ -476,18 +475,18 @@ my_logical <- FALSE
 
 `@sct`
 ```{r}
-ex() %>% check_object("my_numeric") %>% check_equal(incorrect_msg = "Have you correctly changed the declaration of `my_numeric` so it contains the value 42?")
+ex() %>% check_object("my_numeric") %>% check_equal(incorrect_msg = "Zmenili ste správne deklaráciu `my_numeric` tak, aby obsahovala hodnotu 42?")
 
-ex() %>% check_object("my_character") %>% check_equal(incorrect_msg = "Have you correctly changed `my_character` to `\"universe\"`? Don't forget the quotes!")
+ex() %>% check_object("my_character") %>% check_equal(incorrect_msg = "Zmenili ste správne `my_character` na `\"universe\"`? Nezabudnite na úvodzovky!")
 
-ex() %>% check_object("my_logical") %>% check_equal(incorrect_msg = "Have you correctly changed `my_logical` to `FALSE`? All letters of `FALSE` should be capitalized!")
+ex() %>% check_object("my_logical") %>% check_equal(incorrect_msg = "Zmenili ste správne `my_logical` na `FALSE`? Všetky písmená v `FALSE` by mali byť veľké!")
 
-success_msg("Great work! Continue to the next exercise.")
+success_msg("Výborná práca! Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## What's that data type?
+## Aký je to dátový typ?
 
 ```yaml
 type: NormalExercise
@@ -497,13 +496,13 @@ skills:
   - 1
 ```
 
-Do you remember that when you added `5 + "six"`, you got an error due to a mismatch in data types? You can avoid such embarrassing situations by checking the data type of a variable beforehand. You can do this with the `class()` function, as the code in the editor shows.
+Pamätáte si, že keď ste zadali `5 + "six"`, dostali ste chybu kvôli nesúladu dátových typov? Takýmto trápnym situáciám sa dá vyhnúť, ak si vopred overíte dátový typ premennej. Môžete na to použiť funkciu `class()`, ako ukazuje kód v editore.
 
 `@instructions`
-Complete the code in the editor and also print out the classes of `my_character` and `my_logical`.
+Doplňte kód v editore a vypíšte aj triedy `my_character` a `my_logical`.
 
 `@hint`
-The code that prints the data type of `my_numeric` is already included; do a similar things for `my_character` and `my_logical`.
+Kód, ktorý vypíše dátový typ `my_numeric`, je už súčasťou kódu; urobte podobnú vec aj pre `my_character` a `my_logical`.
 
 `@pre_exercise_code`
 ```{r}
@@ -546,18 +545,18 @@ class(my_logical)
 
 `@sct`
 ```{r}
-msg <- "Do not change the declaration of the variables!"
+msg <- "Nemeňte deklaráciu premenných!"
 ex()  %>% check_object("my_numeric", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("my_character", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("my_logical", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
-patt <- "Have you included `class(%1$s)` to print out the data type of `%1$s`?"
-ex() %>% check_output_expr("class(my_numeric)",missing_msg = "Do not remove the code that prints out the type of `my_numeric`.")
+patt <- "Zahrnuli ste `class(%1$s)`, aby sa vypísal dátový typ `%1$s`?"
+ex() %>% check_output_expr("class(my_numeric)",missing_msg = "Neodstraňujte kód, ktorý vypisuje typ premennej `my_numeric`.")
 
 ex() %>% check_output_expr("class(my_character)",missing_msg = sprintf(patt, "my_character"))
 
 ex() %>% check_output_expr("class(my_logical)",missing_msg = sprintf(patt, "my_logical"))
-success_msg("Congratulations! This was the last exercise for this chapter. Head over to the next chapter to get immersed in the world of vectors!")
+success_msg("Blahoželáme! Toto bolo posledné cvičenie tejto kapitoly. Prejdite na ďalšiu kapitolu a ponorte sa do sveta vektorov!")
 ```

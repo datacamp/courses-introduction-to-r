@@ -1,13 +1,13 @@
 ---
-title_meta: Chapter 6
-title: Lists
+title_meta: 6. kapitola
+title: Zoznamy
 description: >-
-  As opposed to vectors, lists can hold components of different types, just as
-  your to-do lists can contain different categories of tasks. This chapter will
-  teach you how to create, name, and subset these lists.
+  Na rozdiel od vektorov môžu zoznamy obsahovať prvky rôznych typov, podobne ako
+  váš zoznam úloh môže obsahovať rôzne kategórie úloh. V tejto kapitole sa
+  naučíte tieto zoznamy vytvárať, pomenovávať a vyberať z nich podmnožiny.
 ---
 
-## Lists, why would you need them?
+## Zoznamy, načo vám budú?
 
 ```yaml
 type: NormalExercise
@@ -17,19 +17,19 @@ skills:
   - 1
 ```
 
-Congratulations! At this point in the course you are already familiar with:
+Blahoželáme! V tejto fáze kurzu už poznáte:
 
-- **Vectors** (one dimensional array): can hold numeric, character or logical values. The elements in a vector all have the same data type.
-- **Matrices** (two dimensional array): can hold numeric, character or logical values. The elements in a matrix all have the same data type.
-- **Data frames** (two-dimensional objects): can hold numeric, character or logical values. Within a column all elements have the same data type, but different columns can be of different data type.
+- **Vektory** (jednorozmerné polia): môžu obsahovať číselné, znakové alebo logické hodnoty. Všetky prvky vektora majú rovnaký dátový typ.
+- **Matice** (dvojrozmerné polia): môžu obsahovať číselné, znakové alebo logické hodnoty. Všetky prvky matice majú rovnaký dátový typ.
+- **Dátové rámce** (dvojrozmerné objekty): môžu obsahovať číselné, znakové alebo logické hodnoty. V rámci jedného stĺpca majú všetky prvky rovnaký dátový typ, ale jednotlivé stĺpce môžu mať odlišné dátové typy.
 
-Pretty sweet for an R newbie, right? ;-)
+Pekný výkon na začiatočníka v R, však? ;-)
 
 `@instructions`
-Submit the answer to start learning everything about lists!
+Odošlite odpoveď a pustite sa do učenia o zoznamoch!
 
 `@hint`
-Just submit the answer!
+Stačí odoslať odpoveď!
 
 `@pre_exercise_code`
 ```{r}
@@ -48,12 +48,12 @@ Just submit the answer!
 
 `@sct`
 ```{r}
-success_msg("Ready, set, go! Continue to the next exercise.")
+success_msg("Pripravení, pozor, štart! Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Lists, why would you need them? (2)
+## Zoznamy, na čo by ste ich potrebovali? (2)
 
 ```yaml
 type: NormalExercise
@@ -63,17 +63,17 @@ skills:
   - 1
 ```
 
-A **list** in R is similar to your to-do list at work or school: the different items on that list most likely differ in length, characteristic, and type of activity that has to be done. 
+**Zoznam** (list) v jazyku R je podobný vášmu zoznamu úloh v práci alebo v škole: jednotlivé položky na ňom sa pravdepodobne líšia dĺžkou, charakterom aj typom činnosti, ktorú treba vykonať.
 
-A list in R allows you to gather a variety of objects under one name (that is, the name of the list) in an ordered way. These objects can be matrices, vectors, data frames, even other lists, etc. It is not even required that these objects are related to each other in any way.
+Zoznam v jazyku R umožňuje usporiadane zhromaždiť rôzne objekty pod jedným názvom (teda názvom zoznamu). Týmito objektmi môžu byť matice, vektory, dátové rámce, dokonca aj iné zoznamy a podobne. Tieto objekty medzi sebou dokonca ani nemusia nijako súvisieť.
 
-You could say that a list is some kind super data type: you can store practically any piece of information in it!
+dalo by sa povedať, že zoznam je akýsi superdátový typ: môžete doň uložiť prakticky akúkoľvek informáciu!
 
 `@instructions`
-Just submit the answer to start the first exercise on lists.
+stačí odoslať odpoveď a spustiť prvé cvičenie o zoznamoch.
 
 `@hint`
-Submit the answer to start the first exercise on lists.
+odošlite odpoveď a spustite prvé cvičenie o zoznamoch.
 
 `@pre_exercise_code`
 ```{r}
@@ -92,12 +92,12 @@ Submit the answer to start the first exercise on lists.
 
 `@sct`
 ```{r}
-success_msg("Cool. Let's get our hands dirty!")
+success_msg("Skvelé. Poďme si zašpiniť ruky!")
 ```
 
 ---
 
-## Creating a list
+## Vytvorenie zoznamu
 
 ```yaml
 type: NormalExercise
@@ -107,19 +107,19 @@ skills:
   - 1
 ```
 
-Let us create our first list! To construct a list you use the function `list()`: 
+Vytvorme si svoj prvý zoznam! Na vytvorenie zoznamu použite funkciu `list()`: 
 
 ```
 my_list <- list(comp1, comp2 ...)
 ```
 
-The arguments to the list function are the list components. Remember, these components can be matrices, vectors, other lists, ...
+Argumenty funkcie list sú komponenty zoznamu. Nezabudnite, že týmito komponentmi môžu byť matice, vektory, iné zoznamy a podobne.
 
 `@instructions`
-Construct a list, named `my_list`, that contains the variables `my_vector`, `my_matrix` and `my_df` as list components.
+Vytvorte zoznam s názvom `my_list`, ktorý bude obsahovať premenné `my_vector`, `my_matrix` a `my_df` ako komponenty zoznamu.
 
 `@hint`
-Use the `list()` function with `my_vector`, `my_matrix` and `my_df` as arguments separated by a comma.
+Použite funkciu `list()` s argumentmi `my_vector`, `my_matrix` a `my_df`, oddelenými čiarkou.
 
 `@pre_exercise_code`
 ```{r}
@@ -158,21 +158,21 @@ my_list <- list(my_vector, my_matrix, my_df)
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definition of the variables `my_vector`, `my_matrix` or `my_df`!"
+msg = "Neodstraňujte ani nemeňte definíciu premenných `my_vector`, `my_matrix` alebo `my_df`!"
 ex() %>% check_object("my_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_matrix", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "It looks like `my_list` does not contain the correct elements. Make sure to pass the variables `my_vector`, `my_matrix` and `my_df` to the `list()` function, separated by commas, in this order.")
+ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "Zdá sa, že `my_list` neobsahuje správne prvky. Uistite sa, že ste premenné `my_vector`, `my_matrix` a `my_df` odovzdali funkcii `list()`, oddelené čiarkami, v tomto poradí.")
 
-success_msg("Wonderful! Head over to the next exercise.")
+success_msg("Výborne! Prejdite na ďalšie cvičenie.")
 ```
 
 ---
 
-## Creating a named list
+## Vytvorenie pomenovaného zoznamu
 
 ```yaml
 type: NormalExercise
@@ -182,16 +182,16 @@ skills:
   - 1
 ```
 
-Well done, you're on a roll!
+Výborne, ide vám to skvele!
 
-Just like on your to-do list, you want to avoid not knowing or remembering what the components of your list stand for. That is why you should give names to them: 
+Rovnako ako pri svojom to-do zozname, aj tu sa chcete vyhnúť tomu, aby ste nevedeli alebo nepamätali si, čo jednotlivé komponenty zoznamu predstavujú. Preto by ste im mali priradiť názvy: 
 
 ```
 my_list <- list(name1 = your_comp1, 
                 name2 = your_comp2)
 ``` 
 
-This creates a list with components that are named `name1`, `name2`, and so on. If you want to name your lists after you've created them, you can use the `names()` function as you did with vectors. The following commands are fully equivalent to the assignment above:
+Týmto vytvoríte zoznam s komponentmi pomenovanými `name1`, `name2` atď. Ak chcete zoznam pomenovať až po jeho vytvorení, môžete použiť funkciu `names()` tak, ako ste to robili pri vektoroch. Nasledujúce príkazy sú úplne rovnocenné s predchádzajúcim priradením:
 
 ```
 my_list <- list(your_comp1, your_comp2)
@@ -199,15 +199,15 @@ names(my_list) <- c("name1", "name2")
 ```
 
 `@instructions`
-- Change the code of the previous exercise (see editor) by adding names to the components. Use for `my_vector` the name `vec`, for `my_matrix` the name `mat` and for `my_df` the name `df`. 
-- Print out `my_list` so you can inspect the output.
+- Upravte kód z predchádzajúceho cvičenia (pozrite editor) tak, že komponentom priradíte názvy. Pre `my_vector` použite názov `vec`, pre `my_matrix` názov `mat` a pre `my_df` názov `df`. 
+- Vypíšte `my_list`, aby ste si mohli pozrieť výstup.
 
 `@hint`
-The first method of assigning names to your list components is the easiest. It starts like this: 
+Prvý spôsob priraďovania názvov komponentom zoznamu je najjednoduchší. Začína sa takto: 
 ```
 my_list <- list(vec = my_vector)
 ```
-Add the other two components in a similar fashion.
+Podobným spôsobom pridajte aj ďalšie dva komponenty.
 
 `@pre_exercise_code`
 ```{r}
@@ -251,25 +251,25 @@ my_list
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definiton of the variables `my_vector`, `my_matrix` or `my_df`!"
+msg = "Nemeňte ani neodstraňujte definíciu premenných `my_vector`, `my_matrix` alebo `my_df`!"
 ex() %>% check_object("my_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_matrix", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "It looks like `my_list` does not contain the correct elements.")
+ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "Zdá sa, že `my_list` neobsahuje správne prvky.")
 
-ex() %>% check_object("my_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "It looks like `my_list` does not contain the correct naming for the components. Make sure you use the names `vec`, `mat` and `df`, respectively. Check out the hint if you're struggling.")
+ex() %>% check_object("my_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "Zdá sa, že `my_list` neobsahuje správne pomenovanie komponentov. Uistite sa, že používate názvy `vec`, `mat` a `df`. Ak si neviete rady, pozrite si pomôcku.")
 
-ex() %>% check_output_expr("my_list", missing_msg = "Don't forget to print `my_list` to the console! Simply add `my_list` on a new line in the editor.")
+ex() %>% check_output_expr("my_list", missing_msg = "Nezabudnite vypísať `my_list` do konzoly! Stačí na nový riadok v editore pridať `my_list`.")
 
-success_msg("Great! Not only do you know how to construct lists now, you can also name them; a skill that will prove most useful in practice. Continue to the next exercise.")
+success_msg("Výborne! Teraz už viete nielen vytvárať zoznamy, ale aj ich pomenovávať; táto zručnosť sa vám v praxi určite veľmi zíde. Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Creating a named list (2)
+## Vytvorenie pomenovaného zoznamu (2)
 
 ```yaml
 type: NormalExercise
@@ -279,21 +279,21 @@ skills:
   - 1
 ```
 
-Being a huge movie fan (remember your job at LucasFilms), you decide to start storing information on good movies with the help of lists. 
+keďže ste veľkým fanúšikom filmov (spomeňte si na svoju prácu v LucasFilms), rozhodnete sa začať uchovávať informácie o dobrých filmoch pomocou zoznamov.
 
-Start by creating a list for the movie "The Shining". We have already created the variables `mov`, `act` and `rev` in your R workspace. Feel free to check them out in the console.
+začnite vytvorením zoznamu pre film „The Shining". Premenné `mov`, `act` a `rev` sme už vytvorili vo vašom pracovnom priestore v R. Pokojne si ich pozrite v konzole.
 
 `@instructions`
-Complete the code in the editor to create `shining_list`; it contains three elements:
+doplňte kód v editore a vytvorte `shining_list`; obsahuje tri prvky:
 
-- `moviename`: a character string with the movie title (stored in `mov`)
-- `actors`: a vector with the main actors' names (stored in `act`)
-- `reviews`: a data frame that contains some reviews (stored in `rev`)
+- `moviename`: reťazec so skresnmi filmu (uložený v `mov`)
+- `actors`: vektor s menami hlavných hercov (uložený v `act`)
+- `reviews`: dátový rámec s niekoľkými recenziami (uložený v `rev`)
 
-Do not forget to name the list components accordingly (names are `moviename`, `actors` and `reviews`).
+nezabudnite jednotlivým prvkom zoznamu priradiť názvy (`moviename`, `actors` a `reviews`).
 
 `@hint`
-`shining_list <- list(moviename = mov)` is only part of the solution; it's your job to also add `act` and `rev` to the list, with the appropriate names.
+`shining_list <- list(moviename = mov)` je iba časť riešenia; vašou úlohou je do zoznamu pridať aj `act` a `rev`, s príslušnými názvami.
 
 `@pre_exercise_code`
 ```{r}
@@ -324,23 +324,23 @@ shining_list <- list(moviename = mov, actors = act, reviews = rev)
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definition of the pre-set variables!"
+msg = "Nemeňte ani neodstraňujte definíciu preddefinovaných premenných!"
 ex()  %>% check_object("mov", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("rev", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("act", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("shining_list") %>% check_equal(incorrect_msg = "It looks like `shining_list` does not contain the correct elements: the first element should be `mov`, the second element `act`, and the third `rev`.")
+ex() %>% check_object("shining_list") %>% check_equal(incorrect_msg = "Zdá sa, že `shining_list` neobsahuje správne prvky: prvý prvok by mal byť `mov`, druhý prvok `act` a tretí `rev`.")
 
-ex() %>% check_object("shining_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "It looks like `shining_list` does not contain the correct naming for the components: name the first element `moviename`, the second element `actors`, and the third element `reviews`.")
+ex() %>% check_object("shining_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "Zdá sa, že `shining_list` neobsahuje správne pomenovania pre komponenty: prvý prvok pomenujte `moviename`, druhý prvok `actors` a tretí prvok `reviews`.")
 
-success_msg("Wonderful! You now know how to construct and name lists. As in the previous chapters, let's look at how to select elements for lists. Head over to the next exercise.")
+success_msg("Výborne! Teraz už viete, ako vytvárať a pomenovávať zoznamy. Tak ako v predchádzajúcich kapitolách, pozrime sa, ako vyberať prvky zo zoznamov. Prejdite na ďalšie cvičenie.")
 ```
 
 ---
 
-## Selecting elements from a list
+## Výber prvkov zo zoznamu
 
 ```yaml
 type: NormalExercise
@@ -350,32 +350,32 @@ skills:
   - 1
 ```
 
-Your list will often be built out of numerous elements and components. Therefore, getting a single element, multiple elements, or a component out of it is not always straightforward. 
+Váš zoznam sa často skladá z množstva prvkov a komponentov. Preto výber jedného prvku, viacerých prvkov alebo komponentu z neho nie je vždy jednoduchý.
 
-One way to select a component is using the numbered position of that component. For example, to "grab" the first component of `shining_list` you type 
+Jedným zo spôsobov výberu komponentu je použitie jeho číselnej pozície. Ak chcete napríklad „získať" prvý komponent zo `shining_list`, napíšete
 
 ```
 shining_list[[1]]
 ```
 
-A quick way to check this out is typing it in the console. Important to remember: to select elements from vectors, you use single square brackets: `[ ]`. Don't mix them up!
+Rýchly spôsob, ako si to overiť, je napísať to do konzoly. Dôležité je pamätať si: na výber prvkov z vektorov používate jednoduché hranaté zátvorky: `[ ]`. Nezamieňajte si ich!
 
-You can also refer to the names of the components, with `[[ ]]` or with the `$` sign. Both will select the data frame representing the reviews: 
+Na komponenty sa môžete odvolávať aj podľa ich názvov, pomocou `[[ ]]` alebo znaku `$`. Oba spôsoby vyberú dátový rámec predstavujúci recenzie:
 
 ```
 shining_list[["reviews"]]
 shining_list$reviews
-``` 
+```
 
-Besides selecting components, you often need to select specific elements out of these components. For example, with `shining_list[[2]][1]` you select from the second component, `actors` (`shining_list[[2]]`), the first element (`[1]`). When you type this in the console, you will see the answer is Jack Nicholson.
+Okrem výberu komponentov často potrebujete vybrať konkrétne prvky z týchto komponentov. Napríklad pomocou `shining_list[[2]][1]` vyberiete z druhého komponentu, `actors` (`shining_list[[2]]`), prvý prvok (`[1]`). Keď to napíšete do konzoly, uvidíte, že odpoveďou je Jack Nicholson.
 
 `@instructions`
-- Select from `shining_list` the vector representing the actors. Simply print out this vector.
-- Select from `shining_list` the second element in the vector representing the actors. Do a printout like before.
+- vyberte zo `shining_list` vektor predstavujúci hercov. Jednoducho tento vektor vypíšte.
+- vyberte zo `shining_list` druhý prvok vo vektore predstavujúcom hercov. Urobte výpis ako predtým.
 
 `@hint`
-- To select the vector representing the actors, you can use `$actors`.
-- To select the third element in the vector representing the actors, you use `shining_list$actors[3]`. What needs to change to select the second element?
+- ak chcete vybrať vektor predstavujúci hercov, môžete použiť `$actors`.
+- ak chcete vybrať tretí prvok vo vektore predstavujúcom hercov, použijete `shining_list$actors[3]`. Čo treba zmeniť, aby ste vybrali druhý prvok?
 
 `@pre_exercise_code`
 ```{r}
@@ -405,19 +405,19 @@ shining_list$actors[2]
 
 `@sct`
 ```{r}
-msg <- "Do not remove or change the definition of `shining_list`, which is pre-loaded in the workspace!"
+msg <- "Neodstraňujte ani nemeňte definíciu `shining_list`, ktorá je už prednačítaná v pracovnom priestore!"
 ex() %>% check_object("shining_list", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("shining_list$actors", missing_msg = "Have you correctly selected and printed out the vector representing actors? You can use `shining_list$actors`, for example.")
+ex() %>% check_output_expr("shining_list$actors", missing_msg = "Vybrali a vypísali ste správne vektor predstavujúci hercov? Môžete použiť napríklad `shining_list$actors`.")
 
-ex() %>% check_output_expr("shining_list$actors[2]", missing_msg = "To select the second actor from the vector representing actors, you should chain your selections: `shining_list$actors` represents the actors, so you can add a `[2]` to select the second element.")
+ex() %>% check_output_expr("shining_list$actors[2]", missing_msg = "Ak chcete z vektora predstavujúceho hercov vybrať druhého herca, mali by ste svoje výbery reťaziť: `shining_list$actors` predstavuje hercov, takže môžete pridať `[2]` na výber druhého prvku.")
 
-success_msg("Great! Selecting elements from lists is rather easy isn't it? Continue to the next exercise.")
+success_msg("Výborne! Výber prvkov zo zoznamov je pomerne jednoduchý, však? Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Creating a new list for another movie
+## Vytvorenie nového zoznamu pre ďalší film
 
 ```yaml
 type: NormalExercise
@@ -425,30 +425,30 @@ key: ce10c83e5b
 xp: 100
 ```
 
-You found reviews of another, more recent, Jack Nicholson movie: The Departed!
+Našli ste recenzie ďalšieho, novšieho filmu s Jackom Nicholsonom: The Departed!
 
-| Scores | Comments               |
+| Hodnotenie | Komentáre               |
 |--------|------------------------|
-| 4.6    | <span translate="no">I would watch it again</span> |
+| 4,6    | <span translate="no">I would watch it again</span> |
 | 5      | <span translate="no">Amazing!</span>               |
-| 4.8    | <span translate="no">I liked it</span>             |
+| 4,8    | <span translate="no">I liked it</span>             |
 | 5      | <span translate="no">One of the best movies</span> |
-| 4.2    | <span translate="no">Fascinating plot</span>       |
+| 4,2    | <span translate="no">Fascinating plot</span>       |
 
-It would be useful to collect together all the pieces of information about the movie, like the title, actors, and reviews into a single variable. Since these pieces of data are different shapes, it is natural to combine them in a list variable.
+Bolo by užitočné zhromaždiť všetky informácie o filme, ako sú názov, herci a recenzie, do jednej premennej. Keďže tieto údaje majú rôzny tvar, je prirodzené skombinovať ich v premennej typu list.
 
-`movie_title`, containing the title of the movie, and `movie_actors`, containing the names of some of the actors in the movie, are available in your workspace.
+vo svojom pracovnom priestore máte k dispozícii `movie_title` s názvom filmu a `movie_actors` s menami niektorých hercov vo filme.
 
 `@instructions`
-- Create two vectors, called `scores` and `comments`, that contain the information from the reviews shown in the table.
-- Find the average of the `scores` vector and save it as `avg_review`. 
-- Combine the `scores` and `comments` vectors into a data frame called `reviews_df`. 
-- Create a list, called `departed_list`, that contains the `movie_title`, `movie_actors`, reviews data frame as `reviews_df`, and the average review score as `avg_review`, and print it out.
+- Vytvorte dva vektory s názvami `scores` a `comments`, ktoré obsahujú informácie z recenzií uvedených v tabuľke.
+- Zistite priemer vektora `scores` a uložte ho ako `avg_review`.
+- Skombinujte vektory `scores` a `comments` do dátového rámca s názvom `reviews_df`.
+- Vytvorte zoznam s názvom `departed_list`, ktorý obsahuje `movie_title`, `movie_actors`, dátový rámec s recenziami ako `reviews_df` a priemerné hodnotenie ako `avg_review`, a vypíšte ho.
 
 `@hint`
-- You'll use the `c()` function to create the vectors. 
-- To find the average of a vector, pass the name of the vector to the `mean()` function. 
-- Use the `data.frame()` function to create the `reviews_df` data frame.
+- Na vytvorenie vektorov použite funkciu `c()`.
+- Ak chcete zistiť priemer vektora, zadajte jeho názov do funkcie `mean()`.
+- Na vytvorenie dátového rámca `reviews_df` použite funkciu `data.frame()`.
 
 `@pre_exercise_code`
 ```{r}
@@ -492,25 +492,25 @@ departed_list
 
 `@sct`
 ```{r}
-msg <- "Do not change or remove the preloaded objects."
+msg <- "Nemeňte ani neodstraňujte preddefinované objekty."
 
 ex() %>% check_object("movie_title") %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 ex() %>% check_object("movie_actors")  %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
-ex() %>% check_object("scores") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `scores` vector correctly?")
-ex() %>% check_object("comments") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `comments` vector correctly?")
+ex() %>% check_object("scores") %>% check_equal(eq_condition = "equal", incorrect_msg = "Vytvorili ste vektor `scores` správne?")
+ex() %>% check_object("comments") %>% check_equal(eq_condition = "equal", incorrect_msg = "Vytvorili ste vektor `comments` správne?")
 ex() %>% check_correct(
-  check_object(.,"avg_review") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `avg_review` object correctly?"),
+  check_object(.,"avg_review") %>% check_equal(eq_condition = "equal", incorrect_msg = "Vytvorili ste objekt `avg_review` správne?"),
   check_function(.,"mean") %>% check_arg("x") %>% check_equal()
 )
 ex() %>% check_correct(
-  check_object(.,"reviews_df") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create `reviews_df` correctly?"),
+  check_object(.,"reviews_df") %>% check_equal(eq_condition = "equal", incorrect_msg = "Vytvorili ste `reviews_df` správne?"),
   check_function(.,"data.frame") %>% {
     check_arg(.,"..1") %>% check_equal()
     check_arg(.,"..2") %>% check_equal()
   }
 )
 ex() %>% check_correct(
-  check_object(.,"departed_list") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create `departed_list` correctly?"),
+  check_object(.,"departed_list") %>% check_equal(eq_condition = "equal", incorrect_msg = "Vytvorili ste `departed_list` správne?"),
   check_function(.,"list") %>% {
     check_arg(.,"..1") %>% check_equal()
     check_arg(.,"..2") %>% check_equal()
@@ -518,7 +518,7 @@ ex() %>% check_correct(
     check_arg(.,"..4") %>% check_equal()
   }
 )
-ex() %>% check_output_expr("departed_list", missing_msg = "Did you print the `departed_list`?")
+ex() %>% check_output_expr("departed_list", missing_msg = "Vypísali ste `departed_list`?")
 
-success_msg("Good work! You successfully created another list of movie information, and combined different components into a single list. Congratulations on finishing the course!")
+success_msg("Výborne! Úspešne ste vytvorili ďalší zoznam informácií o filme a skombinovali ste rôzne komponenty do jedného zoznamu. Gratulujeme k dokončeniu kurzu!")
 ```

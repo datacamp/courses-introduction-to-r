@@ -1,15 +1,16 @@
 ---
-title_meta: Chapter 4
-title: Factors
+title_meta: 4. kapitola
+title: Faktory
 description: >-
-  Data often falls into a limited number of categories. For example, human hair
-  color can be categorized as black, brown, blond, red, grey, or white—and
-  perhaps a few more options for people who color their hair. In R, categorical
-  data is stored in factors. Factors are very important in data analysis, so
-  start learning how to create, subset, and compare them now.
+  Dáta sa často delia do obmedzeného počtu kategórií. Napríklad farbu ľudských
+  vlasov možno zaradiť medzi čiernu, hnedú, blond, červenú, sivú alebo bielu — a
+  možno ešte pár ďalších možností pre tých, čo si vlasy farbia. V R sa
+  kategorické dáta ukladajú do faktorov. Faktory sú pri analýze dát veľmi
+  dôležité, takže sa hneď naučte, ako ich vytvárať, vyberať z nich podmnožiny a
+  porovnávať.
 ---
 
-## What's a factor and why would you use it?
+## Čo je faktor a na čo sa používa?
 
 ```yaml
 type: NormalExercise
@@ -19,19 +20,19 @@ skills:
   - 1
 ```
 
-In this chapter you dive into the wonderful world of **factors**.
+V tejto kapitole sa ponoríte do úžasného sveta **faktorov**.
 
-The term factor refers to a statistical data type used to store categorical variables. The difference between a categorical variable and a continuous variable is that a categorical variable can belong to a **limited number of categories**. A continuous variable, on the other hand, can correspond to an infinite number of values.
+Pojem faktor označuje štatistický dátový typ, ktorý slúži na uchovávanie kategorických premenných. Rozdiel medzi kategorickou a spojitou premennou spočíva v tom, že kategorická premenná môže nadobúdať iba **obmedzený počet kategórií**. Spojitá premenná naproti tomu môže nadobúdať nekonečne veľa hodnôt.
 
-It is important that R knows whether it is dealing with a continuous or a categorical variable, as the statistical models you will develop in the future treat both types differently. (You will see later why this is the case.)
+je dôležité, aby R vedelo, či pracuje so spojitou, alebo kategorickou premennou, pretože štatistické modely, ktoré budete v budúcnosti vytvárať, zaobchádzajú s týmito dvoma typmi odlišne. (prečo je to tak, uvidíte neskôr.)
 
-A good example of a categorical variable is sex. In many circumstances you can limit the sex categories to "Male" or "Female". (Sometimes you may need different categories. For example, you may need to consider chromosomal variation, hermaphroditic animals, or different cultural norms, but you will always have a finite number of categories.)
+dobrým príkladom kategorickej premennej je pohlavie. vo väčšine prípadov môžete kategórie pohlavia obmedziť na „muž" alebo „žena". (niekedy môžete potrebovať aj iné kategórie — napríklad pri zohľadnení chromozomálnych odchýlok, hermafroditných živočíchov alebo odlišných kultúrnych noriem — no vždy pôjde o konečný počet kategórií.)
 
 `@instructions`
-Assign to variable `theory` the value `"factors"`.
+Priraďte premennej `theory` hodnotu `"factors"`.
 
 `@hint`
-Simply assign a variable (`<-`); make sure to capitalize correctly.
+Stačí priradiť hodnotu do premennej (`<-`); nezabudnite na správne veľké písmená.
 
 `@pre_exercise_code`
 ```{r}
@@ -51,20 +52,20 @@ theory <- "factors"
 
 `@sct`
 ```{r}
-msg_undef <- "It looks like you haven't defined the variable `theory`."
-msg_incor <- "The value of `theory` looks incorrect. Make sure to assign it the character string `\"factors\"`. Remember that R is case sensitive."
-msg_err <- "Make sure that you defined `theory` correctly, using `<-` for assignment."
+msg_undef <- "Zdá sa, že ste nedefinovali premennú `theory`."
+msg_incor <- "Hodnota `theory` sa zdá byť nesprávna. Uistite sa, že ste jej priradili reťazec `\"factors\"`. Nezabudnite, že R rozlišuje veľké a malé písmená."
+msg_err <- "Uistite sa, že ste správne definovali `theory` pomocou `<-` na priradenie."
 
 # If get error and theory is undefined, point out the error
 ex()  %>% check_or(check_error(.,msg_err), check_object(.,"theory")  %>% check_equal(eval = FALSE))
 
 check_object(.,"theory", undefined_msg = msg_undef)  %>% check_equal(incorrect_msg = msg_incor)
-success_msg("Good job! Ready to start? Continue to the next exercise!")
+success_msg("Výborne! Ste pripravení začať? Pokračujte na ďalšie cvičenie!")
 ```
 
 ---
 
-## What's a factor and why would you use it? (2)
+## Čo je faktor a na čo slúži? (2)
 
 ```yaml
 type: NormalExercise
@@ -74,26 +75,26 @@ skills:
   - 1
 ```
 
-To create factors in R, you make use of the function `factor()`. First thing that you have to do is create a vector that contains all the observations that belong to a limited number of categories. For example, `sex_vector` contains the sex of 5 different individuals:
+Ak chcete v R vytvárať faktory, použite funkciu `factor()`. Najprv musíte vytvoriť vektor, ktorý obsahuje všetky pozorovania patriace do obmedzeného počtu kategórií. Napríklad `sex_vector` obsahuje pohlavie piatich rôznych osôb:
 
 ```
 sex_vector <- c("Male","Female","Female","Male","Male")
 ```
 
-It is clear that there are two categories, or in R-terms **'factor levels'**, at work here: <span translate="no">"Male"</span> and <span translate="no">"Female"</span>.
+Je zrejmé, že tu ide o dve kategórie, čiže v terminológii R **„úrovne faktora" (factor levels)**: <span translate="no">"Male"</span> a <span translate="no">"Female"</span>.
 
-The function `factor()` will encode the vector as a factor:
+Funkcia `factor()` zakóduje vektor ako faktor:
 
 ```
 factor_sex_vector <- factor(sex_vector)
 ```
 
 `@instructions`
-- Convert the character vector `sex_vector` to a factor with `factor()` and assign the result to `factor_sex_vector`
-- Print out `factor_sex_vector` and assert that R prints out the factor levels below the actual values.
+- Prevod znakového vektora `sex_vector` na faktor vykonajte pomocou `factor()` a výsledok priraďte do `factor_sex_vector`
+- Vypíšte `factor_sex_vector` a overte, že R pod skutočnými hodnotami vypíše úrovne faktora.
 
 `@hint`
-Simply use the function `factor()` on `sex_vector`. Have a look at the assignment, the answer is already there somewhere...
+Jednoducho použite funkciu `factor()` na `sex_vector`. Pozrite sa na zadanie, odpoveď sa tam už niekde nachádza...
 
 `@pre_exercise_code`
 ```{r}
@@ -126,15 +127,15 @@ factor_sex_vector
 
 `@sct`
 ```{r}
-ex()  %>%  check_object("factor_sex_vector")  %>% check_equal(incorrect_msg = "Did you assign the factor of `sex_vector` to `factor_sex_vector`?")
-ex()  %>%  check_output_expr("factor_sex_vector", missing_msg = "Don't forget to print out `factor_sex_vector`!")
+ex()  %>%  check_object("factor_sex_vector")  %>% check_equal(incorrect_msg = "Priradili ste faktor premennej `sex_vector` k premennej `factor_sex_vector`?")
+ex()  %>%  check_output_expr("factor_sex_vector", missing_msg = "Nezabudnite vypísať `factor_sex_vector`!")
 
-success_msg("Great! If you want to find out more about the `factor()` function, do not hesitate to type `?factor` in the console. This will open up a help page. Continue to the next exercise.");
+success_msg("Výborne! Ak sa chcete dozvedieť viac o funkcii `factor()`, neváhajte do konzoly napísať `?factor`. Otvorí sa tak stránka s pomocníkom. Pokračujte na ďalšie cvičenie.");
 ```
 
 ---
 
-## What's a factor and why would you use it? (3)
+## Čo je faktor a na čo sa používa? (3)
 
 ```yaml
 type: NormalExercise
@@ -144,17 +145,17 @@ skills:
   - 1
 ```
 
-There are two types of categorical variables: a **nominal categorical variable** and an **ordinal categorical variable**.
+Existujú dva typy kategorických premenných: **nominálna kategorická premenná** a **ordinálna kategorická premenná**.
 
-A nominal variable is a categorical variable without an implied order. This means that it is impossible to say that 'one is worth more than the other'. For example, think of the categorical variable `animals_vector` with the categories `"Elephant"`, `"Giraffe"`, `"Donkey"` and `"Horse"`. Here, it is impossible to say that one stands above or below the other. (Note that some of you might disagree ;-) ).
+Nominálna premenná je kategorická premenná bez naznačeného poradia. To znamená, že nie je možné povedať, že „jedna hodnota má väčšiu váhu než druhá". Predstavte si napríklad kategorickú premennú `animals_vector` s kategóriami `"Elephant"`, `"Giraffe"`, `"Donkey"` a `"Horse"`. Tu sa nedá povedať, že jedna kategória stojí nad alebo pod inou. (Niektorí by možno namietali ;-) ).
 
-In contrast, ordinal variables do have a natural ordering. Consider for example the categorical variable `temperature_vector` with the categories: `"Low"`, `"Medium"` and `"High"`. Here it is obvious that `"Medium"` stands above `"Low"`, and `"High"` stands above `"Medium"`.
+Ordinálne premenné naopak majú prirodzené poradie. Zoberme si napríklad kategorickú premennú `temperature_vector` s kategóriami: `"Low"`, `"Medium"` a `"High"`. Tu je zrejmé, že `"Medium"` stojí nad `"Low"` a `"High"` stojí nad `"Medium"`.
 
 `@instructions`
-Submit the answer to check how R constructs and prints nominal and ordinal variables. Do not worry if you do not understand all the code just yet, we will get to that.
+Odošlite odpoveď a zistite, ako R vytvára a vypisuje nominálne a ordinálne premenné. Nebojte sa, ak zatiaľ nerozumiete všetkému kódu — k tomu sa ešte dostaneme.
 
 `@hint`
-Just submit the answer and look at the console. Notice how R indicates the ordering of the factor levels for ordinal categorical variables.
+Jednoducho odošlite odpoveď a pozrite sa do konzoly. Všimnite si, ako R znázorňuje poradie úrovní faktora pri ordinálnych kategorických premenných.
 
 `@pre_exercise_code`
 ```{r}
@@ -189,7 +190,7 @@ factor_temperature_vector
 
 `@sct`
 ```{r}
-msg <- "Do not change anything about the sample code. Simply submit the answer and inspect the solution!"
+msg <- "Nemeňte nič na ukážkovom kóde. Jednoducho odošlite riešenie a preskúmajte ho!"
 
 ex() %>% check_object("animals_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -204,12 +205,12 @@ ex() %>% check_object("factor_temperature_vector", undefined_msg = msg) %>% chec
 ex() %>% check_output_expr("factor_temperature_vector", missing_msg = msg)
 
 
-success_msg("Can you already tell what's happening in this exercise? Awesome! Continue to the next exercise and get into the details of factor levels.")
+success_msg("Dokážete už povedať, čo sa v tomto cvičení deje? Výborne! Pokračujte na ďalšie cvičenie a spoznajte podrobnosti o úrovniach faktorov.")
 ```
 
 ---
 
-## Factor levels
+## Úrovne faktora
 
 ```yaml
 type: NormalExercise
@@ -219,28 +220,28 @@ skills:
   - 1
 ```
 
-When you first get a dataset, you will often notice that it contains factors with specific factor levels. However, sometimes you will want to change the names of these levels for clarity or other reasons. R allows you to do this with the function `levels()`:
+Keď prvýkrát dostanete množinu dát, často si všimnete, že obsahuje faktory s konkrétnymi úrovňami. Niekedy však budete chcieť názvy týchto úrovní zmeniť kvôli prehľadnosti alebo z iných dôvodov. R vám to umožňuje pomocou funkcie `levels()`:
 
 ```
 levels(factor_vector) <- c("name1", "name2",...)
 ```
 
-A good illustration is the raw data that is provided to you by a survey. A common question for every questionnaire is the sex of the respondent. Here, for simplicity, just two categories were recorded, `"M"` and `"F"`. (You usually need more categories for survey data; either way, you use a factor to store the categorical data.) 
+Dobrým príkladom sú surové dáta, ktoré získate z dotazníka. Bežnou otázkou v každom dotazníku je pohlavie respondenta. Tu boli pre jednoduchosť zaznamenané len dve kategórie, `"M"` a `"F"`. (Pri skutočných dotazníkoch zvyčajne potrebujete viac kategórií, no v oboch prípadoch na uloženie kategoriálnych dát použijete faktor.)
 
 ```
 survey_vector <- c("M", "F", "F", "M", "M")
 ```
 
-Recording the sex with the abbreviations `"M"` and `"F"` can be convenient if you are collecting data with pen and paper, but it can introduce confusion when analyzing the data. At that point, you will often want to change the factor levels to `"Male"` and `"Female"` instead of `"M"` and `"F"` for clarity.
+Zaznamenávanie pohlavia pomocou skratiek `"M"` a `"F"` môže byť praktické, ak dáta zbierate perom a papierom, no pri analýze dát to môže spôsobiť zmätok. V takom prípade budete často chcieť zmeniť úrovne faktora na `"Male"` a `"Female"` namiesto `"M"` a `"F"`, aby boli jasnejšie.
 
-**Watch out:** the order with which you assign the levels is important. If you type `levels(factor_survey_vector)`, you'll see that it outputs `[1] "F" "M"`. If you don't specify the levels of the factor when creating the vector, `R` will automatically assign them alphabetically. To correctly map `"F"` to `"Female"` and `"M"` to `"Male"`, the levels should be set to `c("Female", "Male")`, in this order.
+**Pozor:** poradie, v akom úrovne priraďujete, je dôležité. Ak zadáte `levels(factor_survey_vector)`, uvidíte, že výstupom je `[1] "F" "M"`. Ak pri vytváraní vektora nešpecifikujete úrovne faktora, `R` ich automaticky priradí podľa abecedy. Aby ste správne namapovali `"F"` na `"Female"` a `"M"` na `"Male"`, úrovne by ste mali nastaviť na `c("Female", "Male")`, presne v tomto poradí.
 
 `@instructions`
-- Check out the code that builds a factor vector from `survey_vector`. You should use `factor_survey_vector` in the next instruction.
-- Change the factor levels of `factor_survey_vector` to `c("Female", "Male")`. Mind the order of the vector elements here.
+- Pozrite sa na kód, ktorý z `survey_vector` vytvára vektor typu faktor. V ďalšom pokyne použijete `factor_survey_vector`.
+- Zmeňte úrovne faktora `factor_survey_vector` na `c("Female", "Male")`. Dajte si pozor na poradie prvkov vektora.
 
 `@hint`
-Mind the order in which you have to type in the factor levels. Hint: look at the order in which the levels are printed when typing `levels(factor_survey_vector)`.
+Dajte pozor na poradie, v akom musíte zadať úrovne faktora. Pomôže vám, keď sa pozriete na poradie, v akom sa úrovne vypíšu po zadaní `levels(factor_survey_vector)`.
 
 `@pre_exercise_code`
 ```{r}
@@ -275,9 +276,9 @@ factor_survey_vector
 
 `@sct`
 ```{r}
-msg = "Do not change the definition of `survey_vector`!"
+msg = "Nemeňte definíciu `survey_vector`!"
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
-msg = "Do not change or remove the code to create the factor vector."
+msg = "Nemeňte ani neodstraňujte kód na vytvorenie faktorového vektora."
 ex()  %>% check_function("factor", not_called_msg = msg) %>% check_arg('x')  %>% check_equal(incorrect_msg = msg)
 
 # MC-note: ideally would want to test assign operator `<-`, and have it highlight whole line.
@@ -285,15 +286,15 @@ ex()  %>% check_function("factor", not_called_msg = msg) %>% check_arg('x')  %>%
 # MC-note: or negate this test_student_typed, to highlight where they type this incorrect phrase
 # test_student_typed('c("Male", "Female")')
 
-ex()  %>% check_object("factor_survey_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = paste("Did you assign the correct factor levels to `factor_survey_vector`? Use `levels(factor_survey_vector) <- c(\"Female\", \"Male\")`. Remember that R is case sensitive!"))
+ex()  %>% check_object("factor_survey_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = paste("Priradili ste správne úrovne faktora premennej `factor_survey_vector`? Použite `levels(factor_survey_vector) <- c(\"Female\", \"Male\")`. Nezabudnite, že R rozlišuje veľké a malé písmená!"))
 
 
-success_msg("Wonderful! Proceed to the next exercise.")
+success_msg("Výborne! Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Summarizing a factor
+## Sumarizácia faktora
 
 ```yaml
 type: NormalExercise
@@ -303,19 +304,19 @@ skills:
   - 1
 ```
 
-After finishing this course, one of your favorite functions in R will be `summary()`. This will give you a quick overview of the contents of a variable:
+Po skončení tohto kurzu bude `summary()` jednou z vašich obľúbených funkcií v jazyku R. Poskytne vám rýchly prehľad o obsahu premennej:
 
 ```
 summary(my_var)
 ```
 
-Going back to our survey, you would like to know how many `"Male"` responses you have in your study, and how many `"Female"` responses. The `summary` function gives you the answer to this question.
+Vráťme sa k nášmu prieskumu — chcete zistiť, koľko odpovedí `"Male"` a koľko odpovedí `"Female"` máte vo svojej štúdii. Funkcia `summary` vám dá odpoveď na túto otázku.
 
 `@instructions`
-Ask a `summary()` of the `survey_vector` and `factor_survey_vector`. Interpret the results of both vectors. Are they both equally useful in this case?
+Spustite `summary()` na `survey_vector` a `factor_survey_vector`. Interpretujte výsledky oboch vektorov. Sú v tomto prípade rovnako užitočné?
 
 `@hint`
-Call the `summary()` function on both `survey_vector` and `factor_survey_vector`, it's as simple as that!
+Zavolajte funkciu `summary()` na `survey_vector` aj `factor_survey_vector` — je to naozaj jednoduché!
 
 `@pre_exercise_code`
 ```{r}
@@ -354,24 +355,24 @@ summary(factor_survey_vector)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the first few lines that define `survey_vector` and `factor_survey_vector`."
+msg = "Nemeňte nič na prvých riadkoch, ktoré definujú `survey_vector` a `factor_survey_vector`."
 
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("factor_survey_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-msg <- "Have you correctly used `summary()` to generate a summary for `%s`?"
+msg <- "Použili ste správne `summary()` na vygenerovanie súhrnu pre `%s`?"
 
 ex() %>% check_output_expr("summary(survey_vector)", missing_msg = sprintf(msg, "survey_vector"))
 
 ex() %>% check_output_expr("summary(factor_survey_vector)", missing_msg = sprintf(msg, "factor_survey_vector"))
 
-success_msg("Nice! Have a look at the output. The fact that you identified `\"Male\"` and `\"Female\"` as factor levels in `factor_survey_vector` enables R to show the number of elements for each category.")
+success_msg("Výborne! Pozrite sa na výstup. Vďaka tomu, že ste identifikovali `\"Male\"` a `\"Female\"` ako úrovne faktora v `factor_survey_vector`, dokáže R zobraziť počet prvkov pre každú kategóriu.")
 ```
 
 ---
 
-## Battle of the sexes
+## Súboj pohlaví
 
 ```yaml
 type: NormalExercise
@@ -381,13 +382,13 @@ skills:
   - 1
 ```
 
-You might wonder what happens when you try to compare elements of a factor.  In `factor_survey_vector` you have a factor with two levels: `"Male"` and `"Female"`. But how does R value these relative to each other?
+Možno vás zaujíma, čo sa stane, keď sa pokúsite porovnať prvky faktora. Vo `factor_survey_vector` máte faktor s dvoma úrovňami: `"Male"` a `"Female"`. Ako ich ale R navzájom hodnotí?
 
 `@instructions`
-Read the code in the editor and submit the answer to test if `male` is greater than (`>`) `female`.
+Prečítajte si kód v editore a odošlite odpoveď, aby ste otestovali, či je `male` väčšie (`>`) ako `female`.
 
 `@hint`
-Just submit the answer and have a look at output that gets printed to the console.
+Jednoducho odošlite odpoveď a pozrite sa na výstup, ktorý sa vypíše v konzole.
 
 `@pre_exercise_code`
 ```{r}
@@ -430,7 +431,7 @@ male > female
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the code; simply submit the answer and look at the result."
+msg = "Nemeňte na kóde nič; jednoducho odošlite odpoveď a pozrite sa na výsledok."
 
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -443,12 +444,12 @@ ex() %>% check_object("female", undefined_msg = msg) %>% check_equal(incorrect_m
 ex() %>% check_output_expr("male > female", missing_msg = msg)
 
 
-success_msg("How interesting! By default, R returns `NA` when you try to compare values in a factor, since the idea doesn't make sense. Next you'll learn about ordered factors, where more meaningful comparisons are possible.")
+success_msg("Aké zaujímavé! R v predvolenom nastavení vracia `NA`, keď sa pokúsite porovnať hodnoty vo faktore, keďže takáto myšlienka nedáva zmysel. Ďalej sa naučíte o usporiadaných faktoroch (ordered factors), pri ktorých sú možné zmysluplnejšie porovnania.")
 ```
 
 ---
 
-## Ordered factors
+## Usporiadané faktory
 
 ```yaml
 type: NormalExercise
@@ -458,25 +459,25 @@ skills:
   - 1
 ```
 
-Since `"Male"` and `"Female"` are unordered (or nominal) factor levels, R returns a warning message, telling you that the greater than operator is not meaningful. As seen before, R attaches an equal value to the levels for such factors.
+Keďže `"Male"` a `"Female"` sú neusporiadané (čiže nominálne) úrovne faktora, R vráti varovanie, že operátor väčší než nemá v tomto prípade zmysel. Ako ste videli skôr, R priraďuje úrovniam takýchto faktorov rovnakú hodnotu.
 
-But this is not always the case! Sometimes you will also deal with factors that do have a natural ordering between its categories. If this is the case, we have to make sure that we pass this information to R...
+No nie je to vždy tak! Niekedy budete pracovať aj s faktormi, ktorých kategórie majú prirodzené poradie. V takom prípade musíme zabezpečiť, aby sme túto informáciu odovzdali aj R...
 
-Let us say that you are leading a research team of five data analysts and that you want to evaluate their performance. To do this, you track their speed, evaluate each analyst as `"slow"`, `"medium"` or `"fast"`, and save the results in `speed_vector`.
+Predstavte si, že vediete výskumný tím piatich dátových analytikov a chcete vyhodnotiť ich výkon. Preto sledujete ich rýchlosť, každého analytika ohodnotíte ako `"slow"`, `"medium"` alebo `"fast"` a výsledky uložíte do `speed_vector`.
 
 `@instructions`
-As a first step, assign `speed_vector` a vector with 5 entries, one for each analyst. Each entry should be either `"slow"`, `"medium"`, or `"fast"`. Use the list below:
+Najprv priraďte do `speed_vector` vektor s piatimi hodnotami, po jednej pre každého analytika. Každá hodnota by mala byť buď `"slow"`, `"medium"`, alebo `"fast"`. Použite nasledujúci zoznam:
 
-- Analyst 1 is medium,
-- Analyst 2 is slow,
-- Analyst 3 is slow,
-- Analyst 4 is medium and
-- Analyst 5 is fast.
+- analytik 1 je medium,
+- analytik 2 je slow,
+- analytik 3 je slow,
+- analytik 4 je medium a
+- analytik 5 je fast.
 
-No need to specify these are factors yet.
+Zatiaľ nie je potrebné uvádzať, že ide o faktory.
 
 `@hint`
-Assign to `speed_vector` a vector containing the character strings `"slow"`, `"medium"`, or `"fast"`.
+Priraďte do `speed_vector` vektor obsahujúci reťazce `"slow"`, `"medium"` alebo `"fast"`.
 
 `@pre_exercise_code`
 ```{r}
@@ -497,14 +498,14 @@ speed_vector <- c("medium", "slow", "slow", "medium", "fast")
 
 `@sct`
 ```{r}
-ex() %>% check_object("speed_vector") %>% check_equal(incorrect_msg = "`speed_vector` should be a vector with 5 entries, one for each analyst's speed rating. Don't use capital letters; R is case sensitive!")
+ex() %>% check_object("speed_vector") %>% check_equal(incorrect_msg = "`speed_vector` by malo byť vektorom s 5 položkami, jednou pre každé hodnotenie rýchlosti od analytika. Nepoužívajte veľké písmená; R rozlišuje veľké a malé písmená!")
 
-success_msg("A job well done! Continue to the next exercise.")
+success_msg("Výborná práca! Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Ordered factors (2)
+## Usporiadané faktory (2)
 
 ```yaml
 type: NormalExercise
@@ -514,7 +515,7 @@ skills:
   - 1
 ```
 
-`speed_vector` should be converted to an ordinal factor since its categories have a natural ordering. By default, the function `factor()` transforms `speed_vector` into an unordered factor. To create an ordered factor, you have to add two additional arguments: `ordered` and `levels`.
+`speed_vector` by sa mal previesť na ordinálny faktor, keďže jeho kategórie majú prirodzené poradie. Funkcia `factor()` predvolene transformuje `speed_vector` na neusporiadaný faktor. Ak chcete vytvoriť usporiadaný faktor, musíte pridať dva ďalšie argumenty: `ordered` a `levels`.
 
 ```
 factor(some_vector,
@@ -522,13 +523,13 @@ factor(some_vector,
        levels = c("lev1", "lev2" ...))
 ```
 
-By setting the argument `ordered` to `TRUE` in the function `factor()`, you indicate that the factor is ordered. With the argument `levels` you give the values of the factor in the correct order.
+Nastavením argumentu `ordered` na `TRUE` vo funkcii `factor()` určíte, že faktor je usporiadaný. Pomocou argumentu `levels` zadáte hodnoty faktora v správnom poradí.
 
 `@instructions`
-From `speed_vector`, create an ordered factor vector: `factor_speed_vector`. Set `ordered` to `TRUE`, and set `levels` to `c("slow", "medium", "fast")`.
+Zo `speed_vector` vytvorte usporiadaný faktorový vektor: `factor_speed_vector`. Nastavte `ordered` na `TRUE` a `levels` na `c("slow", "medium", "fast")`.
 
 `@hint`
-Use the function `factor()` to create `factor_speed_vector` based on `speed_character_vector`. The argument `ordered` should be set to `TRUE` since there is a natural ordering. Also, set `levels = c("slow", "medium", "fast")`.
+Na vytvorenie `factor_speed_vector` z `speed_character_vector` použite funkciu `factor()`. Argument `ordered` by mal byť nastavený na `TRUE`, keďže kategórie majú prirodzené poradie. Zároveň nastavte `levels = c("slow", "medium", "fast")`.
 
 `@pre_exercise_code`
 ```{r}
@@ -563,26 +564,26 @@ summary(factor_speed_vector)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the command that specifies the `speed_vector` variable."
+msg = "Neupravujte nič na príkaze, ktorý špecifikuje premennú `speed_vector`."
 
 ex() %>% check_object("speed_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_function("factor") %>% {
-	check_arg(., 'x') %>% check_equal(incorrect_msg="The first argument you pass to `factor()` should be `speed_vector`.")
-	check_arg(., 'ordered') %>% check_equal(incorrect_msg="Make sure to set `ordered = TRUE` inside your call of `factor()`.")
-	check_arg(., 'levels') %>% check_equal(incorrect_msg="Make sure to set `levels = c(\"slow\", \"medium\", \"fast\")` inside your call of `factor()`.")
+	check_arg(., 'x') %>% check_equal(incorrect_msg="Prvý argument, ktorý odovzdávate do `factor()`, by mal byť `speed_vector`.")
+	check_arg(., 'ordered') %>% check_equal(incorrect_msg="Uistite sa, že vo vašom volaní `factor()` nastavíte `ordered = TRUE`.")
+	check_arg(., 'levels') %>% check_equal(incorrect_msg="Uistite sa, že vo vašom volaní `factor()` nastavíte `levels = c(\"slow\", \"medium\", \"fast\")`.")
 	}
 
-ex() %>% check_object("factor_speed_vector") %>% check_equal(eq_condition = "equal", incorrect_msg="There's still something wrong with `factor_speed_vector`; make sure to only pass `speed_vector`, `ordered = TRUE` and `levels = c(\"slow\", \"medium\", \"fast\")` inside your call of `factor()`.")
+ex() %>% check_object("factor_speed_vector") %>% check_equal(eq_condition = "equal", incorrect_msg="S `factor_speed_vector` je stále niečo zle; uistite sa, že do svojho volania `factor()` odovzdávate iba `speed_vector`, `ordered = TRUE` a `levels = c(\"slow\", \"medium\", \"fast\")`.")
 
                       
                       
-success_msg("Great! Have a look at the console. It is now indicated that the Levels indeed have an order associated, with the `<` sign. Continue to the next exercise.")
+success_msg("Výborne! Pozrite sa do konzoly. Je teraz uvedené, že úrovne (Levels) majú skutočne priradené poradie, so znakom `<`. Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Comparing ordered factors
+## Porovnávanie usporiadaných faktorov
 
 ```yaml
 type: NormalExercise
@@ -592,18 +593,18 @@ skills:
   - 1
 ```
 
-Having a bad day at work, 'data analyst number two' enters your office and starts complaining that 'data analyst number five' is slowing down the entire project. Since you know that 'data analyst number two' has the reputation of being a smarty-pants, you first decide to check if his statement is true.
+„dátový analytik číslo dva" má zlý deň, vtrhne do vašej kancelárie a začne sa sťažovať, že „dátový analytik číslo päť" spomaľuje celý projekt. Keďže viete, že „dátový analytik číslo dva" má povesť všeznalca, najprv sa rozhodnete overiť, či jeho tvrdenie platí.
 
-The fact that `factor_speed_vector` is now ordered enables us to compare different elements (the data analysts in this case). You can simply do this by using the well-known operators.
+Vďaka tomu, že `factor_speed_vector` je teraz usporiadaný, môžeme porovnávať jednotlivé prvky (v tomto prípade dátových analytikov). Stačí na to použiť bežne známe operátory.
 
 `@instructions`
-- Use `[2]` to select from `factor_speed_vector` the factor value for the second data analyst. Store it as `da2`.
-- Use `[5]` to select the `factor_speed_vector` factor value for the fifth data analyst. Store it as `da5`.
-- Check if `da2` is greater than `da5`; simply print out the result. Remember that you can use the `>` operator to check whether one element is larger than the other.
+- Pomocou `[2]` vyberte z `factor_speed_vector` faktorovú hodnotu pre druhého dátového analytika. Uložte ju ako `da2`.
+- Pomocou `[5]` vyberte faktorovú hodnotu `factor_speed_vector` pre piateho dátového analytika. Uložte ju ako `da5`.
+- Skontrolujte, či je `da2` väčšie ako `da5`; výsledok jednoducho vypíšte. Nezabudnite, že na porovnanie, či je jeden prvok väčší ako druhý, môžete použiť operátor `>`.
 
 `@hint`
-- To select the factor value for the third data analyst, you'd need `factor_speed_vector[3]`.
-- To compare two values, you can use `>`. For example: `da3 > da4`.
+- Ak chcete vybrať faktorovú hodnotu pre tretieho dátového analytika, potrebujete `factor_speed_vector[3]`.
+- Na porovnanie dvoch hodnôt môžete použiť `>`. Napríklad: `da3 > da4`.
 
 `@pre_exercise_code`
 ```{r}
@@ -644,19 +645,19 @@ da2 > da5
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the commands that define `speed_vector` and `factor_speed_vector`!"
+msg = "Nemeňte nič na príkazoch, ktoré definujú `speed_vector` a `factor_speed_vector`!"
 ex() %>% check_object("speed_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("factor_speed_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
 
-msg <- "Have you correctly selected the factor value for the %s data analyst? You can use `factor_speed_vector[%s]`."
+msg <- "Vybrali ste správne hodnotu faktora pre %s dátového analytika? Môžete použiť `factor_speed_vector[%s]`."
 ex() %>% check_object("da2") %>% check_equal(eq_condition = "equal", incorrect_msg = sprintf(msg,"second", "2"))
 
 ex() %>% check_object("da5") %>% check_equal(eq_condition = "equal",incorrect_msg = sprintf("fifth", "5"))
 
-ex() %>% check_output_expr("da2 > da5", missing_msg = "Have you correctly compared `da2` and `da5`? You can use the `>`. Simply print out the result.")
+ex() %>% check_output_expr("da2 > da5", missing_msg = "Porovnali ste správne `da2` a `da5`? Môžete použiť `>`. Jednoducho vypíšte výsledok.")
 
 
-success_msg("Bellissimo! What does the result tell you? Data analyst two is complaining about the data analyst five while in fact they are the one slowing everything down! This concludes the chapter on factors. With a solid basis in vectors, matrices and factors, you're ready to dive into the wonderful world of data frames, a very important data structure in R!")
+success_msg("Bellissimo! Čo vám hovorí tento výsledok? Dátový analytik dva sa sťažuje na dátového analytika päť, hoci v skutočnosti práve on všetko spomaľuje! Týmto končí kapitola o faktoroch. S pevným základom vo vektoroch, maticiach a faktoroch ste pripravení ponoriť sa do úžasného sveta dátových rámcov, veľmi dôležitej dátovej štruktúry v R!")
 ```

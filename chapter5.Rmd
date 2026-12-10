@@ -1,14 +1,13 @@
 ---
-title_meta: Chapter 5
-title: Data frames
+title_meta: 5. kapitola
+title: Dátové rámce
 description: >-
-  Most datasets you will be working with will be stored as data frames. By the
-  end of this chapter, you will be able to create a data frame, select
-  interesting parts of a data frame, and order a data frame according to certain
-  variables.
+  Väčšina množín dát, s ktorými budete pracovať, je uložená vo forme dátových
+  rámcov. Na konci tejto kapitoly budete vedieť vytvoriť dátový rámec, vybrať z
+  neho zaujímavé časti a zoradiť ho podľa určitých premenných.
 ---
 
-## What's a data frame?
+## Čo je to data frame?
 
 ```yaml
 type: NormalExercise
@@ -18,24 +17,24 @@ skills:
   - 1
 ```
 
-You may remember from the chapter about matrices that all the elements that you put in a matrix should be of the same type. Back then, your dataset on Star Wars only contained numeric elements. 
+Z kapitoly o maticiach si možno pamätáte, že všetky prvky, ktoré vložíte do matice, musia byť rovnakého typu. Vtedy obsahovala vaša množina dát o Star Wars iba číselné prvky.
 
-When doing a market research survey, however, you often have questions such as:
+Pri prieskume trhu sa však často stretnete s otázkami typu:
 
-- 'Are you married?' or 'yes/no' questions (`logical`)
-- 'How old are you?' (`numeric`)
-- 'What is your opinion on this product?' or other 'open-ended' questions (`character`)
+- „Ste ženatý/vydatá?" alebo inými otázkami typu áno/nie (`logical`)
+- „Koľko máte rokov?" (`numeric`)
+- „Aký je váš názor na tento produkt?" alebo inými otvorenými otázkami (`character`)
 - ...
 
-The output, namely the respondents' answers to the questions formulated above, is a dataset of different data types. You will often find yourself working with datasets that contain different data types instead of only one. 
+Výstup, teda odpovede respondentov na uvedené otázky, predstavuje množinu dát s rôznymi dátovými typmi. Pri práci často narazíte na množiny dát, ktoré obsahujú viacero rôznych dátových typov namiesto jedného.
 
-A data frame has the variables of a dataset as columns and the observations as rows. This will be a familiar concept for those coming from different statistical software packages such as SAS or SPSS.
+Objekt data frame má premenné množiny dát usporiadané v stĺpcoch a pozorovania v riadkoch. Tento koncept bude povedomý tým, ktorí poznajú iné štatistické softvérové balíky, ako napríklad SAS alebo SPSS.
 
 `@instructions`
-Submit the answer. The data from the built-in example data frame `mtcars` will be printed to the console.
+Odošlite odpoveď. Do konzoly sa vypíšu dáta z predpripraveného ukážkového objektu data frame `mtcars`.
 
 `@hint`
-Submit the answer and witness the magic!
+Odošlite odpoveď a sledujte, čo sa stane!
 
 `@pre_exercise_code`
 ```{r}
@@ -56,14 +55,14 @@ mtcars
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("mtcars", missing_msg = "Do not change anything about the code, Make sure that you output `mtcars`.")
+ex() %>% check_output_expr("mtcars", missing_msg = "Nemeňte na kóde nič, uistite sa, že výstupom je `mtcars`.")
 
-success_msg("Great! Continue to the next exercise.")
+success_msg("Výborne! Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Quick, have a look at your dataset
+## Rýchlo sa pozrite na svoju množinu dát
 
 ```yaml
 type: NormalExercise
@@ -73,19 +72,19 @@ skills:
   - 1
 ```
 
-Wow, that is a lot of cars! 
+Wow, to je ale veľa áut!
 
-Working with large datasets is not uncommon in data analysis. When you work with (extremely) large datasets and data frames, your first task as a data analyst is to develop a clear understanding of its structure and main elements. Therefore, it is often useful to show only a small part of the entire dataset. 
+práca s rozsiahlymi množinami dát nie je v dátovej analýze ničím výnimočným. Keď pracujete s (mimoriadne) veľkými množinami dát a dátovými rámcami, vašou prvou úlohou ako dátového analytika je získať jasnú predstavu o ich štruktúre a hlavných prvkoch. Preto je často užitočné zobraziť len malú časť celej množiny dát.
 
-So how to do this in R? Well, the function `head()` enables you to show the first observations of a data frame. Similarly, the function `tail()` prints out the last observations in your dataset.
+Ako to teda urobiť v jazyku R? Funkcia `head()` umožňuje zobraziť prvé pozorovania dátového rámca. Podobne funkcia `tail()` vypíše posledné pozorovania vo vašej množine dát.
 
-Both `head()` and `tail()` print a top line called the 'header', which contains the names of the different variables in your dataset.
+Funkcie `head()` aj `tail()` vypíšu horný riadok nazývaný „hlavička", ktorý obsahuje názvy jednotlivých premenných vo vašej množine dát.
 
 `@instructions`
-Call `head()` on the `mtcars` dataset to have a look at the header and the first observations.
+Zavolajte funkciu `head()` na množinu dát `mtcars`, aby ste sa pozreli na hlavičku a prvé pozorovania.
 
 `@hint`
-`head(mtcars)` will show the first observations of the `mtcars` data frame.
+funkcia `head(mtcars)` zobrazí prvé pozorovania dátového rámca `mtcars`.
 
 `@pre_exercise_code`
 ```{r}
@@ -106,16 +105,16 @@ head(mtcars)
 
 `@sct`
 ```{r}
-ex() %>% check_function("head") %>% check_arg('x') %>% check_equal(incorrect_msg = "Have you correctly passed `mtcars` to the `head()` function?")
+ex() %>% check_function("head") %>% check_arg('x') %>% check_equal(incorrect_msg = "Odovzdali ste `mtcars` správne funkcii `head()`?")
 
-ex() %>% check_output_expr("head(mtcars)", missing_msg = "Simply print out the result of the `head()` call, no need to assign it to a new variable.")
+ex() %>% check_output_expr("head(mtcars)", missing_msg = "Jednoducho vypíšte výsledok volania `head()`, nie je potrebné priraďovať ho do novej premennej.")
 
-success_msg("Wonderful! So, what do we have in this dataset? For example, `hp` represents the car's horsepower; the Datsun has the lowest horse power of the 6 cars that are displayed. For a full overview of the variables' meaning, type `?mtcars` in the console and read the help page. Continue to the next exercise!");
+success_msg("Výborne! Čo teda máme v tomto datasete? Napríklad `hp` predstavuje výkon auta v koňoch; Datsun má najnižší výkon zo 6 zobrazených áut. Pre úplný prehľad významu premenných zadajte do konzoly `?mtcars` a prečítajte si stránku pomocníka. Pokračujte na ďalšie cvičenie!");
 ```
 
 ---
 
-## Have a look at the structure
+## Pozrite sa na štruktúru
 
 ```yaml
 type: NormalExercise
@@ -125,21 +124,21 @@ skills:
   - 1
 ```
 
-Another method that is often used to get a rapid overview of your data is the function `str()`. The function `str()` shows you the structure of your dataset. For a data frame it tells you:
+Ďalšia metóda, ktorá sa často používa na rýchly prehľad o dátach, je funkcia `str()`. Funkcia `str()` zobrazí štruktúru vašej množiny dát. Pri dátovom rámci vám povie:
 
-- The total number of observations (e.g. 32 car types)
-- The total number of variables (e.g. 11 car features)
-- A full list of the variables names (e.g. `mpg`, `cyl` ... )
-- The data type of each variable (e.g. `num`)
-- The first observations
+- celkový počet pozorovaní (napr. 32 typov áut)
+- celkový počet premenných (napr. 11 vlastností áut)
+- úplný zoznam názvov premenných (napr. `mpg`, `cyl` ... )
+- dátový typ každej premennej (napr. `num`)
+- prvé pozorovania
 
-Applying the `str()`] function will often be the first thing that you do when receiving a new dataset or data frame. It is a great way to get more insight in your dataset before diving into the real analysis.
+Použitie funkcie `str()`] je zvyčajne prvým krokom, keď dostanete novú množinu dát alebo dátový rámec. Je to skvelý spôsob, ako lepšie spoznať svoju množinu dát ešte predtým, ako sa pustíte do samotnej analýzy.
 
 `@instructions`
-Investigate the structure of `mtcars`. Make sure that you see the same numbers, variables and data types as mentioned above.
+Preskúmajte štruktúru `mtcars`. Uistite sa, že vidíte rovnaké čísla, premenné a dátové typy, aké sú uvedené vyššie.
 
 `@hint`
-Use the `str()` function on `mtcars`.
+Použite funkciu `str()` na `mtcars`.
 
 `@pre_exercise_code`
 ```{r}
@@ -160,14 +159,14 @@ str(mtcars)
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("str(mtcars)", missing_msg = "Have you correctly called `str()` on `mtcars`?")
+ex() %>% check_output_expr("str(mtcars)", missing_msg = "Zavolali ste správne funkciu `str()` na `mtcars`?")
 
-success_msg("Nice work! You can find lots of information by viewing the `str()` of a dataset. Continue to the next exercise.")
+success_msg("Výborne! Mnoho informácií o dátovej sade môžete zistiť zobrazením jej `str()`. Pokračujte na ďalšie cvičenie.")
 ```
 
 ---
 
-## Creating a data frame
+## Vytvorenie dátového rámca
 
 ```yaml
 type: NormalExercise
@@ -177,28 +176,28 @@ skills:
   - 1
 ```
 
-Since using built-in datasets is not even half the fun of creating your own datasets, the rest of this chapter is based on your personally developed dataset. Put your jet pack on because it is time for some space exploration! 
+Používanie vstavaných množín dát nie je ani z polovice také zábavné ako vytváranie vlastných, preto je zvyšok tejto kapitoly založený na množine dát, ktorú si vytvoríte sami. Nasaďte si raketový batoh, pretože je čas na trochu vesmírneho prieskumu!
 
-As a first goal, you want to construct a data frame that describes the main characteristics of eight planets in our solar system. According to your good friend Buzz, the main features of a planet are:
+Vaším prvým cieľom je vytvoriť dátový rámec, ktorý opisuje hlavné charakteristiky ôsmich planét našej slnečnej sústavy. Podľa vášho dobrého priateľa Buzza sú hlavné vlastnosti planéty tieto:
 
-- The type of planet (Terrestrial or Gas Giant).
-- The planet's diameter relative to the diameter of the Earth.
-- The planet's rotation across the sun relative to that of the Earth.
-- If the planet has rings or not (TRUE or FALSE).
+- Typ planéty (Terrestrial alebo Gas Giant).
+- Priemer planéty v pomere k priemeru Zeme.
+- Doba obehu planéty okolo Slnka v porovnaní s dobou obehu Zeme.
+- Či má planéta prstence, alebo nie (TRUE alebo FALSE).
 
-After doing some high-quality research on [Wikipedia](https://en.wikipedia.org/wiki/Planet), you feel confident enough to create the necessary vectors: `name`, `type`, `diameter`, `rotation` and `rings`; these vectors have already been coded up in the editor. The first element in each of these vectors correspond to the first observation.
+Po kvalitnom výskume na stránke [Wikipedia](https://en.wikipedia.org/wiki/Planet) sa cítite dostatočne pripravení na vytvorenie potrebných vektorov: `name`, `type`, `diameter`, `rotation` a `rings`; tieto vektory sú už pripravené v editore. Prvý prvok v každom z týchto vektorov zodpovedá prvému pozorovaniu.
 
-You construct a data frame with the `data.frame()` function. As arguments, you pass the vectors from before: they will become the different columns of your data frame. Because every column has the same length, the vectors you pass should also have the same length. But don't forget that it is possible (and likely) that they contain different types of data.
+Dátový rámec vytvoríte pomocou funkcie `data.frame()`. Ako argumenty jej odovzdáte vektory z predchádzajúceho kroku: stanú sa jednotlivými stĺpcami dátového rámca. Keďže každý stĺpec musí mať rovnakú dĺžku, aj vektory, ktoré odovzdávate, musia mať rovnakú dĺžku. Nezabudnite však, že je možné (a dokonca pravdepodobné), že obsahujú rôzne typy dát.
 
 `@instructions`
-Use the function `data.frame()` to construct a data frame. Pass the vectors `name`, `type`, `diameter`, `rotation` and `rings` as arguments to `data.frame()`, in this order. Call the resulting data frame `planets_df`.
+Pomocou funkcie `data.frame()` vytvorte dátový rámec. Vektory `name`, `type`, `diameter`, `rotation` a `rings` odovzdajte funkcii `data.frame()` ako argumenty v tomto poradí. Výsledný dátový rámec pomenujte `planets_df`.
 
 `@hint`
-Your `data.frame()` call starts as follows:
+Volanie funkcie `data.frame()` začína takto:
 ```
 data.frame(planets, type, diameter)
 ```
-Can you finish it?
+Dokážete ho dokončiť?
 
 `@pre_exercise_code`
 ```{r}
@@ -250,7 +249,7 @@ planets_df <- data.frame(name, type, diameter, rotation, rings)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition of the vectors. Only add a `data.frame()` call to create `planets_df`."
+msg = "Nemeňte nič na definícii vektorov. Len pridajte volanie `data.frame()` na vytvorenie `planets_df`."
 ex() %>% check_object("name", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("type", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
@@ -261,15 +260,15 @@ ex() %>% check_object("rotation", undefined_msg = msg) %>% check_equal(incorrect
 
 ex() %>% check_object("rings", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("planets_df") %>% check_equal(incorrect_msg = "Have you correctly called `data.frame()` to create `planets_df`. Inside `data.frame()`, make sure to pass all vectors in the correct order: `name`, `type`, `diameter`, `rotation` and finally `rings`.")
+ex() %>% check_object("planets_df") %>% check_equal(incorrect_msg = "Zavolali ste `data.frame()` správne, aby ste vytvorili `planets_df`? Vo vnútri `data.frame()` sa uistite, že odovzdávate všetky vektory v správnom poradí: `name`, `type`, `diameter`, `rotation` a nakoniec `rings`.")
 
 
-success_msg("Great job! The logical next step, as you know by now, is inspecting the data frame you just created. Head over to the next exercise.");
+success_msg("Výborná práca! Ďalším logickým krokom, ako už viete, je preskúmanie dátového rámca, ktorý ste práve vytvorili. Prejdite na ďalšie cvičenie.");
 ```
 
 ---
 
-## Creating a data frame (2)
+## Vytvorenie dátového rámca (2)
 
 ```yaml
 type: NormalExercise
@@ -279,13 +278,13 @@ skills:
   - 1
 ```
 
-The `planets_df` data frame should have 8 observations and 5 variables. It has been made available in the workspace, so you can directly use it.
+Dátový rámec `planets_df` by mal obsahovať 8 pozorovaní a 5 premenných. Je už k dispozícii vo vašom pracovnom priestore, takže ho môžete priamo použiť.
 
 `@instructions`
-Use `str()` to investigate the structure of the new `planets_df` variable.
+Pomocou funkcie `str()` preskúmajte štruktúru novej premennej `planets_df`.
 
 `@hint`
-`planets_df` is already available in your workspace, so `str(planets_df)` will do the trick.
+`planets_df` je už vo vašom pracovnom priestore k dispozícii, takže vám postačí `str(planets_df)`.
 
 `@pre_exercise_code`
 ```{r}
@@ -321,17 +320,17 @@ str(planets_df)
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame that is already available in the workspace!"
+msg = "Neodstraňujte ani neprepisujte dátový rámec `planets_df`, ktorý je už dostupný v pracovnom priestore!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("str(planets_df)", missing_msg = "Have you correctly displayed the structure of `planets_df`? Use `str()` to do this!")
+ex() %>% check_output_expr("str(planets_df)", missing_msg = "Zobrazili ste správne štruktúru `planets_df`? Použite na to `str()`!")
 
-success_msg("Awesome! Now that you have a clear understanding of the `planets_df` dataset, it's time to see how you can select elements from it. Learn all about in the next exercises!")
+success_msg("Skvelé! Teraz, keď máte jasnú predstavu o datasete `planets_df`, je čas pozrieť sa, ako z neho môžete vyberať prvky. Všetko o tom sa dozviete v nasledujúcich cvičeniach!")
 ```
 
 ---
 
-## Selection of data frame elements
+## Výber prvkov z data frame
 
 ```yaml
 type: NormalExercise
@@ -341,19 +340,19 @@ skills:
   - 1
 ```
 
-Similar to vectors and matrices, you select elements from a data frame with the help of square brackets `[ ]`. By using a comma, you can indicate what to select from the rows and the columns respectively. For example:
+Podobne ako pri vektoroch a maticiach, aj prvky z data frame vyberáte pomocou hranatých zátvoriek `[ ]`. Čiarkou môžete oddeliť, čo chcete vybrať z riadkov a čo zo stĺpcov. Napríklad:
 
-- `my_df[1,2]` selects the value at the first row and second column in `my_df`.
-- `my_df[1:3,2:4]` selects rows 1, 2, 3 and columns 2, 3, 4 in `my_df`.
+- `my_df[1,2]` vyberie hodnotu z prvého riadka a druhého stĺpca v `my_df`.
+- `my_df[1:3,2:4]` vyberie riadky 1, 2, 3 a stĺpce 2, 3, 4 v `my_df`.
 
-Sometimes you want to select all elements of a row or column. For example, `my_df[1, ]` selects all elements of the first row. Let us now apply this technique on `planets_df`!
+Niekedy chcete vybrať všetky prvky riadka alebo stĺpca. Napríklad `my_df[1, ]` vyberie všetky prvky prvého riadka. Túto techniku teraz vyskúšajte na `planets_df`!
 
 `@instructions`
-- From `planets_df`, select the diameter of Mercury: this is the value at the first row and the third column. Simply print out the result.
-- From `planets_df`, select all data on Mars (the fourth row). Simply print out the result.
+- Z `planets_df` vyberte priemer Merkúra: ide o hodnotu v prvom riadku a treťom stĺpci. Výsledok jednoducho vypíšte.
+- Z `planets_df` vyberte všetky údaje o Marse (štvrtý riadok). Výsledok jednoducho vypíšte.
 
 `@hint`
-To select the diameter for Venus (the second row), you would need: `planets_df[2,3]`. What do you need for Mercury then?
+Ak chcete vybrať priemer Venuše (druhý riadok), potrebujete: `planets_df[2,3]`. Čo teda potrebujete pre Merkúr?
 
 `@pre_exercise_code`
 ```{r}
@@ -400,19 +399,19 @@ planets_df[4, ]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Neodstraňujte ani neprepisujte dátový rámec `planets_df`!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("planets_df[1,3]", missing_msg = "Have you correctly selected and printed out the diameter for Mercury? You can use `[1,3]`.")
+ex() %>% check_output_expr("planets_df[1,3]", missing_msg = "Vybrali a vypísali ste správne priemer planéty Merkúr? Môžete použiť `[1,3]`.")
 
-ex() %>% check_output_expr("planets_df[4, ]", missing_msg = "Have you correctly selected and printed out all data for Mars? You can use `[4,]`.")
+ex() %>% check_output_expr("planets_df[4, ]", missing_msg = "Vybrali a vypísali ste správne všetky údaje o planéte Mars? Môžete použiť `[4,]`.")
 
-success_msg("Great! Apart from selecting elements from your data frame by index, you can also use the column names. To learn how, head over to the next exercise.")
+success_msg("Výborne! Okrem výberu prvkov z dátového rámca podľa indexu môžete použiť aj názvy stĺpcov. Ako na to sa dozviete v nasledujúcom cvičení.")
 ```
 
 ---
 
-## Selection of data frame elements (2)
+## Výber prvkov dátového rámca (2)
 
 ```yaml
 type: NormalExercise
@@ -422,25 +421,25 @@ skills:
   - 1
 ```
 
-Instead of using numerics to select elements of a data frame, you can also use the variable names to select columns of a data frame. 
+Na výber stĺpcov dátového rámca nemusíte používať iba číselné hodnoty, môžete použiť aj názvy premenných. 
 
-Suppose you want to select the first three elements of the `type` column. One way to do this is
+Predstavte si, že chcete vybrať prvé tri prvky stĺpca `type`. Jedna z možností je
 
 ```
 planets_df[1:3,2]
 ```
 
-A possible disadvantage of this approach is that you have to know (or look up) the column number of `type`, which gets hard if you have a lot of variables. It is often easier to just make use of the variable name:
+Nevýhodou tohto prístupu je, že musíte poznať (alebo si vyhľadať) číslo stĺpca `type`, čo je pri väčšom množstve premenných zložitejšie. Často je jednoduchšie použiť priamo názov premennej:
 
 ```
 planets_df[1:3,"type"]
 ```
 
 `@instructions`
-Select and print out the first 5 values in the `"diameter"` column of `planets_df`.
+Vyberte a vypíšte prvých 5 hodnôt v stĺpci `"diameter"` v `planets_df`.
 
 `@hint`
-You can select the first five values with `planets_df[1:5, ...]`. Can you fill in the `...` bit to only select the `"diameter"` column?
+Prvých päť hodnôt môžete vybrať pomocou `planets_df[1:5, ...]`. Dokážete doplniť časť `...` tak, aby sa vybral iba stĺpec `"diameter"`?
 
 `@pre_exercise_code`
 ```{r}
@@ -481,17 +480,17 @@ planets_df[1:5, "diameter"]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Neodstraňujte ani neprepisujte dátový rámec `planets_df`!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("planets_df[1:5, \"diameter\"]", missing_msg = "Have you correctly selected the first five values from the diameter column and printed them out? You can use `[1:5, \"diameter\"]` here.")
+ex() %>% check_output_expr("planets_df[1:5, \"diameter\"]", missing_msg = "Vybrali ste správne prvých päť hodnôt zo stĺpca diameter a vypísali ich? Môžete použiť `[1:5, \"diameter\"]`.")
 
-success_msg("Nice! Continue to the next exercise!")
+success_msg("Výborne! Pokračujte na ďalšie cvičenie!")
 ```
 
 ---
 
-## Only planets with rings
+## Len planéty s prstencami
 
 ```yaml
 type: NormalExercise
@@ -501,25 +500,25 @@ skills:
   - 1
 ```
 
-You will often want to select an entire column, namely one specific variable from a data frame. If you want to select all elements of the variable `diameter`, for example, both of these will do the trick:
+Často budete chcieť vybrať celý stĺpec, teda jednu konkrétnu premennú z dátového rámca. Ak chcete vybrať všetky prvky premennej `diameter`, poslúžia napríklad oba tieto zápisy:
 
 ```
 planets_df[,3]
 planets_df[,"diameter"]
 ```
 
-However, there is a short-cut. If your columns have names, you can use the `$` sign:
+Existuje však aj skratka. Ak majú vaše stĺpce názvy, môžete použiť znak `$`:
 
 ```
 planets_df$diameter
 ```
 
 `@instructions`
-- Use the `$` sign to select the `rings` variable from `planets_df`. Store the vector that results as `rings_vector`.
-- Print out `rings_vector` to see if you got it right.
+- Pomocou znaku `$` vyberte premennú `rings` z `planets_df`. Výsledný vektor uložte ako `rings_vector`.
+- Vypíšte `rings_vector` a skontrolujte, či ste to urobili správne.
 
 `@hint`
-`planets_df$diameter` selects the `diameter` column from `planets_df`; what do you need to select the `rings` column then?
+`planets_df$diameter` vyberie stĺpec `diameter` z `planets_df`; čo potrebujete na výber stĺpca `rings`?
 
 `@pre_exercise_code`
 ```{r}
@@ -565,19 +564,19 @@ rings_vector
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Neodstraňujte ani neprepisujte dátový rámec `planets_df`!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("rings_vector") %>% check_equal(incorrect_msg = "Have you correctly selected the `rings` variable from `planets_df`? Use `$rings`. Store the result as `rings_vector`.")
+ex() %>% check_object("rings_vector") %>% check_equal(incorrect_msg = "Vybrali ste správne premennú `rings` z `planets_df`? Použite `$rings`. Výsledok uložte ako `rings_vector`.")
 
-ex() %>% check_output_expr("rings_vector", missing_msg = "Don't forget to print out `rings_vector` after you've created it!")
+ex() %>% check_output_expr("rings_vector", missing_msg = "Nezabudnite vypísať `rings_vector` po tom, čo ste ju vytvorili!")
 
-success_msg("Great! Continue to the next exercise and discover yet another way of subsetting!")
+success_msg("Skvelé! Pokračujte na ďalšie cvičenie a objavte ešte jeden spôsob, ako podmnožovať dáta!")
 ```
 
 ---
 
-## Only planets with rings (2)
+## Iba planéty s prstencami (2)
 
 ```yaml
 type: NormalExercise
@@ -587,21 +586,21 @@ skills:
   - 1
 ```
 
-You probably remember from high school that some planets in our solar system have rings and others do not. Unfortunately you can not recall their names. Could R help you out?
+Zo strednej školy si asi pamätáte, že niektoré planéty v našej slnečnej sústave majú prstence a iné nie. Bohužiaľ si už nepamätáte ich názvy. Dokáže vám pomôcť R?
 
-If you type `rings_vector` in the console, you get:
+Ak do konzoly napíšete `rings_vector`, dostanete:
 
 ```
 [1] FALSE FALSE FALSE FALSE  TRUE  TRUE  TRUE  TRUE
 ```
 
-This means that the first four observations (or planets) do not have a ring (`FALSE`), but the other four do (`TRUE`). However, you do not get a nice overview of the names of these planets, their diameter, etc. Let's try to use `rings_vector` to select the data for the four planets with rings.
+To znamená, že prvé štyri pozorovania (alebo planéty) nemajú prstenec (`FALSE`), ale zvyšné štyri áno (`TRUE`). Nedostanete tak však prehľadný súhrn názvov týchto planét, ich priemeru a podobne. Skúsme preto pomocou `rings_vector` vybrať dáta pre štyri planéty s prstencami.
 
 `@instructions`
-The code in the editor selects the `name` column of all planets that have rings. Adapt the code so that instead of only the `name` column, _all_ columns for planets that have rings are selected.
+Kód v editore vyberá stĺpec `name` pre všetky planéty s prstencami. Upravte kód tak, aby sa namiesto iba stĺpca `name` vybrali _všetky_ stĺpce pre planéty s prstencami.
 
 `@hint`
-Remember that to select _all_ columns, you simply have to leave the columns part inside the `[ ]` empty! This means you'll need `[rings_vector, ]`.
+Pamätajte, že ak chcete vybrať _všetky_ stĺpce, stačí ponechať časť so stĺpcami vo vnútri `[ ]` prázdnu! To znamená, že budete potrebovať `[rings_vector, ]`.
 
 `@pre_exercise_code`
 ```{r}
@@ -644,19 +643,19 @@ planets_df[rings_vector, ]
 
 `@sct`
 ```{r}
-msg <- "Do not remove or overwrite `planets_df` or `rings_vector`!"
+msg <- "Neodstraňujte ani neprepisujte `planets_df` alebo `rings_vector`!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("rings_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr('planets_df[rings_vector, ]', missing_msg = "Have you correctly adapted the code to select _all_ columns for the planets that have rings? You can use `planets_df[rings_vector, ]`. Make sure to include the comma here, it's crucial!")
+ex() %>% check_output_expr('planets_df[rings_vector, ]', missing_msg = "Upravili ste kód správne tak, aby vyberal _všetky_ stĺpce pre planéty, ktoré majú prstence? Môžete použiť `planets_df[rings_vector, ]`. Nezabudnite sem zahrnúť čiarku, je kľúčová!")
 
-success_msg("Wonderful! This is a rather tedious solution. The next exercise will teach you how to do it in a more concise way.")
+success_msg("Výborne! Toto je pomerne zdĺhavé riešenie. V ďalšom cvičení sa naučíte, ako to spraviť stručnejším spôsobom.")
 ```
 
 ---
 
-## Only planets with rings but shorter
+## Iba planéty s prstencami, ale kratšie
 
 ```yaml
 type: NormalExercise
@@ -666,27 +665,27 @@ skills:
   - 1
 ```
 
-So what exactly did you learn in the previous exercises? You selected a subset from a data frame (`planets_df`) based on whether or not a certain condition was true (rings or no rings), and you managed to pull out all relevant data. Pretty awesome! By now, NASA is probably already flirting with your CV ;-). 
+Čo ste sa teda v predchádzajúcich cvičeniach vlastne naučili? Vybrali ste podmnožinu z dátového rámca (`planets_df`) na základe toho, či bola splnená určitá podmienka (prstence alebo žiadne prstence), a podarilo sa vám získať všetky relevantné dáta. Naozaj skvelé! NASA už teraz pravdepodobne pokukuje po vašom životopise ;-). 
 
-Now, let us move up one level and use the function `subset()`. You should see the `subset()` function as a short-cut to do exactly the same as what you did in the previous exercises. 
+Teraz poďme o úroveň vyššie a použime funkciu `subset()`. Môžete si ju predstaviť ako skratku na to, čo ste robili v predchádzajúcich cvičeniach. 
 
 ```
 subset(my_df, subset = some_condition)
 ``` 
 
-The first argument of `subset()` specifies the dataset for which you want a subset. By adding the second argument, you give R the necessary information and conditions to select the correct subset. 
+Prvý argument funkcie `subset()` určuje množinu dát, z ktorej chcete vybrať podmnožinu. Druhým argumentom poskytnete jazyku R potrebné informácie a podmienky na výber správnej podmnožiny. 
 
-The code below will give the exact same result as you got in the previous exercise, but this time, you didn't need the `rings_vector`!
+Nižšie uvedený kód poskytne presne rovnaký výsledok ako v predchádzajúcom cvičení, no tentoraz ste nepotrebovali `rings_vector`!
 
 ```
 subset(planets_df, subset = rings)
 ```
 
 `@instructions`
-Use `subset()` on `planets_df` to select planets that have a diameter smaller than Earth. Because the `diameter` variable is a relative measure of the planet's diameter w.r.t that of planet Earth, your condition is `diameter < 1`.
+Použite `subset()` na `planets_df` a vyberte planéty, ktoré majú priemer menší ako Zem. Keďže premenná `diameter` je relatívna miera priemeru planéty vzhľadom na Zem, vašou podmienkou je `diameter < 1`.
 
 `@hint`
-`subset(planets_df, subset = ...)` almost solves it; can you fill in the `...`?
+`subset(planets_df, subset = ...)` to takmer vyrieši; dokážete doplniť `...`?
 
 `@pre_exercise_code`
 ```{r}
@@ -727,22 +726,22 @@ subset(planets_df, subset = diameter < 1)
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Neodstraňujte ani neprepisujte dátový rámec `planets_df`!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_correct({
-  ex() %>% check_output_expr("subset(planets_df, subset = diameter < 1)", missing_msg = "Have you correctly specified the `subset = ...` part inside `subset()`. The condition in this case is `diameter < 1`. Simply print out the result.")  
+  ex() %>% check_output_expr("subset(planets_df, subset = diameter < 1)", missing_msg = "Špecifikovali ste správne časť `subset = ...` vnútri `subset()`. Podmienka je v tomto prípade `diameter < 1`. Jednoducho vypíšte výsledok.")  
 
 }, {
-  ex() %>% check_function("subset") %>% check_arg('x') %>% check_equal(incorrect_msg = "The first argument you pass to `subset()` should be `planets_df`.")
+  ex() %>% check_function("subset") %>% check_arg('x') %>% check_equal(incorrect_msg = "Prvý argument, ktorý odovzdávate funkcii `subset()`, by mal byť `planets_df`.")
 
 })
-success_msg("Great! Not only is the `subset()` function more concise, it is probably also more understandable for people who read your code. Continue to the next exercise.");
+success_msg("Výborne! Funkcia `subset()` je nielen stručnejšia, ale je pravdepodobne aj zrozumiteľnejšia pre ľudí, ktorí čítajú váš kód. Pokračujte na ďalšie cvičenie.");
 ```
 
 ---
 
-## Sorting
+## Zoraďovanie
 
 ```yaml
 type: NormalExercise
@@ -752,11 +751,11 @@ skills:
   - 1
 ```
 
-Making and creating rankings is one of mankind's favorite affairs. These rankings can be useful (best universities in the world), entertaining (most influential movie stars) or pointless (best 007 look-a-like).
+Vytváranie rebríčkov patrí medzi obľúbené činnosti ľudstva. Tieto rebríčky môžu byť užitočné (najlepšie univerzity na svete), zábavné (najvplyvnejšie filmové hviezdy) alebo úplne zbytočné (najlepší dvojník agenta 007).
 
-In data analysis you can sort your data according to a certain variable in the dataset. In R, this is done with the help of the function `order()`. 
+Pri analýze dát môžete dáta zoradiť podľa určitej premennej v množine dát. V jazyku R sa to robí pomocou funkcie `order()`.
 
-`order()` is a function that gives you the ranked position of each element when it is applied on a variable, such as a vector for example:
+Funkcia `order()` vám pri použití na premennú, napríklad na vektor, vráti poradie jednotlivých prvkov:
 
 ```
 a <- c(100, 10, 1000)
@@ -764,9 +763,9 @@ order(a)
 [1] 2 1 3
 ```
 
-10, which is the second element in `a`, is the smallest element, so 2 comes first in the output of `order(a)`. 100, which is the first element in `a` is the second smallest element, so 1 comes second in the output of `order(a)`.
+Číslo 10, čo je druhý prvok vektora `a`, je najmenší prvok, preto sa 2 objavuje ako prvé vo výstupe `order(a)`. Číslo 100, čo je prvý prvok vektora `a`, je druhý najmenší prvok, preto sa 1 objavuje ako druhé vo výstupe `order(a)`.
 
-This means we can use the output of `order(a)` to reshuffle `a`:
+To znamená, že výstup `order(a)` môžeme použiť na preusporiadanie vektora `a`:
     
 ```
 a[order(a)]
@@ -774,10 +773,10 @@ a[order(a)]
 ```
 
 `@instructions`
-Experiment with the `order()` function in the console. Submit the answer when you are ready to continue.
+Vyskúšajte si funkciu `order()` v konzole. Keď budete pripravení pokračovať, odošlite odpoveď.
 
 `@hint`
-Just play with the `order()` function in the console!
+Stačí si pohrať s funkciou `order()` v konzole!
 
 `@pre_exercise_code`
 ```{r}
@@ -796,12 +795,12 @@ Just play with the `order()` function in the console!
 
 `@sct`
 ```{r}
-success_msg("Great! Now let's use the `order()` function to sort your data frame!")
+success_msg("Výborne! Teraz použite funkciu `order()` na zoradenie vášho dátového rámca!")
 ```
 
 ---
 
-## Sorting your data frame
+## Zoradenie dátového rámca
 
 ```yaml
 type: NormalExercise
@@ -811,15 +810,15 @@ skills:
   - 1
 ```
 
-Alright, now that you understand the `order()` function, let us do something useful with it. You would like to rearrange your data frame such that it starts with the smallest planet and ends with the largest one. A sort on the `diameter` column.
+Teraz, keď rozumiete funkcii `order()`, poďme ju využiť na niečo užitočné. Chcete usporiadať svoj dátový rámec tak, aby sa začínal najmenšou planétou a končil tou najväčšou – teda zoradiť ho podľa stĺpca `diameter`.
 
 `@instructions`
-- Call `order()` on `planets_df$diameter` (the `diameter` column of `planets_df`). Store the result as `positions`.
-- Now reshuffle `planets_df` with the `positions` vector as row indexes inside square brackets. Keep all columns. Simply print out the result.
+- Zavolajte `order()` na `planets_df$diameter` (stĺpec `diameter` v `planets_df`). Výsledok uložte ako `positions`.
+- Teraz preusporiadajte `planets_df` pomocou vektora `positions` ako indexov riadkov vo vnútri hranatých zátvoriek. Ponechajte všetky stĺpce. Jednoducho vypíšte výsledok.
 
 `@hint`
-- Use `order(planets_df$diameter)` to create `positions`.
-- Now, you can use `positions` inside square brackets: `planets_df[...]`; can you fill in the `...`?
+- Pomocou `order(planets_df$diameter)` vytvorte `positions`.
+- Teraz môžete použiť `positions` vo vnútri hranatých zátvoriek: `planets_df[...]`; dokážete doplniť `...`?
 
 `@pre_exercise_code`
 ```{r}
@@ -866,12 +865,12 @@ planets_df[positions, ]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Neodstraňujte ani neprepisujte dátový rámec `planets_df`!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("positions") %>% check_equal(incorrect_msg = "Have you correctly calculated the `positions` variable? You can use `order(planets_df$diameter)`.")
+ex() %>% check_object("positions") %>% check_equal(incorrect_msg = "Vypočítali ste správne premennú `positions`? Môžete použiť `order(planets_df$diameter)`.")
 
-ex() %>% check_output_expr("planets_df[positions,]",missing_msg = "Use `planets_df[positions, ]` to sort `planets_df`; the comma inside the square brackets is crucial!")
+ex() %>% check_output_expr("planets_df[positions,]",missing_msg = "Použite `planets_df[positions, ]` na zoradenie `planets_df`; čiarka vo vnútri hranatých zátvoriek je kľúčová!")
 
-success_msg("Wonderful! This exercise concludes the chapter on data frames. Remember that data frames are extremely important in R, you will need them all the time. Another very often used data structure is the list. This will be the subject of the next chapter!")
+success_msg("Výborne! Týmto sa končí kapitola o dátových rámcoch. Pamätajte, že dátové rámce sú v jazyku R mimoriadne dôležité, budete ich potrebovať stále. Ďalšou veľmi často používanou dátovou štruktúrou je zoznam. Tomu sa bude venovať nasledujúca kapitola!")
 ```
