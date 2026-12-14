@@ -1,15 +1,16 @@
 ---
-title_meta: Chapter 4
-title: Factors
+title_meta: 4-bob
+title: Faktorlar
 description: >-
-  Data often falls into a limited number of categories. For example, human hair
-  color can be categorized as black, brown, blond, red, grey, or white—and
-  perhaps a few more options for people who color their hair. In R, categorical
-  data is stored in factors. Factors are very important in data analysis, so
-  start learning how to create, subset, and compare them now.
+  Maʼlumotlar köpinça çeklangan sondagi toifalarga bölinadi. Masalan, inson soçi
+  rangini qora, jigarrang, sariq, malla, kulrang yoki oq deb tasniflaş mumkin.
+  Soçini böyaydiganlar uçun esa yana bir neçta variant bölişi mumkin. Rʼda
+  toifali maʼlumotlar faktorlarda saqlanadi. Faktorlar maʼlumotlar tahlilida
+  juda muhim, şuning uçun ularni yaratiş, qismlarini ajratiş va taqqoslaşni
+  hozirdan örganing.
 ---
 
-## What's a factor and why would you use it?
+## Faktor nima va u nima uçun kerak?
 
 ```yaml
 type: NormalExercise
@@ -19,19 +20,19 @@ skills:
   - 1
 ```
 
-In this chapter you dive into the wonderful world of **factors**.
+Bu bobda siz **faktorlar** olami bilan tanişasiz.
 
-The term factor refers to a statistical data type used to store categorical variables. The difference between a categorical variable and a continuous variable is that a categorical variable can belong to a **limited number of categories**. A continuous variable, on the other hand, can correspond to an infinite number of values.
+Faktor – kategorik özgaruvçilarni saqlaş uçun işlatiladigan statistik maʼlumot turi. Kategorik özgaruvçi uzluksiz özgaruvçidan farqli ravishda **çeklangan sondagi kategoriyalar**dan biriga tegışli böladi. Uzluksiz özgaruvçi esa çeksiz sondagi qiymatlarni qabul qilişi mumkin.
 
-It is important that R knows whether it is dealing with a continuous or a categorical variable, as the statistical models you will develop in the future treat both types differently. (You will see later why this is the case.)
+R özgaruvçi uzluksiz yoki kategorik ekanini bilişi muhim, çunki siz keyinçalik tuzadigan statistik modellar bu ikki turga turliça işlov beradi. (Buning sababini keyinroq bilib olasiz.)
 
-A good example of a categorical variable is sex. In many circumstances you can limit the sex categories to "Male" or "Female". (Sometimes you may need different categories. For example, you may need to consider chromosomal variation, hermaphroditic animals, or different cultural norms, but you will always have a finite number of categories.)
+Jins kategorik özgaruvçiga yaxşi misol böladi. Köp hollarda jins kategoriyalarini "Male" yoki "Female" bilan çeklaş mumkin. (Baʼzan boşqa kategoriyalar kerak bölişi mumkin. Masalan, xromosoma farqlari, germafrodit hayvonlar yoki turli madaniy meʼyorlarni hisobga olişga töğri kelişi mumkin, ammo kategoriyalar soni har doim çekli böladi.)
 
 `@instructions`
-Assign to variable `theory` the value `"factors"`.
+`theory` özgaruvçisiga `"factors"` qiymatini tayinlang.
 
 `@hint`
-Simply assign a variable (`<-`); make sure to capitalize correctly.
+Oʻzgaruvchiga qiymat tayinlang (`<-`); katta-kichik harflarga eʼtibor bering.
 
 `@pre_exercise_code`
 ```{r}
@@ -51,20 +52,20 @@ theory <- "factors"
 
 `@sct`
 ```{r}
-msg_undef <- "It looks like you haven't defined the variable `theory`."
-msg_incor <- "The value of `theory` looks incorrect. Make sure to assign it the character string `\"factors\"`. Remember that R is case sensitive."
-msg_err <- "Make sure that you defined `theory` correctly, using `<-` for assignment."
+msg_undef <- "`theory` o‘zgaruvchisini ta’riflamagan ko‘rinasiz."
+msg_incor <- "`theory` qiymati noto‘g‘ri ko‘rinadi. Unga `\"factors\"` belgilar satrini tayinlaganingizga ishonch hosil qiling. R katta-kichik harflarni farqlashini unutmang."
+msg_err <- "`theory` o‘zgaruvchisini tayinlash uchun `<-` dan foydalanib, uni to‘g‘ri ta’riflaganingizga ishonch hosil qiling."
 
 # If get error and theory is undefined, point out the error
 ex()  %>% check_or(check_error(.,msg_err), check_object(.,"theory")  %>% check_equal(eval = FALSE))
 
 check_object(.,"theory", undefined_msg = msg_undef)  %>% check_equal(incorrect_msg = msg_incor)
-success_msg("Good job! Ready to start? Continue to the next exercise!")
+success_msg("Ajoyib! Boshlashga tayyormisiz? Keyingi mashqqa o‘ting!")
 ```
 
 ---
 
-## What's a factor and why would you use it? (2)
+## Faktor nima va u nima uçun kerak? (2)
 
 ```yaml
 type: NormalExercise
@@ -74,26 +75,26 @@ skills:
   - 1
 ```
 
-To create factors in R, you make use of the function `factor()`. First thing that you have to do is create a vector that contains all the observations that belong to a limited number of categories. For example, `sex_vector` contains the sex of 5 different individuals:
+R tilida faktorlar yaratiş uçun `factor()` funksiyasidan foydalanasiz. Avval bir neçta toifaga mansub barça kuzatuvlarni öz içiga olgan vektor yaratishingiz kerak. Masalan, `sex_vector` 5 nafar turli şaxsning jinsini öz içiga oladi:
 
 ```
 sex_vector <- c("Male","Female","Female","Male","Male")
 ```
 
-It is clear that there are two categories, or in R-terms **'factor levels'**, at work here: <span translate="no">"Male"</span> and <span translate="no">"Female"</span>.
+Bu yerda ikkita toifa yoki R tilida **'faktor darajalari'** bor: <span translate="no">"Male"</span> va <span translate="no">"Female"</span>.
 
-The function `factor()` will encode the vector as a factor:
+`factor()` funksiyasi vektorni faktor sifatida kodlaydi:
 
 ```
 factor_sex_vector <- factor(sex_vector)
 ```
 
 `@instructions`
-- Convert the character vector `sex_vector` to a factor with `factor()` and assign the result to `factor_sex_vector`
-- Print out `factor_sex_vector` and assert that R prints out the factor levels below the actual values.
+- `sex_vector` belgili vektorini `factor()` yordamida faktorga aylantiring va natijani `factor_sex_vector` ga tayinlang.
+- `factor_sex_vector` ni çiqarib, R faktor darajalarini qiymatlar ostida çiqarişini tekşiring.
 
 `@hint`
-Simply use the function `factor()` on `sex_vector`. Have a look at the assignment, the answer is already there somewhere...
+`sex_vector` uçun `factor()` funksiyasini qöllang. Topşiriqqa qarang, javob u yerda bor...
 
 `@pre_exercise_code`
 ```{r}
@@ -126,15 +127,15 @@ factor_sex_vector
 
 `@sct`
 ```{r}
-ex()  %>%  check_object("factor_sex_vector")  %>% check_equal(incorrect_msg = "Did you assign the factor of `sex_vector` to `factor_sex_vector`?")
-ex()  %>%  check_output_expr("factor_sex_vector", missing_msg = "Don't forget to print out `factor_sex_vector`!")
+ex()  %>%  check_object("factor_sex_vector")  %>% check_equal(incorrect_msg = "`sex_vector` omilini `factor_sex_vector`ga tayinladingizmi?")
+ex()  %>%  check_output_expr("factor_sex_vector", missing_msg = "`factor_sex_vector`ni chiqarishni unutmang!")
 
-success_msg("Great! If you want to find out more about the `factor()` function, do not hesitate to type `?factor` in the console. This will open up a help page. Continue to the next exercise.");
+success_msg("Ajoyib! `factor()` funksiyasi haqida ko‘proq bilmoqchi bo‘lsangiz, konsolda `?factor` deb yozing. Shunda yordam sahifasi ochiladi. Keyingi mashqqa o‘ting.");
 ```
 
 ---
 
-## What's a factor and why would you use it? (3)
+## Faktor nima va u nima uçun işlatiladi? (3)
 
 ```yaml
 type: NormalExercise
@@ -144,17 +145,17 @@ skills:
   - 1
 ```
 
-There are two types of categorical variables: a **nominal categorical variable** and an **ordinal categorical variable**.
+Kategorik özgaruvçilarning ikki turi bor: **nominal kategorik özgaruvçi** va **tartibli kategorik özgaruvçi**.
 
-A nominal variable is a categorical variable without an implied order. This means that it is impossible to say that 'one is worth more than the other'. For example, think of the categorical variable `animals_vector` with the categories `"Elephant"`, `"Giraffe"`, `"Donkey"` and `"Horse"`. Here, it is impossible to say that one stands above or below the other. (Note that some of you might disagree ;-) ).
+Nominal özgaruvçi – kategoriyalari muayyan tartibga ega bölmagan özgaruvçi. Yaʼni 'biri ikkinçisidan ustun' deb bölimaydi. Masalan, `"Elephant"`, `"Giraffe"`, `"Donkey"` va `"Horse"` kategoriyalariga ega `animals_vector` kategorik özgaruvçisini olaylik. Bu yerda birini ikkinçisidan yuqori yoki past deb bölimaydi. (Albatta, baʼzilaringiz bunga qöşilmasligingiz mumkin ;-) ).
 
-In contrast, ordinal variables do have a natural ordering. Consider for example the categorical variable `temperature_vector` with the categories: `"Low"`, `"Medium"` and `"High"`. Here it is obvious that `"Medium"` stands above `"Low"`, and `"High"` stands above `"Medium"`.
+Tartibli özgaruvçilarda esa tabiiy tartib mavjud. Masalan, `"Low"`, `"Medium"` va `"High"` kategoriyalariga ega `temperature_vector` kategorik özgaruvçisini olaylik. Bu yerda `"Medium"` darajasi `"Low"` dan, `"High"` esa `"Medium"` dan yuqori ekani aniq.
 
 `@instructions`
-Submit the answer to check how R constructs and prints nominal and ordinal variables. Do not worry if you do not understand all the code just yet, we will get to that.
+R nominal va tartibli özgaruvçilarni qanday yaratib, konsolga çiqarişini körim uçun javobni yuboring. Kodning hammasini hali tuşunmasangiz, xavotirlanmang, bunga ham yetib kelamiz.
 
 `@hint`
-Just submit the answer and look at the console. Notice how R indicates the ordering of the factor levels for ordinal categorical variables.
+Javobni yuboring va konsolga qarang. R tartibli kategorik özgaruvçilar faktor darajalarining tartibini qanday körsatişiga eʼtibor bering.
 
 `@pre_exercise_code`
 ```{r}
@@ -189,7 +190,7 @@ factor_temperature_vector
 
 `@sct`
 ```{r}
-msg <- "Do not change anything about the sample code. Simply submit the answer and inspect the solution!"
+msg <- "Namuna kodidagi hech narsani o‘zgartirmang. Shunchaki javobni yuboring va yechimni ko‘rib chiqing!"
 
 ex() %>% check_object("animals_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -204,12 +205,12 @@ ex() %>% check_object("factor_temperature_vector", undefined_msg = msg) %>% chec
 ex() %>% check_output_expr("factor_temperature_vector", missing_msg = msg)
 
 
-success_msg("Can you already tell what's happening in this exercise? Awesome! Continue to the next exercise and get into the details of factor levels.")
+success_msg("Bu mashqda nimalar yuz berayotganini allaqachon anglay oldingizmi? Ajoyib! Keyingi mashqqa o‘ting va faktor darajalarini batafsil o‘rganing.")
 ```
 
 ---
 
-## Factor levels
+## Faktor darajalari
 
 ```yaml
 type: NormalExercise
@@ -219,28 +220,28 @@ skills:
   - 1
 ```
 
-When you first get a dataset, you will often notice that it contains factors with specific factor levels. However, sometimes you will want to change the names of these levels for clarity or other reasons. R allows you to do this with the function `levels()`:
+Yangi maʼlumotlar töplamini olganingizda, unda muayyan darajalarga ega faktorlar borligini tez-tez körasiz. Biroq baʼzan aniqlik uçun yoki boşqa sabablarga köra bu darajalar nomini özgartirişni istaysiz. R buni `levels()` funksiyasi yordamida bajariş imkonini beradi:
 
 ```
 levels(factor_vector) <- c("name1", "name2",...)
 ```
 
-A good illustration is the raw data that is provided to you by a survey. A common question for every questionnaire is the sex of the respondent. Here, for simplicity, just two categories were recorded, `"M"` and `"F"`. (You usually need more categories for survey data; either way, you use a factor to store the categorical data.) 
+Sörov orqali olingan xom maʼlumotlar bunga yaxşi misol böladi. Respondentning jinsi har bir sörovnomada uçraydigan savollardan biridir. Bu yerda soddalik uçun faqat ikkita toifa qayd etilgan: `"M"` va `"F"`. (Sörov maʼlumotlarida odatda köproq toifa kerak böladi; har qanday holatda ham toifali maʼlumotlarni saqlaş uçun faktordan foydalanasiz.) 
 
 ```
 survey_vector <- c("M", "F", "F", "M", "M")
 ```
 
-Recording the sex with the abbreviations `"M"` and `"F"` can be convenient if you are collecting data with pen and paper, but it can introduce confusion when analyzing the data. At that point, you will often want to change the factor levels to `"Male"` and `"Female"` instead of `"M"` and `"F"` for clarity.
+Maʼlumotlarni qoğoz va qalam bilan yiğayotganda jinsni `"M"` va `"F"` qisqartmalari bilan qayd etiş qulay böladi, ammo tahlil paytida bu çalkaşlikka olib kelişi mumkin. Şunda aniqlik uçun faktor darajalarini `"M"` va `"F"` örniga `"Male"` va `"Female"` ga özgartirişni istaysiz.
 
-**Watch out:** the order with which you assign the levels is important. If you type `levels(factor_survey_vector)`, you'll see that it outputs `[1] "F" "M"`. If you don't specify the levels of the factor when creating the vector, `R` will automatically assign them alphabetically. To correctly map `"F"` to `"Female"` and `"M"` to `"Male"`, the levels should be set to `c("Female", "Male")`, in this order.
+**Diqqat:** darajalarni belgilaş tartibi muhim. Agar `levels(factor_survey_vector)` ni kiritsangiz, natija `[1] "F" "M"` bölişini körasiz. Vektorni yaratganda faktor darajalarini körsatmasangiz, `R` ularni avtomatik ravişda alifbo tartibida belgilaydi. `"F"` ni `"Female"` ga va `"M"` ni `"Male"` ga töğri moslaş uçun darajalarni aynan şu tartibda `c("Female", "Male")` qilib belgilaş kerak.
 
 `@instructions`
-- Check out the code that builds a factor vector from `survey_vector`. You should use `factor_survey_vector` in the next instruction.
-- Change the factor levels of `factor_survey_vector` to `c("Female", "Male")`. Mind the order of the vector elements here.
+- `survey_vector` dan faktor vektorini yaratuvçi kodni körib çiqing. Keyingi körsatmada `factor_survey_vector` dan foydalaning.
+- `factor_survey_vector` faktor darajalarini `c("Female", "Male")` ga özgartiring. Vektor elementlari tartibiga eʼtibor bering.
 
 `@hint`
-Mind the order in which you have to type in the factor levels. Hint: look at the order in which the levels are printed when typing `levels(factor_survey_vector)`.
+Faktor darajalarini qaysi tartibda kiritişingizga eʼtibor bering. Maslahat: `levels(factor_survey_vector)` ni kiritganda darajalar qanday tartibda çiqişiga qarang.
 
 `@pre_exercise_code`
 ```{r}
@@ -275,9 +276,9 @@ factor_survey_vector
 
 `@sct`
 ```{r}
-msg = "Do not change the definition of `survey_vector`!"
+msg = "`survey_vector` ta’rifini o‘zgartirmang!"
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
-msg = "Do not change or remove the code to create the factor vector."
+msg = "Faktor vektorini yaratish kodini o‘zgartirmang yoki olib tashlamang."
 ex()  %>% check_function("factor", not_called_msg = msg) %>% check_arg('x')  %>% check_equal(incorrect_msg = msg)
 
 # MC-note: ideally would want to test assign operator `<-`, and have it highlight whole line.
@@ -285,15 +286,15 @@ ex()  %>% check_function("factor", not_called_msg = msg) %>% check_arg('x')  %>%
 # MC-note: or negate this test_student_typed, to highlight where they type this incorrect phrase
 # test_student_typed('c("Male", "Female")')
 
-ex()  %>% check_object("factor_survey_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = paste("Did you assign the correct factor levels to `factor_survey_vector`? Use `levels(factor_survey_vector) <- c(\"Female\", \"Male\")`. Remember that R is case sensitive!"))
+ex()  %>% check_object("factor_survey_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = paste("`factor_survey_vector` uchun to‘g‘ri faktor darajalarini tayinladingizmi? `levels(factor_survey_vector) <- c(\"Female\", \"Male\")` dan foydalaning. R katta-kichik harflarni farqlashini unutmang!"))
 
 
-success_msg("Wonderful! Proceed to the next exercise.")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Summarizing a factor
+## Faktor böyiça umumiy maʼlumot
 
 ```yaml
 type: NormalExercise
@@ -303,19 +304,19 @@ skills:
   - 1
 ```
 
-After finishing this course, one of your favorite functions in R will be `summary()`. This will give you a quick overview of the contents of a variable:
+Bu kursni tugatganingizdan söng, `summary()` Rʼdagi sevimli funksiyalaringizdan biriga aylanadi. U özgaruvçi tarkibi haqida tezkor umumiy maʼlumot beradi:
 
 ```
 summary(my_var)
 ```
 
-Going back to our survey, you would like to know how many `"Male"` responses you have in your study, and how many `"Female"` responses. The `summary` function gives you the answer to this question.
+Sörovimizga qaytsak, tadqiqotda neçta `"Male"` va neçta `"Female"` javobi borligini bilmoqçisiz. `summary` funksiyasi bu savolga javob beradi.
 
 `@instructions`
-Ask a `summary()` of the `survey_vector` and `factor_survey_vector`. Interpret the results of both vectors. Are they both equally useful in this case?
+`survey_vector` va `factor_survey_vector` uçun `summary()` funksiyasini çaqiring. Har ikki vektor natijalarini talqin qiling. Bu holatda ikkalasi ham birdek foydalimi?
 
 `@hint`
-Call the `summary()` function on both `survey_vector` and `factor_survey_vector`, it's as simple as that!
+`summary()` funksiyasini ham `survey_vector`, ham `factor_survey_vector` uçun çaqiring, xolos!
 
 `@pre_exercise_code`
 ```{r}
@@ -354,24 +355,24 @@ summary(factor_survey_vector)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the first few lines that define `survey_vector` and `factor_survey_vector`."
+msg = " `survey_vector` va `factor_survey_vector` ni belgilaydigan dastlabki bir nechta qatorga hech qanday o‘zgartirish kiritmang."
 
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("factor_survey_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-msg <- "Have you correctly used `summary()` to generate a summary for `%s`?"
+msg <- "`%s` uchun xulosa yaratishda `summary()` dan to‘g‘ri foydalandingizmi?"
 
 ex() %>% check_output_expr("summary(survey_vector)", missing_msg = sprintf(msg, "survey_vector"))
 
 ex() %>% check_output_expr("summary(factor_survey_vector)", missing_msg = sprintf(msg, "factor_survey_vector"))
 
-success_msg("Nice! Have a look at the output. The fact that you identified `\"Male\"` and `\"Female\"` as factor levels in `factor_survey_vector` enables R to show the number of elements for each category.")
+success_msg("Ajoyib! Natijaga qarang. `factor_survey_vector` da `\"Male\"` va `\"Female\"` ni faktor darajalari sifatida aniqlaganingiz R ga har bir toifa uchun elementlar sonini ko‘rsatish imkonini beradi.")
 ```
 
 ---
 
-## Battle of the sexes
+## Jinslar bahsi
 
 ```yaml
 type: NormalExercise
@@ -381,13 +382,13 @@ skills:
   - 1
 ```
 
-You might wonder what happens when you try to compare elements of a factor.  In `factor_survey_vector` you have a factor with two levels: `"Male"` and `"Female"`. But how does R value these relative to each other?
+Faktor elementlarini taqqoslaganda nima bölişi sizni qiziqtirayotgandir.  `factor_survey_vector` faktori ikkita darajaga ega: `"Male"` va `"Female"`. Ammo R ularni bir-biriga nisbatan qanday baholaydi?
 
 `@instructions`
-Read the code in the editor and submit the answer to test if `male` is greater than (`>`) `female`.
+Muharrirdagi kodni öqing va `male` qiymati `female` qiymatidan katta (`>`) ekanini tekşiriş uçun javobni yuboring.
 
 `@hint`
-Just submit the answer and have a look at output that gets printed to the console.
+Javobni yuboring va konsolga çiqarilgan natijani köring.
 
 `@pre_exercise_code`
 ```{r}
@@ -430,7 +431,7 @@ male > female
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the code; simply submit the answer and look at the result."
+msg = "Kodga hech qanday o‘zgartirish kiritmang; shunchaki javobni yuboring va natijani ko‘ring."
 
 ex() %>% check_object("survey_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -443,12 +444,12 @@ ex() %>% check_object("female", undefined_msg = msg) %>% check_equal(incorrect_m
 ex() %>% check_output_expr("male > female", missing_msg = msg)
 
 
-success_msg("How interesting! By default, R returns `NA` when you try to compare values in a factor, since the idea doesn't make sense. Next you'll learn about ordered factors, where more meaningful comparisons are possible.")
+success_msg("Qanday qiziq! Standart holatda, faktor ichidagi qiymatlarni taqqoslamoqchi bo‘lsangiz, R `NA` qiymatini qaytaradi, chunki bunday taqqoslashning ma’nosi yo‘q. Keyingi bo‘limda tartiblangan faktorlar haqida bilib olasiz; ularda mazmunliroq taqqoslashlarni amalga oshirish mumkin.")
 ```
 
 ---
 
-## Ordered factors
+## Tartiblangan faktorlar
 
 ```yaml
 type: NormalExercise
@@ -458,25 +459,25 @@ skills:
   - 1
 ```
 
-Since `"Male"` and `"Female"` are unordered (or nominal) factor levels, R returns a warning message, telling you that the greater than operator is not meaningful. As seen before, R attaches an equal value to the levels for such factors.
+`"Male"` va `"Female"` tartiblanmagan (yoki nominal) faktor darajalari bölgani uçun R kattalikni soliştiriş operatori maʼnoga ega emasligi haqida ogohlantiradi. Avval körganingizdek, R bunday faktorlarning darajalariga teng qiymat beradi.
 
-But this is not always the case! Sometimes you will also deal with factors that do have a natural ordering between its categories. If this is the case, we have to make sure that we pass this information to R...
+Lekin bu har doim ham şunday emas! Baʼzan kategoriyalari tabiiy tartibga ega bölgan faktorlar bilan ham işlaysiz. Bunday holda bu maʼlumotni Rʼga yetkazişimiz kerak...
 
-Let us say that you are leading a research team of five data analysts and that you want to evaluate their performance. To do this, you track their speed, evaluate each analyst as `"slow"`, `"medium"` or `"fast"`, and save the results in `speed_vector`.
+Faraz qiling, siz beş nafar maʼlumotlar tahlilçisidan iborat tadqiqot guruhiga rahbarlik qilasiz va ularning iş unumdorligini baholamoqçisiz. Buning uçun ularning işlaş tezligini kuzatib, har bir tahlilçini `"slow"`, `"medium"` yoki `"fast"` deb baholaysiz va natijalarni `speed_vector` da saqlaysiz.
 
 `@instructions`
-As a first step, assign `speed_vector` a vector with 5 entries, one for each analyst. Each entry should be either `"slow"`, `"medium"`, or `"fast"`. Use the list below:
+Birinçi qadam sifatida `speed_vector` ga har bir tahlilçi uçun bittadan, jami 5 ta elementli vektorni belgilang. Har bir element `"slow"`, `"medium"` yoki `"fast"` bölişi kerak. Quyidagi röyxatdan foydalaning:
 
-- Analyst 1 is medium,
-- Analyst 2 is slow,
-- Analyst 3 is slow,
-- Analyst 4 is medium and
-- Analyst 5 is fast.
+- 1-tahlilçi – medium,
+- 2-tahlilçi – slow,
+- 3-tahlilçi – slow,
+- 4-tahlilçi – medium va
+- 5-tahlilçi – fast.
 
-No need to specify these are factors yet.
+Hozirça bular faktor ekanini körsatiş şart emas.
 
 `@hint`
-Assign to `speed_vector` a vector containing the character strings `"slow"`, `"medium"`, or `"fast"`.
+`speed_vector` ga `"slow"`, `"medium"` yoki `"fast"` satrlarini öz içiga olgan vektorni belgilang.
 
 `@pre_exercise_code`
 ```{r}
@@ -497,14 +498,14 @@ speed_vector <- c("medium", "slow", "slow", "medium", "fast")
 
 `@sct`
 ```{r}
-ex() %>% check_object("speed_vector") %>% check_equal(incorrect_msg = "`speed_vector` should be a vector with 5 entries, one for each analyst's speed rating. Don't use capital letters; R is case sensitive!")
+ex() %>% check_object("speed_vector") %>% check_equal(incorrect_msg = "`speed_vector` har bir tahlilchining tezlik bahosi uchun bittadan, jami 5 ta elementga ega vektor bo‘lishi kerak. Bosh harflardan foydalanmang; R katta-kichik harflarni farqlaydi!")
 
-success_msg("A job well done! Continue to the next exercise.")
+success_msg("Ajoyib ish! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Ordered factors (2)
+## Tartibli faktorlar (2)
 
 ```yaml
 type: NormalExercise
@@ -514,7 +515,7 @@ skills:
   - 1
 ```
 
-`speed_vector` should be converted to an ordinal factor since its categories have a natural ordering. By default, the function `factor()` transforms `speed_vector` into an unordered factor. To create an ordered factor, you have to add two additional arguments: `ordered` and `levels`.
+`speed_vector` kategoriyalari tabiiy tartibga ega boʻlgani uchun uni tartibli faktorga aylantirish kerak. Odatda `factor()` funksiyasi `speed_vector` ni tartibsiz faktorga aylantiradi. Tartibli faktor yaratish uchun ikkita qoʻshimcha argument kiritish kerak: `ordered` va `levels`.
 
 ```
 factor(some_vector,
@@ -522,13 +523,13 @@ factor(some_vector,
        levels = c("lev1", "lev2" ...))
 ```
 
-By setting the argument `ordered` to `TRUE` in the function `factor()`, you indicate that the factor is ordered. With the argument `levels` you give the values of the factor in the correct order.
+`factor()` funksiyasida `ordered` argumentini `TRUE` ga tenglab, faktor tartibli ekanini koʻrsatasiz. `levels` argumenti orqali esa faktor qiymatlarini toʻgʻri tartibda berasiz.
 
 `@instructions`
-From `speed_vector`, create an ordered factor vector: `factor_speed_vector`. Set `ordered` to `TRUE`, and set `levels` to `c("slow", "medium", "fast")`.
+`speed_vector` asosida `factor_speed_vector` nomli tartibli faktor vektorini yarating. `ordered` ni `TRUE` ga, `levels` ni esa `c("slow", "medium", "fast")` ga tenglang.
 
 `@hint`
-Use the function `factor()` to create `factor_speed_vector` based on `speed_character_vector`. The argument `ordered` should be set to `TRUE` since there is a natural ordering. Also, set `levels = c("slow", "medium", "fast")`.
+`speed_character_vector` asosida `factor_speed_vector` yaratish uchun `factor()` funksiyasidan foydalaning. Kategoriyalar tabiiy tartibga ega boʻlgani uchun `ordered` argumentini `TRUE` ga tenglang. Shuningdek, `levels = c("slow", "medium", "fast")` deb belgilang.
 
 `@pre_exercise_code`
 ```{r}
@@ -563,26 +564,26 @@ summary(factor_speed_vector)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the command that specifies the `speed_vector` variable."
+msg = "`speed_vector` o‘zgaruvchisini belgilaydigan buyruqni o‘zgartirmang."
 
 ex() %>% check_object("speed_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_function("factor") %>% {
-	check_arg(., 'x') %>% check_equal(incorrect_msg="The first argument you pass to `factor()` should be `speed_vector`.")
-	check_arg(., 'ordered') %>% check_equal(incorrect_msg="Make sure to set `ordered = TRUE` inside your call of `factor()`.")
-	check_arg(., 'levels') %>% check_equal(incorrect_msg="Make sure to set `levels = c(\"slow\", \"medium\", \"fast\")` inside your call of `factor()`.")
+	check_arg(., 'x') %>% check_equal(incorrect_msg="`factor()` funksiyasiga uzatayotgan birinchi argument `speed_vector` bo‘lishi kerak.")
+	check_arg(., 'ordered') %>% check_equal(incorrect_msg="`factor()` funksiyasini chaqirganingizda `ordered = TRUE` qiymatini o‘rnating.")
+	check_arg(., 'levels') %>% check_equal(incorrect_msg="`factor()` funksiyasini chaqirganingizda `levels = c(\"slow\", \"medium\", \"fast\")` qiymatini o‘rnating.")
 	}
 
-ex() %>% check_object("factor_speed_vector") %>% check_equal(eq_condition = "equal", incorrect_msg="There's still something wrong with `factor_speed_vector`; make sure to only pass `speed_vector`, `ordered = TRUE` and `levels = c(\"slow\", \"medium\", \"fast\")` inside your call of `factor()`.")
+ex() %>% check_object("factor_speed_vector") %>% check_equal(eq_condition = "equal", incorrect_msg="`factor_speed_vector` bilan bog‘liq muammo hali ham bor; `factor()` funksiyasini chaqirganingizda faqat `speed_vector`, `ordered = TRUE` va `levels = c(\"slow\", \"medium\", \"fast\")` argumentlarini uzating.")
 
                       
                       
-success_msg("Great! Have a look at the console. It is now indicated that the Levels indeed have an order associated, with the `<` sign. Continue to the next exercise.")
+success_msg("Ajoyib! Konsolga qarang. Endi Levels darajalariga `<` belgisi orqali tartib berilgani ko‘rsatilgan. Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Comparing ordered factors
+## Tartibli faktorlarni soliştiriş
 
 ```yaml
 type: NormalExercise
@@ -592,18 +593,18 @@ skills:
   - 1
 ```
 
-Having a bad day at work, 'data analyst number two' enters your office and starts complaining that 'data analyst number five' is slowing down the entire project. Since you know that 'data analyst number two' has the reputation of being a smarty-pants, you first decide to check if his statement is true.
+Işda kuni yomon ötgan "ikkinçi maʼlumotlar tahlilçisi" xonangizga kirib, "beşinçi maʼlumotlar tahlilçisi" butun loyihani sekinlaştirayotganidan şikoyat qiladi. "Ikkinçi maʼlumotlar tahlilçisi" özini bilimon qilib körsatişi bilan tanilganini bilganingiz uçun, avval uning gapi töğriligini tekşirişga qaror qilasiz.
 
-The fact that `factor_speed_vector` is now ordered enables us to compare different elements (the data analysts in this case). You can simply do this by using the well-known operators.
+`factor_speed_vector` endi tartibli bölgani uçun turli elementlarni (bu misolda maʼlumotlar tahlilçilarini) soliştira olamiz. Buni taniş operatorlar yordamida osongina bajariş mumkin.
 
 `@instructions`
-- Use `[2]` to select from `factor_speed_vector` the factor value for the second data analyst. Store it as `da2`.
-- Use `[5]` to select the `factor_speed_vector` factor value for the fifth data analyst. Store it as `da5`.
-- Check if `da2` is greater than `da5`; simply print out the result. Remember that you can use the `>` operator to check whether one element is larger than the other.
+- `[2]` yordamida `factor_speed_vector` dan ikkinçi maʼlumotlar tahlilçisining faktor qiymatini tanlang. Uni `da2` nomi bilan saqlang.
+- `[5]` yordamida `factor_speed_vector` dan beşinçi maʼlumotlar tahlilçisining faktor qiymatini tanlang. Uni `da5` nomi bilan saqlang.
+- `da2` qiymati `da5` dan kattaligini tekşirib, natijani çiqaring. Bir element boşqasidan kattaligini tekşiriş uçun `>` operatoridan foydalaningiz mumkinligini unutmang.
 
 `@hint`
-- To select the factor value for the third data analyst, you'd need `factor_speed_vector[3]`.
-- To compare two values, you can use `>`. For example: `da3 > da4`.
+- Uçinçi maʼlumotlar tahlilçisining faktor qiymatini tanlaş uçun `factor_speed_vector[3]` kerak böladi.
+- Ikki qiymatni soliştiriş uçun `>` dan foydalaning. Masalan: `da3 > da4`.
 
 `@pre_exercise_code`
 ```{r}

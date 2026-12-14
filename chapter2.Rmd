@@ -1,14 +1,14 @@
 ---
-title_meta: Chapter 2
-title: Vectors
+title_meta: 2-bob
+title: Vektorlar
 description: >-
-  We take you on a trip to Vegas, where you will learn how to analyze your
-  gambling results using vectors in R. After completing this chapter, you will
-  be able to create vectors in R, name them, select elements from them, and
-  compare different vectors.
+  Sizni Vegasga sayohatga taklif qilamiz. U yerda qimor öyinlari natijalarini
+  Rʼdagi vektorlar yordamida tahlil qilişni örganasiz. Bobni tugatgaç, Rʼda
+  vektorlar yarata olasiz, ularni nomlay olasiz, elementlarini tanlay olasiz va
+  turli vektorlarni taqqoslay olasiz.
 ---
 
-## Create a vector
+## Vektor yaratiş
 
 ```yaml
 type: NormalExercise
@@ -18,15 +18,15 @@ skills:
   - 1
 ```
 
-Feeling lucky? You better, because this chapter takes you on a trip to the City of Sins, also known as *Statisticians Paradise*!
+Omadingiz kelişiga işonasizmi? Işoning, çunki bu bobda biz *Statistiklar jannati* deb ham ataladigan Gunohlar şahriga sayohat qilamiz!
 
-Thanks to R and your new data-analytical skills, you will learn how to uplift your performance at the tables and fire off your career as a professional gambler. This chapter will show how you can easily keep track of your betting progress and how you can do some simple analyses on past actions. Next stop, Vegas Baby... VEGAS!!
+R va maʼlumotlarni tahlil qiliş böyiça yangi könikmalaringiz yordamida öyin natijalaringizni yaxşilaşni va professional qimorçi sifatida faoliyat boşlaşni örganasiz. Bu bobda tikkan pullaringiz natijalarini qanday kuzatiş va avvalgi öyinlaringizni qanday oddiy tahlil qiliş mumkinligini körasiz. Navbatdagi manzil – Vegas... VEGAS!!
 
 `@instructions`
-- Do you still remember what you have learned in the first chapter? Assign the value `"Go!"` to the variable `vegas`. Remember: R is case sensitive!
+- Birinçi bobda örganganlaringiz esingizdami? `vegas` özgaruvçisiga `"Go!"` qiymatini bering. Unutmang: R katta-kiçik harflarni farqlaydi!
 
 `@hint`
-Just type the following line in the editor:
+Muharrirga quyidagi qatorni yozing:
 ```
 vegas <- "Go!"
 ```
@@ -50,14 +50,14 @@ vegas <- "Go!"
 
 `@sct`
 ```{r}
-ex() %>% check_object("vegas") %>% check_equal(incorrect_msg = "Make sure that you assign the correct value to `vegas`. Do not forget that R is case sensitive!")
+ex() %>% check_object("vegas") %>% check_equal(incorrect_msg = "`vegas` ga to‘g‘ri qiymat tayinlaganingizga ishonch hosil qiling. R katta-kichik harflarni farqlashini unutmang!")
 
-success_msg("Great! Head over to the next exercise.")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Create a vector (2)
+## Vektor yaratiş (2)
 
 ```yaml
 type: NormalExercise
@@ -67,24 +67,24 @@ skills:
   - 1
 ```
 
-Let us focus first! 
+Avval diqqatni jamlab olaylik! 
 
-On your way from rags to riches, you will make extensive use of vectors. Vectors are one-dimension arrays that can hold numeric data, character data, or logical data. In other words, a vector is a simple tool to store data. For example, you can store your daily gains and losses in the casinos. 
+Boylik sari yölga çiqqaningizda vektorlardan köp foydalanasiz. Vektorlar sonli, matnli yoki mantiqiy maʼlumotlarni saqlay oladigan bir ölçamli massivlardir. Boşqaça aytganda, vektor maʼlumotlarni saqlaş uçun oddiy vositadir. Masalan, kazinodagi kundalik yutuq va yoqotişlaringizni saqlaşingiz mumkin. 
 
-In R, you create a vector with the combine function `c()`. You place the vector elements separated by a comma between the parentheses. For example:
+Rʼda vektor `c()` birlaştriş funksiyasi yordamida yaratiladi. Vektor elementlarini qavslar içiga vergul bilan ajratib yozasiz. Masalan:
 
 ```
 numeric_vector <- c(1, 2, 3)
 character_vector <- c("a", "b", "c")
 ```
 
-Once you have created these vectors in R, you can use them to do calculations.
+Rʼda bu vektorlarni yaratganingizdan söng, ulardan hisob-kitoblarda foydalanishingiz mumkin.
 
 `@instructions`
-Complete the code such that `boolean_vector` contains the three elements: `TRUE`, `FALSE` and `TRUE` (in that order).
+Kodni şunday töldiringki, `boolean_vector` uçta elementni öz içiga olsin: `TRUE`, `FALSE` va `TRUE` (aynan şu tartibda).
 
 `@hint`
-Assign `c(TRUE, FALSE, TRUE)` to the variable `boolean_vector` with the `<-` operator.
+`<-` operatori yordamida `c(TRUE, FALSE, TRUE)` qiymatini `boolean_vector` özgaruvçisiga belgilang.
 
 `@pre_exercise_code`
 ```{r}
@@ -111,20 +111,20 @@ boolean_vector <- c(TRUE, FALSE, TRUE)
 
 `@sct`
 ```{r}
-msg <- "Do not change the code that defined `numeric_vector` and `character_vector`!"
+msg <- "`numeric_vector` va `character_vector` ni belgilagan kodni o‘zgartirmang!"
 ex() %>% check_object("numeric_vector", undefined_msg = msg) %>% check_equal(, incorrect_msg = msg)
 
 ex() %>% check_object("character_vector", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("boolean_vector") %>% check_equal(incorrect_msg = "Make sure that you assign the correct values to `boolean_vector`. Use `c(TRUE, FALSE, TRUE)`. Don't place quotes around `TRUE` and `FALSE`! Also, make sure to adopt the same order as listed in the instructions.")
+ex() %>% check_object("boolean_vector") %>% check_equal(incorrect_msg = "`boolean_vector` ga to‘g‘ri qiymatlarni tayinlaganingizga ishonch hosil qiling. `c(TRUE, FALSE, TRUE)` dan foydalaning. `TRUE` va `FALSE` atrofida qo‘shtirnoq qo‘ymang! Shuningdek, ko‘rsatmalarda berilgan tartibga amal qiling.")
 
 
-success_msg("Perfect! Notice that adding a space behind the commas in the `c()` function improves the readability of your code. Let's practice some more with vector creation in the next exercise.")
+success_msg("Ajoyib! E’tibor bering, `c()` funksiyasida vergullardan keyin bo‘sh joy qo‘shish kodingizni o‘qishni osonlashtiradi. Keyingi mashqda vektor yaratishni yana biroz mashq qilamiz.")
 ```
 
 ---
 
-## Create a vector (3)
+## Vektor yaratiş (3)
 
 ```yaml
 type: NormalExercise
@@ -134,33 +134,33 @@ skills:
   - 1
 ```
 
-After one week in Las Vegas and still zero Ferraris in your garage, you decide that it is time to start using your data analytical superpowers.
+Las Vegasʼda bir hafta ötdi, ammo garajingizda hali ham birorta Ferrari yöq. Şu bois maʼlumotlarni tahlil qiliş mahoratingizni işga soliş vaqti keldi, deb qaror qildingiz.
 
-Before doing a first analysis, you decide to first collect all the winnings and losses for the last week: 
+Dastlabki tahlildan oldin ötgan haftadagi barça yutuq va yutqazişlaringizni jamlaşga qaror qildingiz: 
 
-For `poker_vector`: 
+`poker_vector` uçun: 
 
-- On Monday you won $140
-- Tuesday you lost $50
-- Wednesday you won $20 
-- Thursday you lost $120
-- Friday you won $240
+- Duşanba kuni $140 yutdingiz
+- Seşanba kuni $50 yutqazdingiz
+- Çorşanba kuni $20 yutdingiz 
+- Payşanba kuni $120 yutqazdingiz
+- Juma kuni $240 yutdingiz
 
-For `roulette_vector`: 
+`roulette_vector` uçun: 
 
-- On Monday you lost $24
-- Tuesday you lost $50
-- Wednesday you won $100
-- Thursday you lost $350
-- Friday you won $10
+- Duşanba kuni $24 yutqazdingiz
+- Seşanba kuni $50 yutqazdingiz
+- Çorşanba kuni $100 yutdingiz
+- Payşanba kuni $350 yutqazdingiz
+- Juma kuni $10 yutdingiz
 
-You only played poker and roulette, since there was a delegation of mediums that occupied the craps tables. To be able to use this data in R, you decide to create the variables `poker_vector` and `roulette_vector`.
+Siz faqat poker va ruletka oynadingiz, çunki kreps stollarini mediumlar delegatsiyasi band qilgan edi. Bu maʼlumotlardan Rʼda foydalaniş uçun `poker_vector` va `roulette_vector` özgaruvçilarini yaratişga qaror qildingiz.
 
 `@instructions`
-Assign the winnings/losses for roulette to the variable `roulette_vector`. You lost $24, then lost $50, won $100, lost $350, and won $10.
+Ruletkadagi yutuq va yutqazişlarni `roulette_vector` özgaruvçisiga biriktiring. Siz $24, söng $50 yutqazdingiz, $100 yutdingiz, $350 yutqazdingiz va $10 yutdingiz.
 
 `@hint`
-To help you with this step, the editor already contains the code for creating `poker_vector`. Assign the correct values to `roulette_vector` based on the numbers in the assignment. Do not forget that losses are negative numbers.
+Bu bosqiçda sizga yordam beriş uçun muharrirda `poker_vector` yaratiş kodi allaqaçon berilgan. Topşiriqdagi raqamlar asosida `roulette_vector` ga töğri qiymatlarni biriktiring. Yutqazişlar manfiy sonlar ekanini unutmang.
 
 `@pre_exercise_code`
 ```{r}
@@ -187,16 +187,16 @@ roulette_vector <- c(-24, -50, 100, -350, 10)
 
 `@sct`
 ```{r}
-ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Make sure that you assign the correct values to `poker_vector`.")
+ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "`poker_vector` ga to‘g‘ri qiymatlarni tayinlaganingizga ishonch hosil qiling.")
 
-ex() %>% check_object("roulette_vector") %>% check_equal(incorrect_msg = "Make sure that you assign the correct values to `roulette_vector`. Make sure to adopt the correct order!")
+ex() %>% check_object("roulette_vector") %>% check_equal(incorrect_msg = "`roulette_vector` ga to‘g‘ri qiymatlarni tayinlaganingizga ishonch hosil qiling. To‘g‘ri tartibni saqlaganingizga ishonch hosil qiling!")
 
-success_msg("Very good! To check out the contents of your vectors, remember that you can always simply type the variable in the console and hit Enter. Proceed to the next exercise!")
+success_msg("Juda yaxshi! Vektorlaringiz tarkibini ko‘rish uchun o‘zgaruvchini konsolga yozib, Enter tugmasini bosish kifoya ekanini unutmang. Keyingi mashqqa o‘ting!")
 ```
 
 ---
 
-## Naming a vector
+## Vektorga nom beriş
 
 ```yaml
 type: NormalExercise
@@ -206,18 +206,18 @@ skills:
   - 1
 ```
 
-As a data analyst, it is important to have a clear view on the data that you are using. Understanding what each element refers to is therefore essential. 
+Maʼlumotlar tahlilçisi uçun foydalanayotgan maʼlumotlarini aniq tasavvur qiliş muhim. Şuning uçun har bir element nimani bildirişini tüşuniş zarur. 
 
-In the previous exercise, we created a vector with your winnings over the week. Each vector element refers to a day of the week but it is hard to tell which element belongs to which day. It would be nice if you could show that in the vector itself. 
+Oldingi maşqda haftalik yutuqlaringizdan iborat vektor yaratdik. Vektorning har bir elementi haftaning bir kuniga teglişli, ammo qaysi element qaysi kunga teglişli ekanini bilib oliş qiyin. Buni vektorning özida körsatib qöysak, qulay bölar edi. 
 
-You can give a name to the elements of a vector with the `names()` function. Have a look at this example:
+Vektor elementlariga `names()` funksiyasi yordamida nom berişingiz mumkin. Quyidagi misolni körib çiqing:
 
 ```
 some_vector <- c("John Doe", "poker player")
 names(some_vector) <- c("Name", "Profession")
 ```
 
-This code first creates a vector `some_vector` and then gives the two elements a name. The first element is assigned the name `Name`, while the second element is labeled `Profession`. Printing the contents to the console yields following output:
+Bu kod avval `some_vector` vektorini yaratadi, söng uning ikkita elementiga nom beradi. Birinçi elementga `Name`, ikkinçi elementga esa `Profession` nomi beriladi. Vektor tarkibini konsolga çiqarsak, quyidagi natijani olamiz:
 
 ```
           Name     Profession 
@@ -225,10 +225,10 @@ This code first creates a vector `some_vector` and then gives the two elements a
 ```
 
 `@instructions`
-- The code in the editor names the elements in `poker_vector` with the days of the week. Add code to do the same thing for `roulette_vector`.
+- Editordagi kod `poker_vector` elementlariga hafta kunlari nomlarini beradi. `roulette_vector` uçun ham xuddi şunday kod qöşing.
 
 `@hint`
-You can use `names(roulette_vector)` to set the names of the variable `roulette_vector`. Make sure to use the same vector with the days of the week as names. Remember that R is case sensitive!
+`roulette_vector` özgaruvçisining elementlariga nom beriş uçun `names(roulette_vector)` dan foydalaning. Nomlar uçun hafta kunlari berilgan öşa vektorni işlatganingizga işonç hosil qiling. Unutmang, R katta-kiçik harflarni farqlaydi!
 
 `@pre_exercise_code`
 ```{r}
@@ -267,21 +267,21 @@ names(roulette_vector) <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 
 `@sct`
 ```{r}
-ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Do not change the values inside `poker_vector`; they were already coded for you.")
+ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "`poker_vector` ichidagi qiymatlarni o‘zgartirmang; ular siz uchun oldindan kiritilgan.")
 
-ex() %>% check_object("roulette_vector") %>% check_equal(incorrect_msg = "Do not change the values inside `roulette_vector`; they were already coded for you.")
+ex() %>% check_object("roulette_vector") %>% check_equal(incorrect_msg = "`roulette_vector` ichidagi qiymatlarni o‘zgartirmang; ular siz uchun oldindan kiritilgan.")
 
-ex() %>% check_object("poker_vector") %>% check_equal(eq_condition = 'equal', incorrect_msg = "Do not change the code that names the elements in `poker_vector`; focus on `roulette_vector`!")
+ex() %>% check_object("poker_vector") %>% check_equal(eq_condition = 'equal', incorrect_msg = "`poker_vector` elementlariga nom beradigan kodni o‘zgartirmang; `roulette_vector`ga e’tibor qarating!")
 
-ex() %>% check_object("roulette_vector") %>% check_equal(eq_condition = 'equal',incorrect_msg = "Make sure that you assign the correct names vector to `roulette_vector`. Use the exact same vector as the one that was used to name `poker_vector`.")
+ex() %>% check_object("roulette_vector") %>% check_equal(eq_condition = 'equal',incorrect_msg = "`roulette_vector`ga to‘g‘ri nomlar vektorini tayinlaganingizga ishonch hosil qiling. `poker_vector`ga nom berishda ishlatilgan vektorning aynan o‘zidan foydalaning.")
 
 
-success_msg("Well done! Continue to the next exercise.")
+success_msg("Barakalla! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Naming a vector (2)
+## Vektorga nom beriş (2)
 
 ```yaml
 type: NormalExercise
@@ -291,18 +291,18 @@ skills:
   - 1
 ```
 
-If you want to become a good statistician, you have to become efficient.
+Yaxşi statistik böliş uçun samarali işlaşni ham bilişingiz kerak.
 
-In the previous exercises you probably experienced that it is boring and frustrating to type and retype information such as the days of the week. However, when you look at it from a higher perspective, there is a more efficient way to do this, namely, to assign the days of the week vector to a **variable**! 
+Avvalgi maşqlarda hafta kunlari kabi maʼlumotlarni qayta-qayta kiritiş zerikarli va toliqtiruvçi ekanini sezgan bölsangiz kerak. Lekin buning samaraliroq yöli bor: hafta kunlari vektorini **özgaruvçiga** özlaştiriş! 
 
-Just like you did with your poker and roulette returns, you can also create a variable that contains the days of the week. This way you can use and re-use it.
+Poker va ruletka natijalari uçun qilganingizdek, hafta kunlarini öz içiga olgan özgaruvçi ham yaratişingiz mumkin. Şunda undan qayta-qayta foydalana olasiz.
 
 `@instructions`
-- A variable `days_vector` that contains the days of the week has already been created for you.
-- Use `days_vector` to set the names of `poker_vector` and `roulette_vector`.
+- Siz uçun hafta kunlarini öz içiga olgan `days_vector` özgaruvçisi allaqaçon yaratilgan.
+- `poker_vector` va `roulette_vector` elementlariga nom beriş uçun `days_vector` özgaruvçisidan foydalaning.
 
 `@hint`
-You can use `names(poker_vector) <- days_vector` to set the names of the elements `poker_vector`. Do a similar thing for `roulette_vector`.
+`poker_vector` elementlariga nom beriş uçun `names(poker_vector) <- days_vector` kodidan foydalaning. `roulette_vector` uçun ham şunday qiling.
 
 `@pre_exercise_code`
 ```{r}
@@ -343,7 +343,7 @@ names(roulette_vector) <- days_vector
 
 `@sct`
 ```{r}
-msg <- "Do not changes the predefined variables `poker_vector`, `roulette_vector` or `days_vector`."
+msg <- "Oldindan belgilangan `poker_vector`, `roulette_vector` yoki `days_vector` o‘zgaruvchilarini o‘zgartirmang."
 
 ex() %>% check_object("poker_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -351,17 +351,17 @@ ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(in
 
 ex() %>% check_object("days_vector", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "Make sure that you assign `days_vector` to the names of `poker_vector`.", eq_condition = "equal",)
+ex() %>% check_object("poker_vector") %>% check_equal(incorrect_msg = "`days_vector`ni `poker_vector` nomlariga tayinlaganingizga ishonch hosil qiling.", eq_condition = "equal",)
 
-ex() %>% check_object("roulette_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = "Make sure that you assign `days_vector` to the names of `roulette_vector`.")
+ex() %>% check_object("roulette_vector") %>% check_equal(eq_condition = "equal", incorrect_msg = "`days_vector`ni `roulette_vector` nomlariga tayinlaganingizga ishonch hosil qiling.")
 
 
-success_msg("Nice one! A word of advice: try to avoid code duplication at all times. Continue to the next exercise and learn how to do arithmetic with vectors!")
+success_msg("Barakalla! Maslahat: kodni takrorlashdan doimo qochishga harakat qiling. Keyingi mashqqa o‘ting va vektorlar bilan arifmetik amallarni bajarishni o‘rganing!")
 ```
 
 ---
 
-## Calculating total winnings
+## Umumiy yutuqni hisoblaş
 
 ```yaml
 type: NormalExercise
@@ -371,17 +371,17 @@ skills:
   - 1
 ```
 
-Now that you have the poker and roulette winnings nicely as named vectors, you can start doing some data analytical magic. 
+Endi poker va ruletka yutuqlaringiz nomlangan vektorlar körinişida tayyor. Maʼlumotlarni tahlil qilişni boşlaşingiz mumkin. 
 
-You want to find out the following type of information:
+Siz quyidagilarni bilmoqçisiz:
 
-- How much has been your overall profit or loss per day of the week?
-- Have you lost money over the week in total?
-- Are you winning/losing money on poker or on roulette?
+- Haftaning har bir kunida umumiy foyda yoki zararingiz qança bölgan?
+- Hafta davomida jami pul yöqotdingizmi?
+- Siz pokerda yoki ruletkada pul yutyapsizmi yoki yöqotyapsizmi?
 
-To get the answers, you have to do arithmetic calculations on vectors. 
+Javoblarni topiş uçun vektorlar ustida arifmetik hisoblaşlarni bajariş kerak. 
 
-It is important to know that if you sum two vectors in R, it takes the element-wise sum. For example, the following three statements are completely equivalent:
+Rʼda ikkita vektorni qöşsangiz, ularning mos elementlari qöşilişini biliş muhim. Masalan, quyidagi uçta ifoda aynan bir xil natija beradi:
 
 ```
 c(1, 2, 3) + c(4, 5, 6)
@@ -389,7 +389,7 @@ c(1 + 4, 2 + 5, 3 + 6)
 c(5, 7, 9)
 ```
 
-You can also do the calculations with variables that represent vectors:
+Hisoblaşlarni vektorlarni ifodalovçi özgaruvçilar bilan ham bajarişingiz mumkin:
 
 ```
 a <- c(1, 2, 3) 
@@ -398,11 +398,11 @@ c <- a + b
 ```
 
 `@instructions`
-- Take the sum of the variables `A_vector` and `B_vector` and assign it to `total_vector`.
-- Inspect the result by printing out `total_vector`.
+- `A_vector` va `B_vector` özgaruvçilarini qöşing va natijani `total_vector` ga özlaştiring.
+- `total_vector` ni çap etib, natijani tekşiring.
 
 `@hint`
-Use the `+` operator to sum `A_vector` and `B_vector`. Use `<-` to assign the result to `total_vector`.
+`A_vector` va `B_vector` ni qöşiş uçun `+` operatoridan foydalaning. Natijani `total_vector` ga özlaştiriş uçun `<-` dan foydalaning.
 
 `@pre_exercise_code`
 ```{r}
@@ -435,21 +435,21 @@ total_vector
 
 `@sct`
 ```{r}
-msg <- "Do not change the contents of `A_vector` or `B_vector`!"
+msg <- "`A_vector` yoki `B_vector` tarkibini o‘zgartirmang!"
 ex() %>% check_object("A_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("B_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("total_vector") %>% check_equal(incorrect_msg = "Make sure that `total_vector` contains the sum of `A_vector` and `B_vector`.")
+ex() %>% check_object("total_vector") %>% check_equal(incorrect_msg = "`total_vector` tarkibida `A_vector` va `B_vector` yig‘indisi borligiga ishonch hosil qiling.")
 
-ex() %>% check_output_expr("total_vector", missing_msg = "Don't forget to print out `total_vector`! Simply write `total_vector` on a new line.")
+ex() %>% check_output_expr("total_vector", missing_msg = "`total_vector`ni chiqarishni unutmang! Shunchaki yangi qatorga `total_vector` deb yozing.")
 
-success_msg("Good job! Continue to the next exercise.")
+success_msg("Yaxshi! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Calculating total winnings (2)
+## Umumiy yutuqni hisoblaş (2)
 
 ```yaml
 type: NormalExercise
@@ -459,15 +459,15 @@ skills:
   - 1
 ```
 
-Now you understand how R does arithmetic with vectors, it is time to get those Ferraris in your garage! First, you need to understand what the overall profit or loss per day of the week was. The total daily profit is the sum of the profit/loss you realized on poker per day, and the profit/loss you realized on roulette per day. 
+Endi R vektorlar bilan arifmetik amallarni qanday bajarişini bilasiz, garaşingizga Ferrari qöyiş vaqti keldi! Avval haftaning har bir kunidagi umumiy foyda yoki zararni aniqlaşingiz kerak. Kunlik umumiy natija poker va ruletkada har kuni körgan foyda yoki zararingiz yiğindisidir. 
 
-In R, this is just the sum of `roulette_vector` and `poker_vector`.
+R da bu `roulette_vector` va `poker_vector` yiğindisiga teng.
 
 `@instructions`
-Assign to the variable `total_daily` how much you won or lost on each day in total (poker and roulette combined).
+Har kuni poker va ruletkada jami qança yutganingiz yoki yutqazganingizni `total_daily` özgaruvçisiga özlaştiring.
 
 `@hint`
-Similar to the previous exercise, assign the sum of two vectors to a new variable, `total_daily`.
+Oldingi maşqdagi kabi, ikkita vektor yiğindisini yangi `total_daily` özgaruvçisiga özlaştiring.
 
 `@pre_exercise_code`
 ```{r}
@@ -502,22 +502,22 @@ total_daily <- poker_vector + roulette_vector
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "`poker_vector` va `roulette_vector` ta’riflari hamda nomlarida hech narsani o‘zgartirmang."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal( incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
-ex() %>% check_object("total_daily") %>% check_equal(incorrect_msg = "Make sure that you assign the sum of `poker_vector` and `roulette_vector` to `total_daily`.")
+ex() %>% check_object("total_daily") %>% check_equal(incorrect_msg = "`poker_vector` va `roulette_vector` yig‘indisini `total_daily` ga tayinlaganingizga ishonch hosil qiling.")
 
 
-success_msg("Great! Continue to the next exercise.")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Calculating total winnings (3)
+## Umumiy yutuqni hisoblaş (3)
 
 ```yaml
 type: NormalExercise
@@ -527,21 +527,21 @@ skills:
   - 1
 ```
 
-Based on the previous analysis, it looks like you had a mix of good and bad days. This is not what your ego expected, and you wonder if there may be a very tiny chance you have lost money over the week in total? 
+Oldingi tahlilga köra, sizda ham yaxshi, ham yomon kunlar bölgan kö rinadi. Bu kutganingizdek bölmadi va sizda bir savol tuğildi: hafta davomida umuman olganda pul yutqazgan bölişingiz mumkinmi? 
 
-A function that helps you to answer this question is `sum()`. It calculates the sum of all elements of a vector. For example, to calculate the total amount of money you have lost/won with poker you do: 
+Bu savolga javob topişda `sum()` funksiyasi yordam beradi. U vektorning barça elementlari yiğindisini hisoblaydi. Masalan, pokerda yutgan yoki yutqazgan pulingizni hisoblaş uçun quyidagini bajaring: 
 
 ```
 total_poker <- sum(poker_vector)
 ```
 
 `@instructions`
-- Calculate the total amount of money that you have won/lost with roulette and assign to the variable `total_roulette`.
-- Now that you have the totals for roulette and poker, you can easily calculate `total_week` (which is the sum of all gains and losses of the week).
-- Print out `total_week`.
+- Ruletkada yutgan yoki yutqazgan pulingizni hisoblang va natijani `total_roulette` özgaruvçisiga tayinlang.
+- Endi ruletka va poker böyiça jami natijalarga egasiz, `total_week` qiymatini (hafta davomida yutilgan va yutqazilgan pul yiğindisini) osongina hisoblaysiz.
+- `total_week` qiymatini çi qaring.
 
 `@hint`
-Use the `sum()` function to get the total of the `roulette_vector`. `total_week` is then the sum of `total_roulette` and `total_poker`.
+`roulette_vector` elementlari yiğindisini topiş uçun `sum()` funksiyasidan foydalaning. `total_week` esa `total_roulette` va `total_poker` yiğindisiga teng.
 
 `@pre_exercise_code`
 ```{r}
@@ -594,27 +594,27 @@ total_week
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "`poker_vector` va `roulette_vector` ta’rifiga va nomlanishiga hech qanday o‘zgartirish kiritmang."
 ex()  %>% check_object("days_vector", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 ex() %>% check_object("poker_vector",  undefined_msg = msg, ) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 
-ex() %>% check_object("total_poker") %>% check_equal(incorrect_msg = "Make sure that you assign to `total_poker` the sum of the `poker_vector`.")
+ex() %>% check_object("total_poker") %>% check_equal(incorrect_msg = "`total_poker` ga `poker_vector` yig‘indisini tayinlaganingizga ishonch hosil qiling.")
 
-ex() %>% check_object("total_roulette") %>% check_equal(incorrect_msg = "Make sure that you assign to `total_roulette` the sum of the `roulette_vector`.")
+ex() %>% check_object("total_roulette") %>% check_equal(incorrect_msg = "`total_roulette` ga `roulette_vector` yig‘indisini tayinlaganingizga ishonch hosil qiling.")
 
-ex() %>% check_object("total_week") %>% check_equal(incorrect_msg = "Make sure that you assign to `total_week` the sum of the other two total vectors: `total_roulette` and `total_poker`.")
+ex() %>% check_object("total_week") %>% check_equal(incorrect_msg = "`total_week` ga qolgan ikkita jami vektor: `total_roulette` va `total_poker` yig‘indisini tayinlaganingizga ishonch hosil qiling.")
 
-ex() %>% check_output_expr("total_week", missing_msg = "Don't forget to write `total_week` on a new line to print out the variable.")
+ex() %>% check_output_expr("total_week", missing_msg = "O‘zgaruvchini chop etish uchun `total_week` ni yangi qatorda yozishni unutmang.")
 
-success_msg("Well done. This is pretty bad news...")
+success_msg("Barakalla. Bu ancha yomon xabar...")
 ```
 
 ---
 
-## Comparing total winnings
+## Umumiy yutuqlarni soliştiriş
 
 ```yaml
 type: NormalExercise
@@ -624,17 +624,17 @@ skills:
   - 1
 ```
 
-Oops, it seems like you are losing money. Time to rethink and adapt your strategy! This will require some deeper analysis... 
+Afsuski, pul yutqazayotganga öxşaysiz. Strategiyangizni qayta körib çikiş vaqti keldi! Buning uçun çuqurroq tahlil kerak... 
 
-After a short brainstorm in your hotel's jacuzzi, you realize that a possible explanation might be that your skills in roulette are not as well developed as your skills in poker. So maybe your total gains in poker are higher (or `>` ) than in roulette.
+Mehmonxonangiz jakuzisida biroz öylab, buning bir sababi ruletkadagi mahoratingiz pokerdagidek yaxşi rivojlanmaganida bölişi mumkinligini tuşundingiz. Demak, pokerdagi umumiy yutuğingiz ruletkadagidan köproq (yoki `>` ) bölişi mumkin.
 
 `@instructions`
-- Calculate `total_poker` and `total_roulette` as in the previous exercise. Use the `sum()` function twice.
-- Check if your total gains in poker are higher than for roulette by using a comparison. Simply print out the result of this comparison. What do you conclude, should you focus on roulette or on poker?
+- Avvalgi maşqdagi kabi `total_poker` va `total_roulette` qiymatlarini hisoblang. `sum()` funksiyasidan ikki marta foydalaning.
+- Pokerdagi umumiy yutuğingiz ruletkadagidan köpligini soliştiriş orqali tekşiring. Soliştiriş natijasini çop eting. Qanday xulosaga keldingiz: ruletkaga eʼtibor qaratiş kerakmi yoki pokerga?
 
 `@hint`
-- You partly calculated the answer to this question in the previous exercise already!
-- To check if 6 is larger than 5, you type `6 > 5`. This returns a logical value (`TRUE` or `FALSE`).
+- Bu savolga javobni avvalgi maşqda qisman hisoblagansiz!
+- 6 soni 5 dan kattaligini tekşiriş uçun `6 > 5` deb yozing. Bu mantiqiy qiymat (`TRUE` yoki `FALSE`) qaytaradi.
 
 `@pre_exercise_code`
 ```{r}
@@ -677,7 +677,7 @@ total_poker > total_roulette
 
 `@sct`
 ```{r}
-msg <- "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg <- "`poker_vector` va `roulette_vector` ta’rifiga va nomlanishiga hech qanday o‘zgartirish kiritmang."
 ex()  %>% check_object("days_vector", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector", undefined_msg = msg)  %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
@@ -685,16 +685,16 @@ ex() %>% check_object("poker_vector", undefined_msg = msg)  %>% check_equal(eq_c
 ex() %>% check_object("roulette_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 
-ex()  %>% check_object("total_poker")  %>% check_equal(incorrect_msg = "Make sure that you assign to `total_poker` the sum of the `poker_vector`. Use `sum()`.")
-ex()  %>% check_object("total_roulette")  %>% check_equal(incorrect_msg = "Make sure that you assign to `total_roulette` the sum of the `roulette_vector`. Use `sum()`.")
-ex() %>% check_output_expr("total_poker > total_roulette",missing_msg = "Have you correctly carried out the comparison? To check if `total_poker` is greater than `total_roulette`, you can use `total_poker > total_roulette`.")
+ex()  %>% check_object("total_poker")  %>% check_equal(incorrect_msg = "`total_poker` ga `poker_vector` yig‘indisini tayinlaganingizga ishonch hosil qiling. `sum()` funksiyasidan foydalaning.")
+ex()  %>% check_object("total_roulette")  %>% check_equal(incorrect_msg = "`total_roulette` ga `roulette_vector` yig‘indisini tayinlaganingizga ishonch hosil qiling. `sum()` funksiyasidan foydalaning.")
+ex() %>% check_output_expr("total_poker > total_roulette",missing_msg = "Taqqoslashni to‘g‘ri bajarganingizga ishonch hosil qiling. `total_poker` `total_roulette` dan katta ekanini tekshirish uchun `total_poker > total_roulette` ifodasidan foydalanishingiz mumkin.")
 
-success_msg("Good job! Continue to the next exercise.")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Vector selection: the good times
+## Vektordan tanlaş: yaxşi kunlar
 
 ```yaml
 type: NormalExercise
@@ -704,17 +704,17 @@ skills:
   - 1
 ```
 
-Your hunch seemed to be right. It appears that the poker game is more your cup of tea than roulette. 
+Taxminingiz töğri kö- rinadi. Ruletkadan köra poker sizga köproq mos ekan. 
 
-Another possible route for investigation is your performance at the beginning of the working week compared to the end of it. You did have a couple of Margarita cocktails at the end of the week... 
+Yana bir yöl – iş haftasining boşidagi natijalaringizni hafta oxiridagilar bilan taqqoslaş. Axir hafta oxirida bir neçta Margarita kokteyli içgandingiz... 
 
-To answer that question, you only want to focus on a selection of the `total_vector`. In other words, our goal is to select specific elements of the vector. To select elements of a vector (and later matrices, data frames, ...), you can use square brackets. Between the square brackets, you indicate what elements to select. For example, to select the first element of the vector, you type `poker_vector[1]`. To select the second element of the vector, you type `poker_vector[2]`, etc. Notice that the first element in a vector has index 1, not 0 as in many other programming languages.
+Buni tekşiriş uçun `total_vector` vektorining faqat bir qismiga eʼtibor qaratasiz. Yaʼni maqsadimiz vektorning muayyan elementlarini tanlaşdir. Vektor elementlarini (keyinroq esa matritsa, maʼlumotlar freymi va boşqalarni) tanlaş uçun kvadrat qavslardan foydalanasiz. Qavslar içida qaysi elementlarni tanlaşni körsatasiz. Masalan, vektorning birinçi elementini tanlaş uçun `poker_vector[1]` deb yozasiz. Ikkinçi elementini tanlaş uçun `poker_vector[2]` deb yozasiz va hokazo. Eʼtibor bering, vektorning birinçi elementi indeksi köp dasturlaş tillaridagidek 0 emas, balki 1 ga teng.
 
 `@instructions`
-Assign the poker results of <span translate="no">Wednesday</span> to the variable `poker_wednesday`.
+<span translate="no">Wednesday</span> kungi poker natijasini `poker_wednesday` özgaruvçisiga özlaş DONT.
 
 `@hint`
-Wednesday is the third element of `poker_vector`, and can thus be selected with `poker_vector[3]`.
+Çorşanba `poker_vector` vektorining uçinçi elementi, şuning uçun uni `poker_vector[3]` bilan tanlaş mumkin.
 
 `@pre_exercise_code`
 ```{r}
@@ -749,22 +749,22 @@ poker_wednesday <- poker_vector[3]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "`poker_vector` va `roulette_vector` ta’rifi va nomlanishida hech narsani o‘zgartirmang."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("poker_wednesday", undefined_msg = "Please make sure to define a variable `poker_wednesday`.") %>% check_equal(incorrect_msg = "It looks like `poker_wednesday` does not contain the correct value of the `poker_vector`.")
+ex() %>% check_object("poker_wednesday", undefined_msg = "`poker_wednesday` o‘zgaruvchisini aniqlaganingizga ishonch hosil qiling.") %>% check_equal(incorrect_msg = "`poker_wednesday` o‘zgaruvchisida `poker_vector` uchun to‘g‘ri qiymat yo‘q shekilli.")
 
 
-success_msg("Great! R also makes it possible to select multiple elements from a vector at once. Learn how in the next exercise!")
+success_msg("Ajoyib! R vektordan bir vaqtning o‘zida bir nechta elementni tanlash imkonini ham beradi. Buni keyingi mashqda o‘rganing!")
 ```
 
 ---
 
-## Vector selection: the good times (2)
+## Vektordan tanlaş: omadli kunlar (2)
 
 ```yaml
 type: NormalExercise
@@ -774,19 +774,19 @@ skills:
   - 1
 ```
 
-How about analyzing your midweek results? 
+Hafta örtasidagi natijalaringizni tahlil qilsak-çi? 
 
-To select multiple elements from a vector, you can add square brackets at the end of it. You can indicate between the brackets what elements should be selected. For example: suppose you want to select the first and the fifth day of the week: use the vector `c(1, 5)` between the square brackets. For example, the code below selects the first and fifth element of `poker_vector`:
+Vektordan bir neçta elementni tanlaş uçun uning oxiriga kvadrat qavslar qöyiş mumkin. Qavslar içida qaysi elementlarni tanlaş kerakligini körsatasiz. Masalan, haftaning birinçi va beşinçi kunlarini tanlamoqçi bölsangiz, kvadrat qavslar içida `c(1, 5)` vektoridan foydalaning. Quyidagi kod `poker_vector` vektorining birinçi va beşinçi elementlarini tanlaydi:
 
 ```
 poker_vector[c(1, 5)]
 ```
 
 `@instructions`
-Assign the poker results of <span translate="no">Tuesday, Wednesday</span> and <span translate="no">Thursday</span> to the variable `poker_midweek`.
+<span translate="no">Tuesday, Wednesday</span> va <span translate="no">Thursday</span> kunlaridagi poker natijalarini `poker_midweek` özgaruvçisiga tayinlang.
 
 `@hint`
-Use the vector `c(2, 3, 4)` between square brackets to select the correct elements of `poker_vector`.
+`poker_vector` vektorining kerakli elementlarini tanlaş uçun kvadrat qavslar içida `c(2, 3, 4)` vektoridan foydalaning.
 
 `@pre_exercise_code`
 ```{r}
@@ -821,21 +821,21 @@ poker_midweek <- poker_vector[c(2, 3, 4)]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "`poker_vector` va `roulette_vector` ta’rifi va nomlanishiga oid hech narsani o‘zgartirmang."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("poker_midweek") %>% check_equal(incorrect_msg = "It looks like `poker_midweek` does not contain the correct values from `poker_vector`. You can use the vector `c(2, 3, 4)` inside square brackets.")
+ex() %>% check_object("poker_midweek") %>% check_equal(incorrect_msg = "`poker_midweek` ichida `poker_vector`dan olingan to‘g‘ri qiymatlar yo‘q shekilli. Kvadrat qavslar ichida `c(2, 3, 4)` vektoridan foydalanishingiz mumkin.")
 
-success_msg("Well done! Continue to the next exercise to specialize in vector selection some more!");
+success_msg("Barakalla! Vektor elementlarini tanlash bo‘yicha yanada ko‘proq mahorat oshirish uchun keyingi mashqqa o‘ting!");
 ```
 
 ---
 
-## Vector selection: the good times (3)
+## Vektordan tanlaş: yaxşi kunlar (3)
 
 ```yaml
 type: NormalExercise
@@ -845,15 +845,15 @@ skills:
   - 1
 ```
 
-Selecting multiple elements of `poker_vector` with `c(2, 3, 4)` is not very convenient. Statisticians created an easier way to do this: `c(2, 3, 4)` can be abbreviated to`2:4`, which generates a vector with all natural numbers from 2 up to 4.
+`c(2, 3, 4)` yordamida `poker_vector` dan bir neçta elementni tanlaş unçalik qulay emas. Statistiklar buning osonroq usulini yaratgan: `c(2, 3, 4)` ni `2:4` deb qisqartiriş mumkin. Bu 2 dan 4 gaça bölgan barça natural sonlardan iborat vektor yaratadi.
 
-So, another way to find the mid-week results is `poker_vector[2:4]`. Notice how the vector `2:4` is placed between the square brackets to select element 2 up to 4.
+Demak, hafta örtasidagi natijalarni topişning yana bir usuli – `poker_vector[2:4]`. 2-elementdan 4-elementgaça tanlaş uçun `2:4` vektori kvadrat qavslar orasiga joylaştirilganiga eʼtibor bering.
 
 `@instructions`
-Assign to `roulette_selection_vector` the roulette results from <span translate="no">Tuesday</span> up to <span translate="no">Friday</span>; make use of `:` if it makes things easier for you.
+<span translate="no">Tuesday</span> dan <span translate="no">Friday</span> gaça bölgan ruletka natijalarini `roulette_selection_vector` ga oʼzlaştiring; qulay bölsa, `:` dan foydalaning.
 
 `@hint`
-Assign a selection of `roulette_vector` to `roulette_selection_vector` by placing `2:5` between square brackets.
+Kvadrat qavslar orasiga `2:5` ni yozib, `roulette_vector` dan tanlangan elementlarni `roulette_selection_vector` ga oʼzlaştiring.
 
 `@pre_exercise_code`
 ```{r}
@@ -888,21 +888,21 @@ roulette_selection_vector <- roulette_vector[2:5]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "`poker_vector` ва `roulette_vector` таърифи ва номланишига оид ҳеч нарсани ўзгартирманг."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal( eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("roulette_selection_vector", undefined_msg = "Please make sure to define a variable `roulette_selection_vector`.") %>% check_equal(incorrect_msg = "It looks like `roulette_selection_vector` does not contain the correct selection from `roulette_vector`. Make sure to to use the right indexes.")
+ex() %>% check_object("roulette_selection_vector", undefined_msg = "`roulette_selection_vector` ўзгарувчисини таърифлаганингизга ишонч ҳосил қилинг.") %>% check_equal(incorrect_msg = "`roulette_selection_vector` ўзгарувчиси `roulette_vector`дан тўғри танловни ўз ичига олмаганга ўхшайди. Тўғри индекслардан фойдаланганингизга ишонч ҳосил қилинг.")
 
-success_msg("Awesome! The colon operator is extremely useful and very often used in R programming, so remember it well. Proceed to the next exercise.")
+success_msg("Аъло! Икки нуқта оператори жуда фойдали ва R дастурлашда жуда кўп ишлатилади, шунинг учун уни яхшилаб эслаб қолинг. Кейинги машққа ўтинг.")
 ```
 
 ---
 
-## Vector selection: the good times (4)
+## Vektor elementlarini tanlaş: omadli kunlar (4)
 
 ```yaml
 type: NormalExercise
@@ -912,27 +912,27 @@ skills:
   - 1
 ```
 
-Another way to tackle the previous exercise is by using the names of the vector elements (<span translate="no">Monday, Tuesday,</span> ...) instead of their numeric positions. For example, 
+Oldingi maşqni yeçişning yana bir yöli – vektor elementlarini raqamli örinlari örniga ularning nomlari (<span translate="no">Monday, Tuesday,</span> ...) yordamida tanlaşdir. Masalan, 
 
 ```
 poker_vector["Monday"]
 ```
 
-will select the first element of `poker_vector` since `"Monday"` is the name of that first element.
+`poker_vector` ning birinçi elementini tanlaydi, çunki `"Monday"` – şu elementning nomi.
 
-Just like you did in the previous exercise with numerics, you can also use the element names to select multiple elements, for example: 
+Oldingi maşqda raqamlar yordamida bir neçta elementni tanlaganingiz kabi, buni element nomlari yordamida ham bajarişingiz mumkin, masalan: 
 
 ```
 poker_vector[c("Monday","Tuesday")]
 ```
 
 `@instructions`
-- Select the first three elements in `poker_vector` by using their names: `"Monday"`, `"Tuesday"` and `"Wednesday"`. Assign the result of the selection to `poker_start`.
-- Calculate the average of the values in `poker_start` with the `mean()` function. Simply print out the result so you can inspect it.
+- `poker_vector` ning dastlabki uçta elementini nomlari orqali tanlang: `"Monday"`, `"Tuesday"` va `"Wednesday"`. Natijani `poker_start` ga özlaştiring.
+- `mean()` funksiyasi yordamida `poker_start` dagi qiymatlar örtaçasini hisoblang. Natijani köriş uçun uni çop eting.
 
 `@hint`
-- You can use `c("Monday", "Tuesday", "Wednesday")` inside square brackets to subset `poker_vector` appropriately.
-- You can use `mean(poker_start)` to get the mean of the elements in `poker_start`. You do not need the mean of all poker elements, but only of the first three days.
+- `poker_vector` elementlarini tanlaş uçun kvadrat qavslar içida `c("Monday", "Tuesday", "Wednesday")` dan foydalaning.
+- `poker_start` elementlari örtaçasini topiş uçun `mean(poker_start)` dan foydalaning. Sizga poker böyiça barça elementlarning emas, faqat dastlabki uç kunning örtaçasi kerak.
 
 `@pre_exercise_code`
 ```{r}
@@ -973,23 +973,23 @@ mean(poker_start)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "`poker_vector` va `roulette_vector` ta’riflari va nomlariga oid hech narsani o‘zgartirmang."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("poker_start") %>% check_equal(incorrect_msg = "It looks like `poker_start` does not contain the first three values of `poker_vector`. You can use `c(\"Monday\", \"Tuesday\", \"Wednesday\")` inside square brackets to do this.")
+ex() %>% check_object("poker_start") %>% check_equal(incorrect_msg = "`poker_start` ichida `poker_vector` ning dastlabki uchta qiymati yo‘qdek ko‘rinadi. Buni amalga oshirish uchun kvadrat qavslar ichida `c(\"Monday\", \"Tuesday\", \"Wednesday\")` dan foydalanishingiz mumkin.")
 
-ex() %>% check_output_expr("mean(poker_start)", missing_msg = "Have you correctly calculated the average of the values in `poker_start` and printed it out? Use `mean(poker_start)`.")
+ex() %>% check_output_expr("mean(poker_start)", missing_msg = "`poker_start` dagi qiymatlarning o‘rtachasini to‘g‘ri hisoblab, chop etdingizmi? `mean(poker_start)` dan foydalaning.")
 
-success_msg("Good job! Apart from subsetting vectors by index or by name, you can also subset vectors by comparison. The next exercises will show you how!")
+success_msg("Barakalla! Vektorlarni indeks yoki nom bo‘yicha ajratib olishdan tashqari, ularni taqqoslash orqali ham ajratib olishingiz mumkin. Keyingi mashqlarda buni qanday qilish ko‘rsatiladi!")
 ```
 
 ---
 
-## Selection by comparison - Step 1
+## Taqqoslaş orqali tanlaş - 1-qadam
 
 ```yaml
 type: NormalExercise
@@ -999,32 +999,32 @@ skills:
   - 1
 ```
 
-By making use of comparison operators, we can approach the previous question in a more proactive way. 
+Taqqoslaş operatorlari yordamida oldingi savolga faolroq yondaşişimiz mumkin. 
 
-The (logical) comparison operators known to R are:
+Rʼda quyidagi (mantiqiy) taqqoslaş operatorlari mavjud:
 
-- `<` for less than
-- `>` for greater than
-- `<=` for less than or equal to
-- `>=` for greater than or equal to
-- `==` for equal to each other
-- `!=` not equal to each other
+- `<` kiçik
+- `>` katta
+- `<=` kiçik yoki teng
+- `>=` katta yoki teng
+- `==` teng
+- `!=` teng emas
 
-As seen in the previous chapter, stating `6 > 5` returns `TRUE`. The nice thing about R is that you can use these comparison operators also on vectors. For example:
+Oldingi bobda körganimizdek, `6 > 5` ifodasi `TRUE` qaytaradi. Rʼning qulay tomoni şundaki, bu taqqoslaş operatorlarini vektorlarda ham işlatiş mumkin. Masalan:
 
 ```
 c(4, 5, 6) > 5
 [1] FALSE FALSE TRUE
 ```
 
-This command tests for every element of the vector if the condition stated by the comparison operator is `TRUE` or `FALSE`.
+Bu buyruq vektorning har bir elementi uçun taqqoslaş operatori bildirgan şart `TRUE` yoki `FALSE` ekanini tekşiradi.
 
 `@instructions`
-- Check which elements in `poker_vector` are positive (i.e. > 0) and assign this to `selection_vector`. 
-- Print out `selection_vector` so you can inspect it. The printout tells you whether you won (`TRUE`) or lost (`FALSE`) any money for each day.
+- `poker_vector` vektorining qaysi elementlari musbat ekanini (yaʼni > 0) tekşiring va natijani `selection_vector` ga saqlang. 
+- Natijani körib çiqiş uçun `selection_vector` ni ekranga chiqaring. Natija har bir kun pul yutganingizni (`TRUE`) yoki yutqazganingizni (`FALSE`) körsatadi.
 
 `@hint`
-In order to check for which days your poker gains are positive, R should check for each element of `poker_vector` whether it is larger than zero. `some_vector > 0` is the way to tell R what you are after.
+Pokerda qaysi kunlari foyda körganingizni aniqlaş uçun R `poker_vector` vektorining har bir elementi noldan kattaligini tekşirişi kerak. Buni Rʼga bildiriş uçun `some_vector > 0` ifodasidan foydalaning.
 
 `@pre_exercise_code`
 ```{r}
@@ -1065,23 +1065,23 @@ selection_vector
 
 `@sct`
 ```{r}
-msg <- "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg <- "`poker_vector` va `roulette_vector` ta’rifini hamda nomlanishini o‘zgartirmang."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "It looks like `selection_vector` does not contain the correct result. Remember that R uses element wise operations for vectors.")
+ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "`selection_vector` to‘g‘ri natijani o‘z ichiga olmaganga o‘xshaydi. R vektorlar uchun elementlar bo‘yicha amallardan foydalanishini yodda tuting.")
 
-ex() %>% check_output_expr("selection_vector", missing_msg = "Don't forget to print out `selection_vector` by writing the variable name on a new line.")
+ex() %>% check_output_expr("selection_vector", missing_msg = "`selection_vector`ni chiqarishni unutmang: buning uchun o‘zgaruvchi nomini yangi qatorga yozing.")
 
-success_msg("Great!")
+success_msg("Ajoyib!")
 ```
 
 ---
 
-## Selection by comparison - Step 2
+## Taqqoslaş orqali tanlaş - 2-qadam
 
 ```yaml
 type: NormalExercise
@@ -1091,23 +1091,23 @@ skills:
   - 1
 ```
 
-Working with comparisons will make your data analytical life easier. Instead of selecting a subset of days to investigate yourself (like before), you can simply ask R to return only those days where you realized a positive return for poker. 
+Taqqoslaşlardan foydalanış maʼlumotlar tahlilini osonlaştiradi. Kunlarning bir qismini avvalgidek özingiz tanlab tekşiriş örniga, Rʼdan faqat pokerda foyda körgan kunlaringizni qaytarişni söraşingiz mumkin. 
 
-In the previous exercises you used `selection_vector <- poker_vector > 0` to find the days on which you had a positive poker return. Now, you would like to know not only the days on which you won, but also how much you won on those days. 
+Oldingi maşqlarda pokerda foyda körgan kunlaringizni topiş uçun `selection_vector <- poker_vector > 0` dan foydalandingiz. Endi esa nafaqat qaysi kunlari, balki oşa kunlarda qança pul yutganingizni ham bilmoqçisiz. 
 
-You can select the desired elements, by putting `selection_vector` between the square brackets that follow `poker_vector`:
+Kerakli elementlarni tanlaş uçun `selection_vector` ni `poker_vector` dan keyingi kvadrat qavslar i çiga yozing:
 
 ```
 poker_vector[selection_vector]
 ```
 
-R knows what to do when you pass a logical vector in square brackets: it will only select the elements that correspond to `TRUE` in `selection_vector`.
+Kvadrat qavslar içida mantiqiy vektor berilsa, R nima qilişni biladi: u faqat `selection_vector` da `TRUE` qiymatiga mos keladigan elementlarni tanlaydi.
 
 `@instructions`
-Use `selection_vector` in square brackets to assign the amounts that you won on the profitable days to the variable `poker_winning_days`.
+Foyda körgan kunlaringizda yutgan summalarni `poker_winning_days` özgaruvçisiga tayinlaş uçun kvadrat qavslar içida `selection_vector` dan foydalaning.
 
 `@hint`
-Use `poker_vector[selection_vector]` to select the desired elements from `poker_vector`, and assign the result to `poker_winning_days`.
+`poker_vector` vektoridan kerakli elementlarni tanlaş uçun `poker_vector[selection_vector]` dan foydalaning va natijani `poker_winning_days` ga tayinlang.
 
 `@pre_exercise_code`
 ```{r}
@@ -1148,23 +1148,23 @@ poker_winning_days <- poker_vector[selection_vector]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "`poker_vector` va `roulette_vector` ta’rifi va nomlanishiga hech qanday o‘zgartirish kiritmang."
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("poker_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
 ex() %>% check_object("roulette_vector",  undefined_msg = msg) %>% check_equal(eq_condition = "equal",incorrect_msg = msg)
 
-ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "Don't change the way `selection_vector` is calculated.")
+ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "`selection_vector` qanday hisoblanishini o‘zgartirmang.")
 
-ex() %>% check_object("poker_winning_days") %>% check_equal(incorrect_msg = "It looks like `poker_winning_days` does not contain the correct result. Use `poker_vector[selection_vector]`.")
+ex() %>% check_object("poker_winning_days") %>% check_equal(incorrect_msg = "`poker_winning_days` to‘g‘ri natijani o‘z ichiga olmaganga o‘xshaydi. `poker_vector[selection_vector]` dan foydalaning.")
 
-success_msg("Good job! Continue to the next exercise.")
+success_msg("Barakalla! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Advanced selection
+## Murakkab tanlaş
 
 ```yaml
 type: NormalExercise
@@ -1174,14 +1174,14 @@ skills:
   - 1
 ```
 
-Just like you did for poker, you also want to know those days where you realized a positive return for roulette.
+Pokerdagi kabi, ruletkada ham qaysi kunlari foyda körganingizni bilmoqçisiz.
 
 `@instructions`
-- Create the variable `selection_vector`, this time to see if you made profit with roulette for different days.
-- Assign the amounts that you made on the days that you ended positively for roulette to the variable `roulette_winning_days`. This vector thus contains the positive winnings of `roulette_vector`.
+- Turli kunlarda ruletkadan foyda körganingizni aniqlaş uçun `selection_vector` özgaruvçisini yarating.
+- Ruletkada foyda körgan kunlaringizdagi yutuq miqdorlarini `roulette_winning_days` özgaruvçisiga özlaştiring. Bu vektorda `roulette_vector` vektoridagi musbat yutuqlar saqlanadi.
 
 `@hint`
-Once you've correctly calculated `selection_vector`, you can again use `roulette_vector[selection_vector]` to select the positive results from `roulette_vector`.
+`selection_vector` vektorini töğri hisoblaganingizdan söng, `roulette_vector` vektoridagi musbat natijalarni tanlaş uçun yana `roulette_vector[selection_vector]` ifodasidan foydalaning.
 
 `@pre_exercise_code`
 ```{r}
@@ -1222,7 +1222,7 @@ roulette_winning_days <- roulette_vector[selection_vector]
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition and naming of `poker_vector` and `roulette_vector`."
+msg = "`poker_vector` va `roulette_vector` ta’riflari yoki nomlanishida hech narsani o‘zgartirmang."
 
 ex() %>% check_object("days_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
@@ -1230,10 +1230,10 @@ ex() %>% check_object("poker_vector", undefined_msg = msg) %>% check_equal(eq_co
 
 ex() %>% check_object("roulette_vector", undefined_msg = msg) %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 
-ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "It looks like `selection_vector` does not contain the correct result. Use `roulette_vector > 0`.")
+ex() %>% check_object("selection_vector") %>% check_equal(incorrect_msg = "`selection_vector` to‘g‘ri natijani o‘z ichiga olmayotganga o‘xshaydi. `roulette_vector > 0` dan foydalaning.")
 
-ex() %>% check_object("roulette_winning_days") %>% check_equal(incorrect_msg = "It looks like `roulette_winning_days` does not contain the correct result. Use `roulette_vector[selection_vector]`.")
+ex() %>% check_object("roulette_winning_days") %>% check_equal(incorrect_msg = "`roulette_winning_days` to‘g‘ri natijani o‘z ichiga olmayotganga o‘xshaydi. `roulette_vector[selection_vector]` dan foydalaning.")
 
 
-success_msg("Great! This exercise concludes the chapter on vectors. The next chapter will introduce you to the two-dimensional version of vectors: matrices.")
+success_msg("Ajoyib! Bu mashq vektorlar haqidagi bobni yakunlaydi. Keyingi bobda siz vektorlarning ikki o‘lchovli shakli — matritsalar bilan tanishasiz.")
 ```

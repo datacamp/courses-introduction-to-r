@@ -1,14 +1,14 @@
 ---
-title_meta: Chapter 1
-title: Intro to basics
+title_meta: 1-bob
+title: Asoslarga kiris
 description: >-
-  Take your first steps with R. In this chapter, you will learn how to use the
-  console as a calculator and how to assign variables. You will also get to know
-  the basic data types in R. Let's get started.
+  R bilan ilk qadamlaringizni qöying. Bu bobda konsoldan kalkulyator sifatida
+  foydalanişni va özgaruvçilarga qiymat berişni örganasiz. Şuningdek, Rʼdagi
+  asosiy maʼlumot turlari bilan tanişasiz. Keling, boşlaymiz.
 free_preview: true
 ---
 
-## How it works
+## Bu qanday işlaydi
 
 ```yaml
 type: NormalExercise
@@ -18,18 +18,18 @@ skills:
   - 1
 ```
 
-In the editor, you should type R code to solve the exercises. When you submit your code, every line of code is interpreted and executed by R and you get a message whether or not your code was correct. The output of your R code is shown in the console.
+Maşqlarni yeçiş uçun muharrirga R kodini yozasiz. Kodni yuborganingizda, R har bir qatorni talqin qilib bajaradi va kodingiz töğri yoki notöğri ekani haqida xabar olasiz. R kodingizning natijasi konsolda körsatiladi.
 
-R makes use of the `#` sign to add comments, so that you and others can understand what the R code is about. Just like Twitter! Comments are not run as R code, so they will not influence your result. For example, <span translate="no">_Calculate 3 + 4_</span> in the editor is a comment.
+R kod nima haqdaligini siz va boşqalar tuşunişi uçun izoh qöşişda `#` belgisidan foydalanadi. Xuddi Twitterʼdagi kabi! Izohlar R kodi sifatida bajarilmaydi, şuning uçun natijaga taʼsir qilmaydi. Masalan, muharrirdagi <span translate="no">_Calculate 3 + 4_</span> izohdir.
 
-You can also execute R commands straight in the console. This is a good way to experiment with R code, as your submission is not checked for correctness.
+R buyruqlarini bevosita konsolda ham bajariş mumkin. Bu R kodi bilan tajriba qilişning yaxşi usuli, çunki bunda kodingiz töğriligi tekşirilmaydi.
 
 `@instructions`
-- In the editor there is already some sample code. Can you see which lines are actual R code and which are comments?
-- Add a line of code that calculates the sum of 6 and 12, and submit your code.
+- Muharrirda namuna kodi bor. Qaysi qatorlar R kodi, qaysilari esa izoh ekanini ajrata olasizmi?
+- 6 va 12 yiğindisini hisoblaydigan kod qatorini qöşing va kodingizni yuboring.
 
 `@hint`
-Just add a line of R code that calculates the sum of 6 and 12, just like the example in the sample code!
+Namuna kodidagi kabi 6 va 12 yiğindisini hisoblaydigan R kodi qatorini qöşing!
 
 `@pre_exercise_code`
 ```{r}
@@ -57,14 +57,14 @@ Just add a line of R code that calculates the sum of 6 and 12, just like the exa
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("18", missing_msg = "Make sure to add `6 + 12` on a new line. Do not start the line with a `#`, otherwise your R code is not executed!")
+ex() %>% check_output_expr("18", missing_msg = "`6 + 12` ni yangi satrga qo‘shganingizga ishonch hosil qiling. Satrni `#` bilan boshlamang, aks holda R kodingiz bajarilmaydi!")
 
-success_msg("Awesome! See how the console shows the result of the R code you submitted? Now that you're familiar with the interface, let's get down to R business!")
+success_msg("Ajoyib! Siz yuborgan R kodining natijasi konsolda ko‘rinayotganini ko‘ryapsizmi? Endi interfeys bilan tanishib oldingiz, keling, R bilan ishlashga kirishamiz!")
 ```
 
 ---
 
-## Arithmetic with R
+## R da arifmetik amallar
 
 ```yaml
 type: NormalExercise
@@ -74,30 +74,30 @@ skills:
   - 1
 ```
 
-In its most basic form, R can be used as a simple calculator. Consider the following arithmetic operators:
+R dan eng oddiy kalkulyator sifatida foydalaniş mumkin. Quyidagi arifmetik operatorlarni körib çiqing:
 
-- Addition: `+`
-- Subtraction: `-`
-- Multiplication: `*`
-- Division: `/`
-- Exponentiation: `^`
+- Qöşiş: `+`
+- Ayiriş: `-`
+- Köpaytiriş: `*`
+- Böliş: `/`
+- Darajaga kötariş: `^`
 - Modulo: `%%`
 
-The last two might need some explaining:
+Oxirgi ikkitasiga izoh beriş kerak:
 
-- The `^` operator raises the number to its left to the power of the number to its right: for example `3^2` is 9.
-- The modulo returns the remainder of the division of the number to the left by the number on its right, for example 5 modulo 3 or `5 %% 3` is 2.
+- `^` operatori çap tomonidagi sonni öng tomonidagi son darajasiga köt aradi: masalan, `3^2` natijasi 9 ga teng.
+- Modulo çap tomonidagi sonni öng tomonidagi songa böl işdan qolgan qoldiqni qaytaradi. Masalan, 5 modulo 3 yoki `5 %% 3` natijasi 2 ga teng.
 
-With this knowledge, follow the instructions to complete the exercise.
+Endi bu bilimlardan foydalanib, maşqni bajar iş uçun körsatmalarga amal qiling.
 
 `@instructions`
-- Type `2^5` in the editor to calculate 2 to the power 5.
-- Type `28 %% 6` to calculate 28 modulo 6.
-- Submit the answer and have a look at the R output in the console.
-- Note how the `#` symbol is used to add comments on the R code.
+- 2 ning 5-darajasini hisoblaş uçun muharrirga `2^5` deb yozing.
+- 28 modulo 6 ni hisoblaş uçun `28 %% 6` deb yozing.
+- Javobni yuboring va konsolda R çiqargan natijani köring.
+- R kodiga izoh qöşiş uçun `#` belgisi qanday işlatilganiga eʼtibor bering.
 
 `@hint`
-Another example of the modulo operator: `9 %% 2` equals `1`.
+Modulo operatoriga yana bir misol: `9 %% 2` natijasi `1` ga teng.
 
 `@pre_exercise_code`
 ```{r}
@@ -148,16 +148,16 @@ Another example of the modulo operator: `9 %% 2` equals `1`.
 
 `@sct`
 ```{r}
-msg = "Do not remove the other arithmetic examples!"
-ex() %>% check_output_expr("2^5", missing_msg = "The exponentiation example is not correct. Write `2 ^ 5` on a new line.")
+msg = "Boshqa arifmetik misollarni olib tashlamang!"
+ex() %>% check_output_expr("2^5", missing_msg = "Darajaga oshirish misoli noto‘g‘ri. Yangi satrga `2 ^ 5` deb yozing.")
 
-ex() %>% check_output_expr("28 %% 6", missing_msg = "There seems to be an issue with the modulo example. Write `28 %% 6` on a new line.")
-success_msg("Great! Head over to the next exercise.")
+ex() %>% check_output_expr("28 %% 6", missing_msg = "Modul misolida xatolik bor. Yangi satrga `28 %% 6` deb yozing.")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Variable assignment
+## Özgaruvçiga qiymat beriş
 
 ```yaml
 type: NormalExercise
@@ -167,21 +167,21 @@ skills:
   - 1
 ```
 
-A basic concept in (statistical) programming is called a **variable**. 
+(Statistik) dasturlaşning asosiy tuşunçalaridan biri **özgaruvçi**dir. 
 
-A variable allows you to store a value (e.g. 4) or an object (e.g. a function description) in R. You can then later use this variable's name to easily access the value or the object that is stored within this variable. 
+Özgaruvçi Rʼda qiymatni (masalan, 4) yoki obyektni (masalan, funksiya tavsifini) saqlaş imkonini beradi. Keyinçalik özgaruvçi nomi orqali unda saqlangan qiymat yoki obyektdan osongina foydalanishingiz mumkin. 
 
-You can assign a value 4 to a variable `my_var` with the command
+`my_var` özgaruvçisiga 4 qiymatini quyidagi buyruq bilan berişingiz mumkin:
 
 ```
 my_var <- 4
 ```
 
 `@instructions`
-Over to you: complete the code in the editor such that it assigns the value 42 to the variable `x` in the editor. Submit the answer. Notice that when you ask R to print `x`, the value 42 appears.
+Endi navbat sizga: editordagi kodni `x` özgaruvçisiga 42 qiymatini beradigan qilib töldiring. Javobni yuboring. Rʼdan `x` qiymatini çiqarişni söraganingizda, 42 qiymati paydo bölişiga eʼtibor bering.
 
 `@hint`
-Look at how the value 4 was assigned to `my_var` in the exercise's assignment. Do the exact same thing in the editor, but now assign 42 to the variable `x`.
+Maşq topshiriğida `my_var`ʼga 4 qiymati qanday berilganiga qarang. Editorda ham xuddi şunday qiling, lekin bu safar `x` özgaruvçisiga 42 qiymatini bering.
 
 `@pre_exercise_code`
 ```{r}
@@ -208,14 +208,14 @@ x
 
 `@sct`
 ```{r}
-ex() %>% check_object("x", undefined_msg = "Make sure to define a variable `x`.")  %>% check_equal(incorrect_msg = "Make sure that you assign the correct value to `x`.")
+ex() %>% check_object("x", undefined_msg = "`x` o‘zgaruvchisini aniqlaganingizga ishonch hosil qiling.")  %>% check_equal(incorrect_msg = "`x` ga to‘g‘ri qiymatni tayinlaganingizga ishonch hosil qiling.")
 
-success_msg("Good job! Have you noticed that R does not print the value of a variable to the console when you did the assignment? `x <- 42` did not generate any output, because R assumes that you will be needing this variable in the future. Otherwise you wouldn't have stored the value in a variable in the first place, right? Proceed to the next exercise!")
+success_msg("Barakalla! Qiymatni tayinlaganingizda R o‘zgaruvchi qiymatini konsolga chiqarmasligini payqadingizmi? `x <- 42` hech qanday chiqish bermadi, chunki R bu o‘zgaruvchi sizga kelajakda kerak bo‘ladi deb hisoblaydi. Aks holda, qiymatni o‘zgaruvchida saqlamagan bo‘lardingiz, to‘g‘rimi? Keyingi mashqqa o‘ting!")
 ```
 
 ---
 
-## Variable assignment (2)
+## O'zgaruvchiga qiymat o'zlashtirish (2)
 
 ```yaml
 type: NormalExercise
@@ -225,15 +225,15 @@ skills:
   - 1
 ```
 
-Suppose you have a fruit basket with five apples. As a data analyst in training, you want to store the number of apples in a variable with the name `my_apples`.
+Faraz qiling, meva savatingizda beshta olma bor. Siz maʼlumotlar tahlilini o'rganayotgan mutaxassis sifatida olmalar sonini `my_apples` nomli o'zgaruvchida saqlamoqchisiz.
 
 `@instructions`
-- Type the following code in the editor: `my_apples <- 5`. This will assign the value 5 to `my_apples`.
-- Type: `my_apples` below the second comment. This will print out the value of `my_apples`.
-- Submit your answer, and look at the output: you see that the number 5 is printed. So R now links the variable `my_apples` to the value 5.
+- Editorga quyidagi kodni yozing: `my_apples <- 5`. Bu `my_apples` o'zgaruvchisiga 5 qiymatini o'zlashtiradi.
+- Ikkinchi izoh ostiga `my_apples` deb yozing. Bu `my_apples` qiymatini ekranga chiqaradi.
+- Javobingizni yuboring va natijaga qarang: ekranda 5 soni chiqqanini ko'rasiz. Demak, R endi `my_apples` o'zgaruvchisini 5 qiymati bilan bog'laydi.
 
 `@hint`
-Remember that if you want to assign a number or an object to a variable in R, you can make use of the assignment operator `<-`. Alternatively, you can use `=`, but `<-` is widely preferred in the R community.
+Esda tuting, Rʼda son yoki obyektni o'zgaruvchiga o'zlashtirish uchun `<-` o'zlashtirish operatoridan foydalanishingiz mumkin. Buning uchun `=` ham ishlatiladi, ammo R hamjamiyatida `<-` afzal ko'riladi.
 
 `@pre_exercise_code`
 ```{r}
@@ -260,16 +260,16 @@ my_apples
 
 `@sct`
 ```{r}
-ex() %>% check_object("my_apples", undefined_msg = "Please make sure to define a variable `my_apples`.") %>% check_equal(incorrect_msg = "Make sure that you assign the correct value to `my_apples`.")
+ex() %>% check_object("my_apples", undefined_msg = "`my_apples` o‘zgaruvchisini aniqlaganingizga ishonch hosil qiling.") %>% check_equal(incorrect_msg = "`my_apples` o‘zgaruvchisiga to‘g‘ri qiymatni tayinlaganingizga ishonch hosil qiling.")
 
-ex() %>% check_output_expr("my_apples", missing_msg = "Have you explicitly told R to print out the `my_apples` variable to the console?")
+ex() %>% check_output_expr("my_apples", missing_msg = "R ga `my_apples` o‘zgaruvchisini konsolga chiqarishni aniq buyurdingizmi?")
 
-success_msg("Great! Continue to the next exercise!")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting!")
 ```
 
 ---
 
-## Variable assignment (3)
+## Özgaruvçiga qiymat özlaş (3)
 
 ```yaml
 type: NormalExercise
@@ -279,19 +279,19 @@ skills:
   - 1
 ```
 
-Every tasty fruit basket needs oranges, so you decide to add six oranges. As a data analyst, your reflex is to immediately create the variable `my_oranges` and assign the value 6 to it. Next, you want to calculate how many pieces of fruit you have in total. Since you have given meaningful names to these values, you can now code this in a clear way: 
+Mazali meva savatiga apelsin ham kerak, şuning uçun siz oltita apelsin qöşişga qaror qildingiz. Maʼlumotlar tahlilçisi sifatida darhol `my_oranges` özgaruvçisini yaratib, unga 6 qiymatini özlaştirasiz. Endi jami neçta mevangiz borligini hisoblamoqçisiz. Bu qiymatlarga maʼnoli nomlar berganingiz uçun kodni aniq tarzda yozişingiz mumkin: 
 
 ```
 my_apples + my_oranges
 ```
 
 `@instructions`
-- Assign to `my_oranges` the value 6.
-- Add the variables `my_apples` and `my_oranges` and have R simply print the result.
-- Assign the result of adding `my_apples` and `my_oranges` to a new variable `my_fruit`.
+- `my_oranges` özgaruvçisiga 6 qiymatini özlaştiring.
+- `my_apples` va `my_oranges` özgaruvçilarini qöşing va R natijani çiqarsin.
+- `my_apples` va `my_oranges` yiğindisini yangi `my_fruit` özgaruvçisiga özlaştiring.
 
 `@hint`
-`my_fruit` is just the sum of `my_apples` and `my_oranges`. You can use the `+` operator to sum the two and `<-` to assign that value to the variable `my_fruit`.
+`my_fruit` – bu `my_apples` va `my_oranges` yiğindisi. Ularni qöşiş uçun `+` operatoridan, qiymatni `my_fruit` özgaruvçisiga özlaş uçun esa `<-` operatoridan foydalaning.
 
 `@pre_exercise_code`
 ```{r}
@@ -326,21 +326,20 @@ my_fruit <- my_apples + my_oranges
 
 `@sct`
 ```{r}
+msg <- "`my_fruit` o‘zgaruvchisini yaratish uchun `my_fruit <- my_apples + my_oranges` dan foydalandingizmi?"
+ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "`my_apples` qiymatini 5 ga tenglaydigan qatorni qoldiring.")
 
-msg <- "Have you used `my_fruit <- my_apples + my_oranges` to create the `my_fruit` variable?"
-ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Keep the line that assigns 5 to `my_apples`.")
+ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "`my_oranges` qiymatini 6 ga tenglaydigan qatorni qoldiring.")
 
-ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Keep the line that assigns 6 to `my_oranges`.")
-
-ex() %>% check_output_expr("my_apples + my_oranges",missing_msg = "Make sure to print out the result of adding `my_apples` and `my_oranges`. The code example in the description already gives away the answer to this instruction!")
+ex() %>% check_output_expr("my_apples + my_oranges",missing_msg = "`my_apples` va `my_oranges` ni qo‘shish natijasini chiqarishni unutmang. Tavsifdagi kod misolida ushbu topshiriqning javobi allaqachon ko‘rsatilgan!")
 
 ex() %>% check_object("my_fruit", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
-success_msg("Nice one! The great advantage of doing calculations with variables is reusability. If you just change `my_apples` to equal 12 instead of 5 and rerun the script, `my_fruit` will automatically update as well. Continue to the next exercise.")
+success_msg("Barakalla! O‘zgaruvchilar bilan hisob-kitob qilishning katta afzalligi — ularni qayta ishlatish mumkin. Agar `my_apples` qiymatini 5 o‘rniga 12 ga o‘zgartirib, skriptni qayta ishga tushirsangiz, `my_fruit` ham avtomatik ravishda yangilanadi. Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Apples and oranges
+## Olma va apelsinlar
 
 ```yaml
 type: NormalExercise
@@ -350,14 +349,14 @@ skills:
   - 1
 ```
 
-Common knowledge tells you not to add apples and oranges. But hey, that is what you just did, no :-)? The `my_apples` and `my_oranges` variables both contained a number in the previous exercise. The `+` operator works with numeric variables in R. If you really tried to add <span translate="no">"apples"</span> and <span translate="no">"oranges"</span>, and assigned a text value to the variable `my_oranges` (see the editor), you would be trying to assign the addition of a numeric and a character variable to the variable `my_fruit`. This is not possible.
+Olma bilan apelsinni qöşib bölmasligini hamma biladi. Ammo siz hozirgina şunday qildingiz, şunday emasmi :-)? Oldingi maşqda `my_apples` va `my_oranges` özgaruvçilarining ikkalasida ham son bor edi. R tilida `+` operatori sonli özgaruvçilar bilan işlaydi. Agar haqiqatdan ham <span translate="no">"apples"</span> va <span translate="no">"oranges"</span> qiymatlarini qöşmoqçi bölib, `my_oranges` özgaruvçisiga matnli qiymat bersangiz (muharrirga qarang), sonli va matnli özgaruvçilar yiğindisini `my_fruit` özgaruvçisiga berişga uringan bölasiz. Buni amalga oşirib bölmaydi.
 
 `@instructions`
-- Submit the answer and read the error message. Make sure to understand why this did not work.
-- Adjust the code so that R knows you have 6 oranges and thus a fruit basket with 11 pieces of fruit.
+- Javobni yuboring va xato xabarini öqing. Nega kod işlamaganini tuşunib oling.
+- Kodni şunday özgartiringki, R sizda 6 ta apelsin va meva savatida jami 11 ta meva borligini bilsin.
 
 `@hint`
-You have to assign the numeric value `6` to the `my_oranges` variable instead of the character value `"six"`. Note how the quotation marks are used to indicate that `"six"` is a character.
+`my_oranges` özgaruvçisiga `"six"` matnli qiymati örniga `6` sonli qiymatini berişingiz kerak. `"six"` matnli qiymat ekanini körsatiş uçun qöştirnoqlardan qanday foydalanilganiga eʼtibor bering.
 
 `@pre_exercise_code`
 ```{r}
@@ -392,28 +391,28 @@ my_fruit
 
 `@sct`
 ```{r}
-ex() %>% check_error(incorrect_msg = "You can do this by setting the `my_oranges` variable to a numeric value, not a string!")
+ex() %>% check_error(incorrect_msg = "`my_oranges` o‘zgaruvchisiga satr emas, son qiymatini berish orqali buni amalga oshirishingiz mumkin!")
 
-ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "Make sure that `my_apples` still contains `5`.")
+ex() %>% check_object("my_apples") %>% check_equal(incorrect_msg = "`my_apples` o‘zgaruvchisida `5` qiymati saqlanib qolganiga ishonch hosil qiling.")
 
-ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "Make sure that `my_oranges` is equal to `6`.")
+ex() %>% check_object("my_oranges") %>% check_equal(incorrect_msg = "`my_oranges` qiymati `6` ga teng ekaniga ishonch hosil qiling.")
 
-ex() %>% check_object("my_fruit") %>% check_equal(incorrect_msg = "The value of `my_fruit` is not correct. It should be 11, the sum of `my_apples` and `my_oranges`.")
+ex() %>% check_object("my_fruit") %>% check_equal(incorrect_msg = "`my_fruit` qiymati noto‘g‘ri. U `my_apples` va `my_oranges` qiymatlari yig‘indisi, ya’ni 11 bo‘lishi kerak.")
 
 ex() %>% check_object("my_fruit")%>% check_or(
-  check_code(.,"my_fruit\\s*<-\\s*my_apples\\s*\\+\\s*my_oranges", missing_msg = "Did you create `my_fruit` as the sum of variables `my_apples` and `my_oranges`?", append=F),
-  check_code(.,"my_fruit\\s*<-\\s*my_oranges\\s*\\+\\s*my_apples", missing_msg = "Did you create `my_fruit` as the sum of variables `my_apples` and `my_oranges`?", append=F)
+  check_code(.,"my_fruit\\s*<-\\s*my_apples\\s*\\+\\s*my_oranges", missing_msg = "`my_fruit` o‘zgaruvchisini `my_apples` va `my_oranges` o‘zgaruvchilari yig‘indisi sifatida yaratdingizmi?", append=F),
+  check_code(.,"my_fruit\\s*<-\\s*my_oranges\\s*\\+\\s*my_apples", missing_msg = "`my_fruit` o‘zgaruvchisini `my_apples` va `my_oranges` o‘zgaruvchilari yig‘indisi sifatida yaratdingizmi?", append=F)
  )
-ex() %>% check_output_expr("my_fruit", missing_msg = "Don't remove the line that prints out `my_fruit`.")
+ex() %>% check_output_expr("my_fruit", missing_msg = "`my_fruit` qiymatini chiqaradigan qatorni olib tashlamang.")
 
 
 
-success_msg("Awesome, keep up the good work! Continue to the next exercise.")
+success_msg("Ajoyib, yaxshi ishlashda davom eting! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Basic data types in R
+## Rʼdagi asosiy maʼlumot turlari
 
 ```yaml
 type: NormalExercise
@@ -423,27 +422,27 @@ skills:
   - 1
 ```
 
-R works with numerous data types. Some of the most basic types to get started are:
+R köplab maʼlumot turlari bilan işlaydi. Boşlaş uçun eng asosiy turlardan baʼzilari:
 
-- Decimal values like `4.5` are called **numerics**.
-- Whole numbers like `4` are called **integers**. Integers are also numerics.
-- Boolean values (`TRUE` or `FALSE`) are called **logical**.
-- Text (or string) values are called **characters**.
+- `4.5` kabi önli qiymatlar **sonli** (numeric) deb ataladi.
+- `4` kabi butun sonlar **butun sonli** (integer) deb ataladi. Butun sonlar ham sonli turga kiradi.
+- Mantiqiy qiymatlar (`TRUE` yoki `FALSE`) **mantiqiy** (logical) deb ataladi.
+- Matnli (yoki satr) qiymatlar **belgili** (character) deb ataladi.
 
-Note how the quotation marks in the editor indicate that `"some text"` is a string.
+Editordagi qöş tirnoqlar `"some text"` satr ekanini bildirişiga eʼtibor bering.
 
 `@instructions`
-Change the value of the:
+Quyidagi özgaruvçilarning qiymatini özgartiring:
 
-- `my_numeric` variable to `42`.
-- `my_character` variable to `"universe"`. Note that the quotation marks indicate that `"universe"` is a character.
-- `my_logical` variable to `FALSE`.
+- `my_numeric` özgaruvçisini `42` ga.
+- `my_character` özgaruvçisini `"universe"` ga. Qöş tirnoqlar `"universe"` belgili qiymat ekanini bildiradi.
+- `my_logical` özgaruvçisini `FALSE` ga.
 
-Note that R is case sensitive!
+Eʼtibor bering, R katta va kiçik harflarni farqlaydi!
 
 `@hint`
-Replace the values in the editor with the values that are provided in the exercise. For example: 
-`my_numeric <- 42` assigns the value 42 to the variable `my_numeric`.
+Editordagi qiymatlarni maşqda berilgan qiymatlar bilan almaştiring. Masalan: 
+`my_numeric <- 42` kodi `my_numeric` özgaruvçisiga 42 qiymatini özlaştradi.
 
 `@pre_exercise_code`
 ```{r}
@@ -476,18 +475,18 @@ my_logical <- FALSE
 
 `@sct`
 ```{r}
-ex() %>% check_object("my_numeric") %>% check_equal(incorrect_msg = "Have you correctly changed the declaration of `my_numeric` so it contains the value 42?")
+ex() %>% check_object("my_numeric") %>% check_equal(incorrect_msg = "`my_numeric` e’lonini 42 qiymatini o‘z ichiga oladigan qilib to‘g‘ri o‘zgartirdingizmi?")
 
-ex() %>% check_object("my_character") %>% check_equal(incorrect_msg = "Have you correctly changed `my_character` to `\"universe\"`? Don't forget the quotes!")
+ex() %>% check_object("my_character") %>% check_equal(incorrect_msg = "`my_character`ni `\"universe\"` qilib to‘g‘ri o‘zgartirdingizmi? Qo‘shtirnoqlarni unutmang!")
 
-ex() %>% check_object("my_logical") %>% check_equal(incorrect_msg = "Have you correctly changed `my_logical` to `FALSE`? All letters of `FALSE` should be capitalized!")
+ex() %>% check_object("my_logical") %>% check_equal(incorrect_msg = "`my_logical`ni `FALSE` qilib to‘g‘ri o‘zgartirdingizmi? `FALSE` dagi barcha harflar bosh harf bilan yozilishi kerak!")
 
-success_msg("Great work! Continue to the next exercise.")
+success_msg("Ajoyib ish! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## What's that data type?
+## Bu qanday maʼlumot turi?
 
 ```yaml
 type: NormalExercise
@@ -497,13 +496,13 @@ skills:
   - 1
 ```
 
-Do you remember that when you added `5 + "six"`, you got an error due to a mismatch in data types? You can avoid such embarrassing situations by checking the data type of a variable beforehand. You can do this with the `class()` function, as the code in the editor shows.
+`5 + "six"` ni qöşganingizda, maʼlumot turlari mos kelmagani uçun xatolik olganingiz esingizdami? Bunday noqulay vaziyatlardan qutiliş uçun özgaruvçi maʼlumot turini oldindan tekşirişingiz mumkin. Buni `class()` funksiyasi yordamida bajarasiz, muharrirdagi kodda körsatilganidek.
 
 `@instructions`
-Complete the code in the editor and also print out the classes of `my_character` and `my_logical`.
+Muharrirdagi kodni töldiring va `my_character` hamda `my_logical` sinflarini ham çiqaring.
 
 `@hint`
-The code that prints the data type of `my_numeric` is already included; do a similar things for `my_character` and `my_logical`.
+`my_numeric` maʼlumot turini çiqaruvçi kod allaqaçon berilgan; `my_character` va `my_logical` uçun ham şunday qiling.
 
 `@pre_exercise_code`
 ```{r}
@@ -546,18 +545,18 @@ class(my_logical)
 
 `@sct`
 ```{r}
-msg <- "Do not change the declaration of the variables!"
+msg <- "O‘zgaruvchilar e’lonini o‘zgartirmang!"
 ex()  %>% check_object("my_numeric", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("my_character", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("my_logical", undefined_msg = msg)  %>%  check_equal(incorrect_msg = msg)
 
-patt <- "Have you included `class(%1$s)` to print out the data type of `%1$s`?"
-ex() %>% check_output_expr("class(my_numeric)",missing_msg = "Do not remove the code that prints out the type of `my_numeric`.")
+patt <- "Ma’lumot turini chiqarish uchun `%1$s` ning `class(%1$s)` sinfini qo‘shdingizmi?"
+ex() %>% check_output_expr("class(my_numeric)",missing_msg = "`my_numeric` ning turini chiqaradigan kodni olib tashlamang.")
 
 ex() %>% check_output_expr("class(my_character)",missing_msg = sprintf(patt, "my_character"))
 
 ex() %>% check_output_expr("class(my_logical)",missing_msg = sprintf(patt, "my_logical"))
-success_msg("Congratulations! This was the last exercise for this chapter. Head over to the next chapter to get immersed in the world of vectors!")
+success_msg("Tabriklaymiz! Bu bobdagi oxirgi mashq edi. Vektorlar olamiga sho‘ng‘ish uchun keyingi bobga o‘ting!")
 ```

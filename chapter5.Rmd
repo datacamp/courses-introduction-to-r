@@ -1,14 +1,14 @@
 ---
-title_meta: Chapter 5
-title: Data frames
+title_meta: 5-bob
+title: Maʼlumotlar jadvallari
 description: >-
-  Most datasets you will be working with will be stored as data frames. By the
-  end of this chapter, you will be able to create a data frame, select
-  interesting parts of a data frame, and order a data frame according to certain
-  variables.
+  Siz işlaydigan maʼlumotlar töplamlarining aksariyati maʼlumotlar jadvallarida
+  saqlanadi. Bu bob söngida maʼlumotlar jadvalini yarata olasiz, uning kerakli
+  qismlarini tanlay olasiz va jadvalni muayyan özgaruvçilar böyiça tartiblay
+  olasiz.
 ---
 
-## What's a data frame?
+## Data frame nima?
 
 ```yaml
 type: NormalExercise
@@ -18,24 +18,24 @@ skills:
   - 1
 ```
 
-You may remember from the chapter about matrices that all the elements that you put in a matrix should be of the same type. Back then, your dataset on Star Wars only contained numeric elements. 
+Matritsalar haqidagi bobdan eslasangiz kerak, matritsaga kiritilgan barça elementlar bir xil turda bölişi kerak. Öşanda Star Wars haqidagi maʼlumotlar töplamingiz faqat sonli elementlardan iborat edi. 
 
-When doing a market research survey, however, you often have questions such as:
+Bozor tadqiqoti uçun sörov ötkazganda esa köpinça quyidagi kabi savollar beriladi:
 
-- 'Are you married?' or 'yes/no' questions (`logical`)
-- 'How old are you?' (`numeric`)
-- 'What is your opinion on this product?' or other 'open-ended' questions (`character`)
+- 'Turmugga çiqqanmisiz yoki uylanganmisiz?' kabi 'ha/yöq' savollari (`logical`)
+- 'Yoşingiz neçada?' (`numeric`)
+- 'Bu mahsulot haqida qanday fikrdasiz?' kabi 'oçiq javobli' savollar (`character`)
 - ...
 
-The output, namely the respondents' answers to the questions formulated above, is a dataset of different data types. You will often find yourself working with datasets that contain different data types instead of only one. 
+Natijada, yaʼni respondentlarning yuqoridagi savollarga javoblaridan turli maʼlumot turlarini öz içiga olgan töplam hosil böladi. Siz köpinça faqat bitta turdagi emas, balki turli maʼlumot turlarini öz içiga olgan töplamlar bilan işlaysiz. 
 
-A data frame has the variables of a dataset as columns and the observations as rows. This will be a familiar concept for those coming from different statistical software packages such as SAS or SPSS.
+Data frameʼda maʼlumotlar töplamining özgaruvçilari ustunlarda, kuzatuvlari esa satrlarda joylaşadi. SAS yoki SPSS kabi boşqa statistik dasturlar bilan işlaganlar uçun bu tuşunça taniş böladi.
 
 `@instructions`
-Submit the answer. The data from the built-in example data frame `mtcars` will be printed to the console.
+Javobni yuboring. Rʼga kiritilgan `mtcars` nomli namunaviy data frame maʼlumotlari konsolga çiqariladi.
 
 `@hint`
-Submit the answer and witness the magic!
+Javobni yuboring va natijani köring!
 
 `@pre_exercise_code`
 ```{r}
@@ -56,14 +56,14 @@ mtcars
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("mtcars", missing_msg = "Do not change anything about the code, Make sure that you output `mtcars`.")
+ex() %>% check_output_expr("mtcars", missing_msg = "Kodda hech narsani o‘zgartirmang, `mtcars` ni chiqarayotganingizga ishonch hosil qiling.")
 
-success_msg("Great! Continue to the next exercise.")
+success_msg("Ajoyib! Keyingi mashqni davom ettiring.")
 ```
 
 ---
 
-## Quick, have a look at your dataset
+## Maʼlumotlar töplamiga tezda nazar taşlang
 
 ```yaml
 type: NormalExercise
@@ -73,19 +73,19 @@ skills:
   - 1
 ```
 
-Wow, that is a lot of cars! 
+Voy, maşinalar juda köp ekan! 
 
-Working with large datasets is not uncommon in data analysis. When you work with (extremely) large datasets and data frames, your first task as a data analyst is to develop a clear understanding of its structure and main elements. Therefore, it is often useful to show only a small part of the entire dataset. 
+Maʼlumotlar tahlilida katta maʼlumotlar töplamlari bilan işlaş odatiy hol. Juda katta maʼlumotlar töplamlari va freymlari bilan işlaganda, tahlilçi sifatidagi birinçi vazifangiz ularning tuzilişi va asosiy elementlarini aniq tuşunib olişdir. Şuning uçun köpinça butun töplamning kiçik bir qisminigina körib çiqiş foydali böladi. 
 
-So how to do this in R? Well, the function `head()` enables you to show the first observations of a data frame. Similarly, the function `tail()` prints out the last observations in your dataset.
+Buni Rʼda qanday bajariş mumkin? `head()` funksiyasi maʼlumotlar freymining dastlabki kuzatuvlarini körsatadi. Xuddi şunday, `tail()` funksiyasi töplamdagi oxirgi kuzatuvlarni çiqaradi.
 
-Both `head()` and `tail()` print a top line called the 'header', which contains the names of the different variables in your dataset.
+`head()` ham, `tail()` ham yuqorida 'sarlavha' deb ataladigan qatorni çiqaradi. Unda maʼlumotlar töplamidagi özgaruvçilar nomlari böladi.
 
 `@instructions`
-Call `head()` on the `mtcars` dataset to have a look at the header and the first observations.
+Sarlavha va dastlabki kuzatuvlarni körib çiqiş uçun `mtcars` maʼlumotlar töplamida `head()` funksiyasini çaqiring.
 
 `@hint`
-`head(mtcars)` will show the first observations of the `mtcars` data frame.
+`head(mtcars)` buyr rés `mtcars` maʼlumotlar freymining dastlabki kuzatuvlarini körsatadi.
 
 `@pre_exercise_code`
 ```{r}
@@ -106,16 +106,17 @@ head(mtcars)
 
 `@sct`
 ```{r}
-ex() %>% check_function("head") %>% check_arg('x') %>% check_equal(incorrect_msg = "Have you correctly passed `mtcars` to the `head()` function?")
+ex() %>% check_function("head") %>% check_arg('x') %>% check_equal(incorrect_msg = "`mtcars` obyektini `head()` funksiyasiga to‘g‘ri uzatdingizmi?")
 
-ex() %>% check_output_expr("head(mtcars)", missing_msg = "Simply print out the result of the `head()` call, no need to assign it to a new variable.")
+ex() %>% check_output_expr("head(mtcars)", missing_msg = "`head()` chaqiruvi natijasini shunchaki chiqaring, uni yangi o‘zgaruvchiga tayinlash shart emas.")
 
-success_msg("Wonderful! So, what do we have in this dataset? For example, `hp` represents the car's horsepower; the Datsun has the lowest horse power of the 6 cars that are displayed. For a full overview of the variables' meaning, type `?mtcars` in the console and read the help page. Continue to the next exercise!");
+success_msg("Ajoyib! Xo‘sh, bu ma’lumotlar to‘plamida nimalar bor? Masalan, `hp` avtomobilning ot kuchini bildiradi; ko‘rsatilgan 6 ta avtomobil orasida Datsun eng kam ot kuchiga ega. O‘zgaruvchilar ma’nosi haqida to‘liq ma’lumot olish uchun konsolda `?mtcars` deb yozing va yordam sahifasini o‘qing. Keyingi mashqqa o‘ting!");
+
 ```
 
 ---
 
-## Have a look at the structure
+## Tuzilmani körib çiqing
 
 ```yaml
 type: NormalExercise
@@ -125,21 +126,21 @@ skills:
   - 1
 ```
 
-Another method that is often used to get a rapid overview of your data is the function `str()`. The function `str()` shows you the structure of your dataset. For a data frame it tells you:
+Maʼlumotlaringiz haqida tezda tasavvur hosil qilişning yana bir keng tarqalgan usuli – `str()` funksiyasidan foydalanif. `str()` funksiyasi maʼlumotlar töplamingiz tuzilmasini körsatadi. Data frame uçun u quyidagilarni körsatadi:
 
-- The total number of observations (e.g. 32 car types)
-- The total number of variables (e.g. 11 car features)
-- A full list of the variables names (e.g. `mpg`, `cyl` ... )
-- The data type of each variable (e.g. `num`)
-- The first observations
+- Kuzatuvlarning umumiy soni (masalan, 32 ta avtomobil turi)
+- Özgaruvçilarning umumiy soni (masalan, avtomobilning 11 ta xususiyati)
+- Özgaruvçi nomlarining töliq röyxati (masalan, `mpg`, `cyl` ... )
+- Har bir özgaruvçinin maʼlumot turi (masalan, `num`)
+- Dastlabki kuzatuvlar
 
-Applying the `str()`] function will often be the first thing that you do when receiving a new dataset or data frame. It is a great way to get more insight in your dataset before diving into the real analysis.
+Yangi maʼlumotlar töplami yoki data frame olganingizda, köpinça birinçi bölib `str()`] funksiyasini qöllaysiz. Bu asosiy tahlilga ötişdan oldin maʼlumotlar töplamingizni yaxşiroq tuşunib olişning ajoyib usuli.
 
 `@instructions`
-Investigate the structure of `mtcars`. Make sure that you see the same numbers, variables and data types as mentioned above.
+`mtcars` tuzilmasini örganing. Yuqorida aytilgan sonlar, özgaruvçilar va maʼlumot turlarini körayotganingizga işonç hosil qiling.
 
 `@hint`
-Use the `str()` function on `mtcars`.
+`mtcars` uçun `str()` funksiyasini qöllang.
 
 `@pre_exercise_code`
 ```{r}
@@ -160,14 +161,14 @@ str(mtcars)
 
 `@sct`
 ```{r}
-ex() %>% check_output_expr("str(mtcars)", missing_msg = "Have you correctly called `str()` on `mtcars`?")
+ex() %>% check_output_expr("str(mtcars)", missing_msg = "`str()` funksiyasini `mtcars` uchun to‘g‘ri chaqirdingizmi?")
 
-success_msg("Nice work! You can find lots of information by viewing the `str()` of a dataset. Continue to the next exercise.")
+success_msg("Ajoyib! Ma’lumotlar to‘plamining `str()` natijasini ko‘rib, ko‘plab ma’lumotlarni topishingiz mumkin. Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Creating a data frame
+## Data frame yaratış
 
 ```yaml
 type: NormalExercise
@@ -177,28 +178,28 @@ skills:
   - 1
 ```
 
-Since using built-in datasets is not even half the fun of creating your own datasets, the rest of this chapter is based on your personally developed dataset. Put your jet pack on because it is time for some space exploration! 
+Tayyor maʼlumotlar töplamlaridan foydalanış öz töplamingizni yaratışçalik qiziqarli emas. Şuning uçun bu bobning qolgan qismida özingiz yaratgan maʼlumotlar töplami bilan işlaysiz. Reaktiv ryukzagingizni taqing, fazoni tadqiq etiş vaqti keldi! 
 
-As a first goal, you want to construct a data frame that describes the main characteristics of eight planets in our solar system. According to your good friend Buzz, the main features of a planet are:
+Dastlab quyOş tizimidagi sakkizta sayyoraning asosiy xususiyatlarini tavsiflovçi data frame yaratasiz. Yaqin döstingiz Buzzʼning aytişiça, sayyoraning asosiy xususiyatlari quyidagilar:
 
-- The type of planet (Terrestrial or Gas Giant).
-- The planet's diameter relative to the diameter of the Earth.
-- The planet's rotation across the sun relative to that of the Earth.
-- If the planet has rings or not (TRUE or FALSE).
+- Sayyora turi (qattiq sirtli yoki gaz giganti).
+- Sayyora diametrining Yer diametriga nisbati.
+- Sayyoraning QuyOş atrofida aylanişining Yernikiga nisbati.
+- Sayyoraning halqalari bor yoki yöqligi (TRUE yoki FALSE).
 
-After doing some high-quality research on [Wikipedia](https://en.wikipedia.org/wiki/Planet), you feel confident enough to create the necessary vectors: `name`, `type`, `diameter`, `rotation` and `rings`; these vectors have already been coded up in the editor. The first element in each of these vectors correspond to the first observation.
+[Wikipedia](https://en.wikipedia.org/wiki/Planet)ʼda yaxşilab izlanib, kerakli vektorlarni yaratdingiz: `name`, `type`, `diameter`, `rotation` va `rings`; bu vektorlarning kodi muharrirda allaqaçon yozilgan. Har bir vektorning birinçi elementi birinçi kuzatuvga mos keladi.
 
-You construct a data frame with the `data.frame()` function. As arguments, you pass the vectors from before: they will become the different columns of your data frame. Because every column has the same length, the vectors you pass should also have the same length. But don't forget that it is possible (and likely) that they contain different types of data.
+Data frame yaratış uçun `data.frame()` funksiyasidan foydalanasiz. Avvalgi vektorlarni argument sifatida uzatasiz: ular data frameʼning alohida ustunlariga aylanadi. Har bir ustun bir xil uzunlikda bölgani uçun uzatiladigan vektorlar ham bir xil uzunlikda bölişi kerak. Biroq ularda turli turdagi maʼlumotlar bölişi mumkinligini (va bu ehtimoli yuqoriligini) unutmang.
 
 `@instructions`
-Use the function `data.frame()` to construct a data frame. Pass the vectors `name`, `type`, `diameter`, `rotation` and `rings` as arguments to `data.frame()`, in this order. Call the resulting data frame `planets_df`.
+Data frame yaratış uçun `data.frame()` funksiyasidan foydalaning. `name`, `type`, `diameter`, `rotation` va `rings` vektorlarini şu tartibda `data.frame()` funksiyasiga argument sifatida uzating. Hosil bölgan data frameʼni `planets_df` deb nomlang.
 
 `@hint`
-Your `data.frame()` call starts as follows:
+Sizning `data.frame()` çaqiruvingiz quyidağiça boşlanadi:
 ```
 data.frame(planets, type, diameter)
 ```
-Can you finish it?
+Uni yakunlay olasizmi?
 
 `@pre_exercise_code`
 ```{r}
@@ -250,7 +251,7 @@ planets_df <- data.frame(name, type, diameter, rotation, rings)
 
 `@sct`
 ```{r}
-msg = "Do not change anything about the definition of the vectors. Only add a `data.frame()` call to create `planets_df`."
+msg = "Vektorlar ta’rifiga hech qanday o‘zgartirish kiritmang. Faqat `planets_df`ni yaratish uchun `data.frame()` chaqiruvini qo‘shing."
 ex() %>% check_object("name", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("type", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
@@ -261,15 +262,14 @@ ex() %>% check_object("rotation", undefined_msg = msg) %>% check_equal(incorrect
 
 ex() %>% check_object("rings", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("planets_df") %>% check_equal(incorrect_msg = "Have you correctly called `data.frame()` to create `planets_df`. Inside `data.frame()`, make sure to pass all vectors in the correct order: `name`, `type`, `diameter`, `rotation` and finally `rings`.")
+ex() %>% check_object("planets_df") %>% check_equal(incorrect_msg = "`planets_df`ni yaratish uchun `data.frame()`ni to‘g‘ri chaqirdingizmi? `data.frame()` ichida barcha vektorlarni to‘g‘ri tartibda uzating: avval `name`, `type`, `diameter`, `rotation` va nihoyat `rings`.")
 
-
-success_msg("Great job! The logical next step, as you know by now, is inspecting the data frame you just created. Head over to the next exercise.");
+success_msg("Ajoyib! Endi, bilganingizdek, keyingi mantiqiy qadam — hozirgina yaratgan ma’lumotlar freymingizni ko‘zdan kechirish. Keyingi mashqqa o‘ting.");
 ```
 
 ---
 
-## Creating a data frame (2)
+## Maʼlumotlar freymini yaratiş (2)
 
 ```yaml
 type: NormalExercise
@@ -279,13 +279,13 @@ skills:
   - 1
 ```
 
-The `planets_df` data frame should have 8 observations and 5 variables. It has been made available in the workspace, so you can directly use it.
+`planets_df` maʼlumotlar freymida 8 ta kuzatuv va 5 ta özgaruvçi bölişi kerak. U iş muhitida mavjud, şuning uçun undan bevosita foydalanishingiz mumkin.
 
 `@instructions`
-Use `str()` to investigate the structure of the new `planets_df` variable.
+Yangi `planets_df` özgaruvçisining tuzilişini `str()` yordamida örganing.
 
 `@hint`
-`planets_df` is already available in your workspace, so `str(planets_df)` will do the trick.
+`planets_df` iş muhitida allaqaçon mavjud, şuning uçun `str(planets_df)` yetarli.
 
 `@pre_exercise_code`
 ```{r}
@@ -321,17 +321,17 @@ str(planets_df)
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame that is already available in the workspace!"
+msg = "Ish joyida allaqachon mavjud bo‘lgan `planets_df` ma’lumotlar ramkasini o‘chirmang yoki ustiga yozmang!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("str(planets_df)", missing_msg = "Have you correctly displayed the structure of `planets_df`? Use `str()` to do this!")
+ex() %>% check_output_expr("str(planets_df)", missing_msg = "`planets_df` tuzilishini to‘g‘ri ko‘rsatdingizmi? Buni amalga oshirish uchun `str()` dan foydalaning!")
 
-success_msg("Awesome! Now that you have a clear understanding of the `planets_df` dataset, it's time to see how you can select elements from it. Learn all about in the next exercises!")
+success_msg("Ajoyib! Endi `planets_df` ma’lumotlar to‘plamini yaxshi tushunib olganingizdan so‘ng, undan elementlarni qanday tanlash mumkinligini ko‘rib chiqamiz. Bu haqda keyingi mashqlarda bilib oling!")
 ```
 
 ---
 
-## Selection of data frame elements
+## Data frame elementlarini tanlaş
 
 ```yaml
 type: NormalExercise
@@ -341,19 +341,19 @@ skills:
   - 1
 ```
 
-Similar to vectors and matrices, you select elements from a data frame with the help of square brackets `[ ]`. By using a comma, you can indicate what to select from the rows and the columns respectively. For example:
+Vektor va matritsalarda bölganidek, data frame elementlarini ham kvadrat qavslar `[ ]` yordamida tanlaysiz. Vergul yordamida qator va ustunlardan nimani tanlaşni körsatishingiz mumkin. Masalan:
 
-- `my_df[1,2]` selects the value at the first row and second column in `my_df`.
-- `my_df[1:3,2:4]` selects rows 1, 2, 3 and columns 2, 3, 4 in `my_df`.
+- `my_df[1,2]` yordamida `my_df` ning birinçi qatori va ikkinçi ustunidagi qiymat tanlanadi.
+- `my_df[1:3,2:4]` yordamida `my_df` ning 1, 2, 3-qatorlari va 2, 3, 4-ustunlari tanlanadi.
 
-Sometimes you want to select all elements of a row or column. For example, `my_df[1, ]` selects all elements of the first row. Let us now apply this technique on `planets_df`!
+Baʼzan qator yoki ustunning barça elementlarini tanlaş kerak böladi. Masalan, `my_df[1, ]` birinçi qatorning barça elementlarini tanlaydi. Endi bu usulni `planets_df` da qöllaymiz!
 
 `@instructions`
-- From `planets_df`, select the diameter of Mercury: this is the value at the first row and the third column. Simply print out the result.
-- From `planets_df`, select all data on Mars (the fourth row). Simply print out the result.
+- `planets_df` dan Merkuriy diametrini tanlang: bu birinçi qator va uçinçi ustundagi qiymat. Natijani ekranga çiqaring.
+- `planets_df` dan Marsga oid barça maʼlumotlarni (törtinçi qator) tanlang. Natijani ekranga çiqaring.
 
 `@hint`
-To select the diameter for Venus (the second row), you would need: `planets_df[2,3]`. What do you need for Mercury then?
+Veneraning diametrini (ikkinçi qator) tanlaş uçun sizga `planets_df[2,3]` kerak böladi. Xöş, Merkuriy uçun niма kerak?
 
 `@pre_exercise_code`
 ```{r}
@@ -400,19 +400,19 @@ planets_df[4, ]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "`planets_df` ma’lumotlar freymni o‘chirmang yoki ustiga yozmang!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("planets_df[1,3]", missing_msg = "Have you correctly selected and printed out the diameter for Mercury? You can use `[1,3]`.")
+ex() %>% check_output_expr("planets_df[1,3]", missing_msg = "Merkuriyning diametrini to‘g‘ri tanlab, chiqarib ko‘rsatdingizmi? `[1,3]` dan foydalanishingiz mumkin.")
 
-ex() %>% check_output_expr("planets_df[4, ]", missing_msg = "Have you correctly selected and printed out all data for Mars? You can use `[4,]`.")
+ex() %>% check_output_expr("planets_df[4, ]", missing_msg = "Marsga oid barcha ma’lumotlarni to‘g‘ri tanlab, chiqarib ko‘rsatdingizmi? `[4,]` dan foydalanishingiz mumkin.")
 
-success_msg("Great! Apart from selecting elements from your data frame by index, you can also use the column names. To learn how, head over to the next exercise.")
+success_msg("Ajoyib! Ma’lumotlar freymingizdan elementlarni indeks bo‘yicha tanlashdan tashqari, ustun nomlaridan ham foydalanishingiz mumkin. Buni o‘rganish uchun keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Selection of data frame elements (2)
+## Data frame elementlarini tanlaş (2)
 
 ```yaml
 type: NormalExercise
@@ -422,25 +422,25 @@ skills:
   - 1
 ```
 
-Instead of using numerics to select elements of a data frame, you can also use the variable names to select columns of a data frame. 
+Data frame elementlarini sonlar yordamida tanlaş örniga, ustunlarni özgaruvçi nomlari yordamida ham tanlaşingiz mumkin. 
 
-Suppose you want to select the first three elements of the `type` column. One way to do this is
+Faraz qiling, siz `type` ustunining birinçi uçta elementini tanlamoqçisiz. Buning bir usuli:
 
 ```
 planets_df[1:3,2]
 ```
 
-A possible disadvantage of this approach is that you have to know (or look up) the column number of `type`, which gets hard if you have a lot of variables. It is often easier to just make use of the variable name:
+Bu usulning kamçiligi şundaki, siz `type` ustunining raqamini bilişingiz yoki qidirib topişingiz kerak. Özgaruvçilar köp bölsa, bu qiyinlaşadi. Köpinqa özgaruvçi nomidan foydalaniş osonroq:
 
 ```
 planets_df[1:3,"type"]
 ```
 
 `@instructions`
-Select and print out the first 5 values in the `"diameter"` column of `planets_df`.
+`planets_df` data frameʼidagi `"diameter"` ustunining birinçi 5 ta qiymatini tanlang va ekranga çiqaring.
 
 `@hint`
-You can select the first five values with `planets_df[1:5, ...]`. Can you fill in the `...` bit to only select the `"diameter"` column?
+Birinçi beşta qiymatni `planets_df[1:5, ...]` yordamida tanlaşingiz mumkin. Faqat `"diameter"` ustunini tanlaş uçun `...` örnini töldira olasizmi?
 
 `@pre_exercise_code`
 ```{r}
@@ -481,17 +481,17 @@ planets_df[1:5, "diameter"]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "`planets_df` ma’lumotlar freymingizni o‘chirmang yoki ustiga yozmang!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("planets_df[1:5, \"diameter\"]", missing_msg = "Have you correctly selected the first five values from the diameter column and printed them out? You can use `[1:5, \"diameter\"]` here.")
+ex() %>% check_output_expr("planets_df[1:5, \"diameter\"]", missing_msg = "diameter ustunidagi dastlabki beshta qiymatni to‘g‘ri tanlab, chiqarib berdingizmi? Bu yerda `[1:5, \"diameter\"]` dan foydalanishingiz mumkin.")
 
-success_msg("Nice! Continue to the next exercise!")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting!")
 ```
 
 ---
 
-## Only planets with rings
+## Faqat halqali sayyoralar
 
 ```yaml
 type: NormalExercise
@@ -501,25 +501,25 @@ skills:
   - 1
 ```
 
-You will often want to select an entire column, namely one specific variable from a data frame. If you want to select all elements of the variable `diameter`, for example, both of these will do the trick:
+Sizga maʼlumotlar jadvalidan köpinça butun bir ustunni, yaʼni muayyan özgaruvçini tanlaş kerak böladi. Masalan, `diameter` özgaruvçisining barça elementlarini tanlaş uçun quyidagi ikki usuldan foydalanishingiz mumkin:
 
 ```
 planets_df[,3]
 planets_df[,"diameter"]
 ```
 
-However, there is a short-cut. If your columns have names, you can use the `$` sign:
+Biroq qisqaroq yöl ham bor. Agar ustunlaringiz nomlangan bölsa, `$` belgisidan foydalanishingiz mumkin:
 
 ```
 planets_df$diameter
 ```
 
 `@instructions`
-- Use the `$` sign to select the `rings` variable from `planets_df`. Store the vector that results as `rings_vector`.
-- Print out `rings_vector` to see if you got it right.
+- `$` belgisi yordamida `planets_df` maʼlumotlar jadvalidan `rings` özgaruvçisini tanlang. Hosil bölgan vektorni `rings_vector` nomi bilan saqlang.
+- Hammasi töğri ekanini tekşiriş uçun `rings_vector` vektorini çiqaring.
 
 `@hint`
-`planets_df$diameter` selects the `diameter` column from `planets_df`; what do you need to select the `rings` column then?
+`planets_df$diameter` ifodasi `planets_df` maʼlumotlar jadvalidan `diameter` ustunini tanlaydi; unda `rings` ustunini tanlaş uçun nima kerak?
 
 `@pre_exercise_code`
 ```{r}
@@ -565,19 +565,19 @@ rings_vector
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "`planets_df` ma’lumotlar freymini o‘chirmang yoki ustidan yozmang!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("rings_vector") %>% check_equal(incorrect_msg = "Have you correctly selected the `rings` variable from `planets_df`? Use `$rings`. Store the result as `rings_vector`.")
+ex() %>% check_object("rings_vector") %>% check_equal(incorrect_msg = "`planets_df`dan `rings` o‘zgaruvchisini to‘g‘ri tanladingizmi? `$rings`dan foydalaning. Natijani `rings_vector` sifatida saqlang.")
 
-ex() %>% check_output_expr("rings_vector", missing_msg = "Don't forget to print out `rings_vector` after you've created it!")
+ex() %>% check_output_expr("rings_vector", missing_msg = "`rings_vector`ni yaratganingizdan keyin uni chiqarishni unutmang!")
 
-success_msg("Great! Continue to the next exercise and discover yet another way of subsetting!")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting va ma’lumotlarni tanlab olishning yana bir usulini kashf eting!")
 ```
 
 ---
 
-## Only planets with rings (2)
+## Faqat halqali sayyoralar (2)
 
 ```yaml
 type: NormalExercise
@@ -587,21 +587,21 @@ skills:
   - 1
 ```
 
-You probably remember from high school that some planets in our solar system have rings and others do not. Unfortunately you can not recall their names. Could R help you out?
+Maktabdan esingizda bölsa kerak, Quyosh tizimidagi ayrim sayyoralarning halqalari bor, boşqalariniki esa yöq. Afsuski, ularning nomlarini eslay olmayapsiz. R sizga yordam bera oladimi?
 
-If you type `rings_vector` in the console, you get:
+Konsolga `rings_vector` deb yozsangiz, quyidagini olasiz:
 
 ```
 [1] FALSE FALSE FALSE FALSE  TRUE  TRUE  TRUE  TRUE
 ```
 
-This means that the first four observations (or planets) do not have a ring (`FALSE`), but the other four do (`TRUE`). However, you do not get a nice overview of the names of these planets, their diameter, etc. Let's try to use `rings_vector` to select the data for the four planets with rings.
+Bu dastlabki törtta kuzatuvda (yoki sayyorada) halqa yöqligini (`FALSE`), qolgan törttasida esa borligini (`TRUE`) bildiradi. Biroq bu sayyoralarning nomlari, diametri va boşqa maʼlumotlarini köra olmaysiz. Keling, halqali törtta sayyora maʼlumotlarini tanlaş uçun `rings_vector` dan foydalanib köraylik.
 
 `@instructions`
-The code in the editor selects the `name` column of all planets that have rings. Adapt the code so that instead of only the `name` column, _all_ columns for planets that have rings are selected.
+Muharrirdagi kod halqasi bor barça sayyoralarning `name` ustunini tanlaydi. Kodni şunday özgartiringki, faqat `name` ustuni emas, balki halqasi bor sayyoralarning _barça_ ustunlari tanlansin.
 
 `@hint`
-Remember that to select _all_ columns, you simply have to leave the columns part inside the `[ ]` empty! This means you'll need `[rings_vector, ]`.
+Esda tuting, _barça_ ustunlarni tanlaş uçun `[ ]` içidagi ustunlar qismini boş qoldiriş kifoya! Yaʼni sizga `[rings_vector, ]` kerak böladi.
 
 `@pre_exercise_code`
 ```{r}
@@ -644,19 +644,19 @@ planets_df[rings_vector, ]
 
 `@sct`
 ```{r}
-msg <- "Do not remove or overwrite `planets_df` or `rings_vector`!"
+msg <- "`planets_df` yoki `rings_vector` obyektlarini o‘chirmang yoki ustidan yozmang!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("rings_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr('planets_df[rings_vector, ]', missing_msg = "Have you correctly adapted the code to select _all_ columns for the planets that have rings? You can use `planets_df[rings_vector, ]`. Make sure to include the comma here, it's crucial!")
+ex() %>% check_output_expr('planets_df[rings_vector, ]', missing_msg = "Halqali sayyoralar uchun _barcha_ ustunlarni tanlash uchun kodni to‘g‘ri moslashtirdingizmi? `planets_df[rings_vector, ]` dan foydalanishingiz mumkin. Bu yerda vergulni qo‘shishni unutmang, u juda muhim!")
 
-success_msg("Wonderful! This is a rather tedious solution. The next exercise will teach you how to do it in a more concise way.")
+success_msg("Ajoyib! Bu ancha zerikarli yechim. Keyingi mashqda buni yanada ixchamroq usulda bajarishni o‘rganasiz.")
 ```
 
 ---
 
-## Only planets with rings but shorter
+## Faqat halqali sayyoralar, qisqaroq usulda
 
 ```yaml
 type: NormalExercise
@@ -666,27 +666,27 @@ skills:
   - 1
 ```
 
-So what exactly did you learn in the previous exercises? You selected a subset from a data frame (`planets_df`) based on whether or not a certain condition was true (rings or no rings), and you managed to pull out all relevant data. Pretty awesome! By now, NASA is probably already flirting with your CV ;-). 
+Xöş, oldingi maşqlarda nimalarni örgandingiz? Siz maʼlumotlar freymidan (`planets_df`) muayyan şart bajarilişi yoki bajarilmasligiga qarab (halqasi bor yoki yöq) bir qismini tanlab oldingiz va kerakli maʼlumotlarning hammasini ajratib oldingiz. Ajoyib! Hozirga kelib, NASA sizning rezyumeyingizga qiziqib qolgan bölsa kerak ;-). 
 
-Now, let us move up one level and use the function `subset()`. You should see the `subset()` function as a short-cut to do exactly the same as what you did in the previous exercises. 
+Endi bir qadam oldinga ötib, `subset()` funksiyasidan foydalanamiz. `subset()` funksiyasi oldingi maşqlarda bajargan işingizni qisqaroq usulda bajarişga yordam beradi. 
 
 ```
 subset(my_df, subset = some_condition)
 ``` 
 
-The first argument of `subset()` specifies the dataset for which you want a subset. By adding the second argument, you give R the necessary information and conditions to select the correct subset. 
+`subset()` funksiyasining birinçi argumenti qaysi maʼlumotlar töplamidan bir qismini tanlaşni körsatadi. Ikkinçi argument orqali esa Rʼga kerakli qismni tanlaş uçun zarur maʼlumot va şartlarni berasiz. 
 
-The code below will give the exact same result as you got in the previous exercise, but this time, you didn't need the `rings_vector`!
+Quyidagi kod oldingi maşqda olgan natijangizni beradi, lekin bu safar sizga `rings_vector` kerak bölmaydi!
 
 ```
 subset(planets_df, subset = rings)
 ```
 
 `@instructions`
-Use `subset()` on `planets_df` to select planets that have a diameter smaller than Earth. Because the `diameter` variable is a relative measure of the planet's diameter w.r.t that of planet Earth, your condition is `diameter < 1`.
+`planets_df` maʼlumotlar freymida `subset()` yordamida diametri Yernikidan kiçik bölgan sayyoralarni tanlang. `diameter` özgaruvçisi sayyora diametrini Yer diametriga nisbatan ifodalaydi, şuning uçun şartingiz `diameter < 1` böladi.
 
 `@hint`
-`subset(planets_df, subset = ...)` almost solves it; can you fill in the `...`?
+`subset(planets_df, subset = ...)` deyarli tayyor; `...` örnini töldira olasizmi?
 
 `@pre_exercise_code`
 ```{r}
@@ -727,22 +727,22 @@ subset(planets_df, subset = diameter < 1)
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "Siz `planets_df` ma’lumotlar freymiga o‘zgartirish kiritmang yoki uni qayta yozmang!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_correct({
-  ex() %>% check_output_expr("subset(planets_df, subset = diameter < 1)", missing_msg = "Have you correctly specified the `subset = ...` part inside `subset()`. The condition in this case is `diameter < 1`. Simply print out the result.")  
+  ex() %>% check_output_expr("subset(planets_df, subset = diameter < 1)", missing_msg = "`subset()` ichidagi `subset = ...` qismini to‘g‘ri ko‘rsatdingizmi? Bu holatda shart `diameter < 1`. Natijani shunchaki chop eting.")  
 
 }, {
-  ex() %>% check_function("subset") %>% check_arg('x') %>% check_equal(incorrect_msg = "The first argument you pass to `subset()` should be `planets_df`.")
+  ex() %>% check_function("subset") %>% check_arg('x') %>% check_equal(incorrect_msg = "`subset()` funksiyasiga uzatayotgan birinchi argument `planets_df` bo‘lishi kerak.")
 
 })
-success_msg("Great! Not only is the `subset()` function more concise, it is probably also more understandable for people who read your code. Continue to the next exercise.");
+success_msg("Ajoyib! `subset()` funksiyasi ixchamroq bo‘lishi bilan birga, kodingizni o‘qiyotganlar uchun tushunarliroq hamdir. Keyingi mashqqa o‘ting.");
 ```
 
 ---
 
-## Sorting
+## Saralaş
 
 ```yaml
 type: NormalExercise
@@ -752,11 +752,11 @@ skills:
   - 1
 ```
 
-Making and creating rankings is one of mankind's favorite affairs. These rankings can be useful (best universities in the world), entertaining (most influential movie stars) or pointless (best 007 look-a-like).
+Reyting tuziş insonlarning sevimli maşğulotlaridan biridir. Bu reytinglar foydali (dunyoning eng yaxşi universitetlari), qiziqarli (eng nufuzli kino yulduzlari) yoki befoyda (007 ga eng öxşaş odam) bölişi mumkin.
 
-In data analysis you can sort your data according to a certain variable in the dataset. In R, this is done with the help of the function `order()`. 
+Maʼlumotlar tahlilida maʼlumotlarni töplamdagi biror özgaruvçi böyiça saralaş mumkin. Rʼda bu `order()` funksiyasi yordamida bajariladi. 
 
-`order()` is a function that gives you the ranked position of each element when it is applied on a variable, such as a vector for example:
+`order()` funksiyasi vektor kabi özgaruvçiga qöllanganda, elementlarning saralangan tartibdagi indekslarini qaytaradi. Masalan:
 
 ```
 a <- c(100, 10, 1000)
@@ -764,9 +764,9 @@ order(a)
 [1] 2 1 3
 ```
 
-10, which is the second element in `a`, is the smallest element, so 2 comes first in the output of `order(a)`. 100, which is the first element in `a` is the second smallest element, so 1 comes second in the output of `order(a)`.
+`a` dagi ikkinçi element 10 eng kiçik qiymat, şuning uçun `order(a)` natijasida 2 birinçi keladi. `a` dagi birinçi element 100 esa kattaligi böyiça ikkinçi örinda, şuning uçun `order(a)` natijasida 1 ikkinçi keladi.
 
-This means we can use the output of `order(a)` to reshuffle `a`:
+Demak, `a` elementlarini qayta tartiblaş uçun `order(a)` natijasidan foydalanamiz:
     
 ```
 a[order(a)]
@@ -774,10 +774,10 @@ a[order(a)]
 ```
 
 `@instructions`
-Experiment with the `order()` function in the console. Submit the answer when you are ready to continue.
+Konsolda `order()` funksiyasini sinab köring. Davom etişga tayyor bölsangiz, javobni yuboring.
 
 `@hint`
-Just play with the `order()` function in the console!
+Konsolda `order()` funksiyasini sinab köring!
 
 `@pre_exercise_code`
 ```{r}
@@ -796,12 +796,12 @@ Just play with the `order()` function in the console!
 
 `@sct`
 ```{r}
-success_msg("Great! Now let's use the `order()` function to sort your data frame!")
+success_msg("Ajoyib! Endi data freymingizni saralash uchun `order()` funksiyasidan foydalanamiz!")
 ```
 
 ---
 
-## Sorting your data frame
+## Maʼlumotlar freymini saralash
 
 ```yaml
 type: NormalExercise
@@ -811,15 +811,15 @@ skills:
   - 1
 ```
 
-Alright, now that you understand the `order()` function, let us do something useful with it. You would like to rearrange your data frame such that it starts with the smallest planet and ends with the largest one. A sort on the `diameter` column.
+Yaxshi, endi `order()` funksiyasini tushunganingizdan keyin, undan amalda foydalanaylik. Maʼlumotlar freymidagi sayyoralarni eng kichigidan eng kattasigacha tartiblamoqchisiz. Buning uchun `diameter` ustuni bo'yicha saralaysiz.
 
 `@instructions`
-- Call `order()` on `planets_df$diameter` (the `diameter` column of `planets_df`). Store the result as `positions`.
-- Now reshuffle `planets_df` with the `positions` vector as row indexes inside square brackets. Keep all columns. Simply print out the result.
+- `planets_df$diameter` (`planets_df` freymining `diameter` ustuni) uchun `order()` funksiyasini chaqiring. Natijani `positions` sifatida saqlang.
+- Endi `planets_df` qatorlarini qayta tartiblash uchun kvadrat qavs ichida `positions` vektoridan qator indekslari sifatida foydalaning. Barcha ustunlarni saqlang. Natijani ekranga chiqaring.
 
 `@hint`
-- Use `order(planets_df$diameter)` to create `positions`.
-- Now, you can use `positions` inside square brackets: `planets_df[...]`; can you fill in the `...`?
+- `positions` yaratish uchun `order(planets_df$diameter)` dan foydalaning.
+- Endi `positions` vektorini kvadrat qavs ichida ishlatishingiz mumkin: `planets_df[...]`; `...` o'rnini to'ldira olasizmi?
 
 `@pre_exercise_code`
 ```{r}
@@ -866,12 +866,12 @@ planets_df[positions, ]
 
 `@sct`
 ```{r}
-msg = "Do not remove or overwrite the `planets_df` data frame!"
+msg = "`planets_df` data freymni olib tashlamang yoki ustidan yozmang!"
 ex() %>% check_object("planets_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("positions") %>% check_equal(incorrect_msg = "Have you correctly calculated the `positions` variable? You can use `order(planets_df$diameter)`.")
+ex() %>% check_object("positions") %>% check_equal(incorrect_msg = "`positions` o‘zgaruvchisini to‘g‘ri hisoblaganingizga ishonch hosil qildingizmi? `order(planets_df$diameter)` funksiyasidan foydalanishingiz mumkin.")
 
-ex() %>% check_output_expr("planets_df[positions,]",missing_msg = "Use `planets_df[positions, ]` to sort `planets_df`; the comma inside the square brackets is crucial!")
+ex() %>% check_output_expr("planets_df[positions,]",missing_msg = "`planets_df`ni saralash uchun `planets_df[positions, ]`dan foydalaning; kvadrat qavslar ichidagi vergul juda muhim!")
 
-success_msg("Wonderful! This exercise concludes the chapter on data frames. Remember that data frames are extremely important in R, you will need them all the time. Another very often used data structure is the list. This will be the subject of the next chapter!")
+success_msg("Ajoyib! Ushbu mashq data freymlar haqidagi bobni yakunlaydi. Data freymlar R tilida juda muhim ekanini yodda tuting — ular sizga doimo kerak bo‘ladi. Yana bir ko‘p ishlatiladigan ma’lumotlar tuzilmasi bu ro‘yxatdir. Keyingi bobda aynan shu mavzuni o‘rganamiz!")
 ```

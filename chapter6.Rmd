@@ -1,13 +1,13 @@
 ---
-title_meta: Chapter 6
-title: Lists
+title_meta: 6-bob
+title: Röyxatlar
 description: >-
-  As opposed to vectors, lists can hold components of different types, just as
-  your to-do lists can contain different categories of tasks. This chapter will
-  teach you how to create, name, and subset these lists.
+  Vektorlardan farqli ravishda, röyxatlar turli xildagi elementlarni saqlaşi
+  mumkin. Xuddi işlar röyxatingizda turli toifadagi vazifalar bölişi kabi. Bu
+  bobda röyxatlarni yaratiş, nomlaş va ularning qismlarini ajratişni örganasiz.
 ---
 
-## Lists, why would you need them?
+## Röyxatlar sizga nima uçun kerak?
 
 ```yaml
 type: NormalExercise
@@ -17,19 +17,19 @@ skills:
   - 1
 ```
 
-Congratulations! At this point in the course you are already familiar with:
+Tabriklaymiz! Kursning şu bosqiçida siz quyidagilar bilan tanişsiz:
 
-- **Vectors** (one dimensional array): can hold numeric, character or logical values. The elements in a vector all have the same data type.
-- **Matrices** (two dimensional array): can hold numeric, character or logical values. The elements in a matrix all have the same data type.
-- **Data frames** (two-dimensional objects): can hold numeric, character or logical values. Within a column all elements have the same data type, but different columns can be of different data type.
+- **Vektorlar** (bir ölçamli massiv): sonli, matnli yoki mantiqiy qiymatlarni saqlay oladi. Vektordagi barça elementlar bir xil maʼlumot turiga ega.
+- **Matritsalar** (ikki ölçamli massiv): sonli, matnli yoki mantiqiy qiymatlarni saqlay oladi. Matritsadagi barça elementlar bir xil maʼlumot turiga ega.
+- **Maʼlumotlar jadvallari** (ikki ölçamli obyektlar): sonli, matnli yoki mantiqiy qiymatlarni saqlay oladi. Har bir ustundagi elementlar bir xil maʼlumot turiga ega, lekin turli ustunlarning maʼlumot turlari farq qilişi mumkin.
 
-Pretty sweet for an R newbie, right? ;-)
+Rʼni endi örganayotganingiz uçun bu yaxşi natija, şunday emasmi? ;-)
 
 `@instructions`
-Submit the answer to start learning everything about lists!
+Röyxatlar haqida örgenişni boşlaş uçun javobni yuboring!
 
 `@hint`
-Just submit the answer!
+Javobni yuboring, xolos!
 
 `@pre_exercise_code`
 ```{r}
@@ -48,12 +48,12 @@ Just submit the answer!
 
 `@sct`
 ```{r}
-success_msg("Ready, set, go! Continue to the next exercise.")
+success_msg("Tayyor, boshlang! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Lists, why would you need them? (2)
+## Röyxatlar nima uçun kerak? (2)
 
 ```yaml
 type: NormalExercise
@@ -63,17 +63,17 @@ skills:
   - 1
 ```
 
-A **list** in R is similar to your to-do list at work or school: the different items on that list most likely differ in length, characteristic, and type of activity that has to be done. 
+R tilidagi **röyxat** iş yoki öqişdagi vazifalar röyxatiga öxşaydi: undagi vazifalar davomiyligi, xususiyati va turi jihatidan farq qilişi mumkin. 
 
-A list in R allows you to gather a variety of objects under one name (that is, the name of the list) in an ordered way. These objects can be matrices, vectors, data frames, even other lists, etc. It is not even required that these objects are related to each other in any way.
+R tilidagi röyxat turli obyektlarni bitta nom, yaʼni röyxat nomi ostida tartib bilan jamlaş imkonini beradi. Bu obyektlar matritsalar, vektorlar, maʼlumotlar jadvallari, hatto boşqa röyxatlar va hokazolar bölişi mumkin. Ular özaro boğliq bölişi ham şart emas.
 
-You could say that a list is some kind super data type: you can store practically any piece of information in it!
+Röyxatni öziga xos universal maʼlumot turi deyiş mumkin: unda deyarli har qanday maʼlumotni saqlaş mumkin!
 
 `@instructions`
-Just submit the answer to start the first exercise on lists.
+Röyxatlar böyiça birinçi maşqni boşlaş uçun javobni yuboring.
 
 `@hint`
-Submit the answer to start the first exercise on lists.
+Röyxatlar böyiça birinçi maşqni boşlaş uçun javobni yuboring.
 
 `@pre_exercise_code`
 ```{r}
@@ -92,12 +92,13 @@ Submit the answer to start the first exercise on lists.
 
 `@sct`
 ```{r}
-success_msg("Cool. Let's get our hands dirty!")
+success_msg("Ajoyib. Keling, ishga kirishamiz!")
+
 ```
 
 ---
 
-## Creating a list
+## Röyxat yaratiş
 
 ```yaml
 type: NormalExercise
@@ -107,19 +108,19 @@ skills:
   - 1
 ```
 
-Let us create our first list! To construct a list you use the function `list()`: 
+Keling, birinçi röyxatimizni yaratamiz! Röyxat yaratiş uçun `list()` funksiyasidan foydalanasiz: 
 
 ```
 my_list <- list(comp1, comp2 ...)
 ```
 
-The arguments to the list function are the list components. Remember, these components can be matrices, vectors, other lists, ...
+List funksiyasining argumentlari röyxat elementlaridir. Esda tuting, bu elementlar matritsa, vektor, boşqa röyxatlar va hokazo bölişi mumkin.
 
 `@instructions`
-Construct a list, named `my_list`, that contains the variables `my_vector`, `my_matrix` and `my_df` as list components.
+`my_vector`, `my_matrix` va `my_df` özgaruvçilarini element sifatida öz içiga olgan `my_list` nomli röyxat yarating.
 
 `@hint`
-Use the `list()` function with `my_vector`, `my_matrix` and `my_df` as arguments separated by a comma.
+`list()` funksiyasida `my_vector`, `my_matrix` va `my_df` övçilaridan vergul bilan ajratilgan argumentlar sifatida foydalaning.
 
 `@pre_exercise_code`
 ```{r}
@@ -158,7 +159,7 @@ my_list <- list(my_vector, my_matrix, my_df)
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definition of the variables `my_vector`, `my_matrix` or `my_df`!"
+msg = "O‘zgaruvchilar `my_vector`, `my_matrix` yoki `my_df` ta’rifini o‘chirmang yoki o‘zgartirmang!"
 ex() %>% check_object("my_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_matrix", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
@@ -167,12 +168,12 @@ ex() %>% check_object("my_df", undefined_msg = msg) %>% check_equal(incorrect_ms
 
 ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "It looks like `my_list` does not contain the correct elements. Make sure to pass the variables `my_vector`, `my_matrix` and `my_df` to the `list()` function, separated by commas, in this order.")
 
-success_msg("Wonderful! Head over to the next exercise.")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Creating a named list
+## Nomlangan röyxat yaratiş
 
 ```yaml
 type: NormalExercise
@@ -182,16 +183,16 @@ skills:
   - 1
 ```
 
-Well done, you're on a roll!
+Barakalla, yahşi davom etyapsiz!
 
-Just like on your to-do list, you want to avoid not knowing or remembering what the components of your list stand for. That is why you should give names to them: 
+Vazifalar röyxatidagi kabi, röyxatingizdagi elementlar nimani bildirişini bilmay yoki eslay olmay qolişni istamaysiz. Şuning uçun ularga nom berişingiz kerak: 
 
 ```
 my_list <- list(name1 = your_comp1, 
                 name2 = your_comp2)
 ``` 
 
-This creates a list with components that are named `name1`, `name2`, and so on. If you want to name your lists after you've created them, you can use the `names()` function as you did with vectors. The following commands are fully equivalent to the assignment above:
+Bu kod elementlari `name1`, `name2` va hokazo deb nomlangan röyxat yaratadi. Röyxatlarni yaratgandan keyin ularga nom bermoqçi bölsangiz, vektorlarda bölganidek, `names()` funksiyasidan foydalanishingiz mumkin. Quyidagi buyruqlar yuqoridagi özlaştirişga töliq tengdir:
 
 ```
 my_list <- list(your_comp1, your_comp2)
@@ -199,15 +200,15 @@ names(my_list) <- c("name1", "name2")
 ```
 
 `@instructions`
-- Change the code of the previous exercise (see editor) by adding names to the components. Use for `my_vector` the name `vec`, for `my_matrix` the name `mat` and for `my_df` the name `df`. 
-- Print out `my_list` so you can inspect the output.
+- Oldingi maşq kodiga (muharrirga qarang) element nomlarini qöşib, uni özgartiring. `my_vector` uçun `vec`, `my_matrix` uçun `mat` va `my_df` uçun `df` nomidan foydalaning. 
+- Natijani körib çiqiş uçun `my_list` ni çap eting.
 
 `@hint`
-The first method of assigning names to your list components is the easiest. It starts like this: 
+Röyxat elementlariga nom berişning birinçi usuli eng osoni. U şunday boşlanadi: 
 ```
 my_list <- list(vec = my_vector)
 ```
-Add the other two components in a similar fashion.
+Qolgan ikkita elementni ham şunga öxşaş tarzda qöşing.
 
 `@pre_exercise_code`
 ```{r}
@@ -251,25 +252,25 @@ my_list
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definiton of the variables `my_vector`, `my_matrix` or `my_df`!"
+msg = "O‘zgaruvchilar `my_vector`, `my_matrix` yoki `my_df` ta’rifini o‘chirmang yoki o‘zgartirmang!"
 ex() %>% check_object("my_vector", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_matrix", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
 ex() %>% check_object("my_df", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "It looks like `my_list` does not contain the correct elements.")
+ex() %>% check_object("my_list") %>% check_equal(incorrect_msg = "`my_list` to‘g‘ri elementlarni o‘z ichiga olmaganga o‘xshaydi.")
 
-ex() %>% check_object("my_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "It looks like `my_list` does not contain the correct naming for the components. Make sure you use the names `vec`, `mat` and `df`, respectively. Check out the hint if you're struggling.")
+ex() %>% check_object("my_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "`my_list` tarkibiy qismlari uchun to‘g‘ri nomlardan foydalanilmaganga o‘xshaydi. Mos ravishda `vec`, `mat` va `df` nomlaridan foydalaning. Qiynalayotgan bo‘lsangiz, maslahatni ko‘rib chiqing.")
 
-ex() %>% check_output_expr("my_list", missing_msg = "Don't forget to print `my_list` to the console! Simply add `my_list` on a new line in the editor.")
+ex() %>% check_output_expr("my_list", missing_msg = "`my_list`ni konsolga chiqarishni unutmang! Tahrirlovchida yangi qatorga `my_list` deb yozsangiz kifoya.")
 
-success_msg("Great! Not only do you know how to construct lists now, you can also name them; a skill that will prove most useful in practice. Continue to the next exercise.")
+success_msg("Ajoyib! Endi siz ro‘yxatlarni tuzishni bilish bilan birga, ularga nom ham bera olasiz; bu ko‘nikma amaliyotda juda qo‘l keladi. Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Creating a named list (2)
+## Nomlangan röyxat yaratiş (2)
 
 ```yaml
 type: NormalExercise
@@ -279,21 +280,21 @@ skills:
   - 1
 ```
 
-Being a huge movie fan (remember your job at LucasFilms), you decide to start storing information on good movies with the help of lists. 
+Siz kinoning katta muxlisi sifatida (LucasFilmsʼdagi işingizni eslang) yaxşi filmlar haqidagi maʼlumotlarni röyxatlarda saqlaşga qaror qildingiz. 
 
-Start by creating a list for the movie "The Shining". We have already created the variables `mov`, `act` and `rev` in your R workspace. Feel free to check them out in the console.
+Avval "The Shining" filmi uçun röyxat yarating. R iş muhitida `mov`, `act` va `rev` özgaruvçilari allaqaçon yaratilgan. Ularni konsolda körib çiqişingiz mumkin.
 
 `@instructions`
-Complete the code in the editor to create `shining_list`; it contains three elements:
+`shining_list` röyxatini yaratiş uçun muharrirdagi kodni töldiring; u üçta elementdan iborat:
 
-- `moviename`: a character string with the movie title (stored in `mov`)
-- `actors`: a vector with the main actors' names (stored in `act`)
-- `reviews`: a data frame that contains some reviews (stored in `rev`)
+- `moviename`: film nomi yozilgan belgilar satri (`mov` da saqlangan)
+- `actors`: boş aktyorlar ismlari yozilgan vektor (`act` da saqlangan)
+- `reviews`: bir neçta taqrizni öz içiga olgan data frame (`rev` da saqlangan)
 
-Do not forget to name the list components accordingly (names are `moviename`, `actors` and `reviews`).
+Röyxat komponentlariga tegişli nomlarni berişni unutmang (nomlar: `moviename`, `actors` va `reviews`).
 
 `@hint`
-`shining_list <- list(moviename = mov)` is only part of the solution; it's your job to also add `act` and `rev` to the list, with the appropriate names.
+`shining_list <- list(moviename = mov)` yeçimning bir qismi, xolos; röyxatga `act` va `rev` qiymatlarini ham tegişli nomlar bilan qöşing.
 
 `@pre_exercise_code`
 ```{r}
@@ -324,23 +325,23 @@ shining_list <- list(moviename = mov, actors = act, reviews = rev)
 
 `@sct`
 ```{r}
-msg = "Do not remove or change the definition of the pre-set variables!"
+msg = "Oldindan belgilangan o‘zgaruvchilar ta’rifini o‘chirmang yoki o‘zgartirmang!"
 ex()  %>% check_object("mov", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("rev", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
 ex()  %>% check_object("act", undefined_msg = msg)  %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_object("shining_list") %>% check_equal(incorrect_msg = "It looks like `shining_list` does not contain the correct elements: the first element should be `mov`, the second element `act`, and the third `rev`.")
+ex() %>% check_object("shining_list") %>% check_equal(incorrect_msg = "`shining_list` to‘g‘ri elementlarni o‘z ichiga olmaganga o‘xshaydi: birinchi element `mov`, ikkinchi element `act`, uchinchi element esa `rev` bo‘lishi kerak.")
 
-ex() %>% check_object("shining_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "It looks like `shining_list` does not contain the correct naming for the components: name the first element `moviename`, the second element `actors`, and the third element `reviews`.")
+ex() %>% check_object("shining_list") %>% check_equal(eq_condition = "equal",incorrect_msg = "`shining_list` tarkibiy qismlar uchun to‘g‘ri nomlarni o‘z ichiga olmaganga o‘xshaydi: birinchi elementga `moviename`, ikkinchi elementga `actors`, uchinchi elementga esa `reviews` deb nom bering.")
 
-success_msg("Wonderful! You now know how to construct and name lists. As in the previous chapters, let's look at how to select elements for lists. Head over to the next exercise.")
+success_msg("Ajoyib! Endi ro‘yxatlarni tuzish va ularga nom berishni bilasiz. Oldingi boblarda bo‘lgani kabi, endi ro‘yxat elementlarini qanday tanlashni ko‘rib chiqamiz. Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Selecting elements from a list
+## Röyxatdan elementlarni tanlaş
 
 ```yaml
 type: NormalExercise
@@ -350,32 +351,32 @@ skills:
   - 1
 ```
 
-Your list will often be built out of numerous elements and components. Therefore, getting a single element, multiple elements, or a component out of it is not always straightforward. 
+Röyxatingiz köpinça köplab element va komponentlardan iborat böladi. Şu sababli undan bitta element, bir neçta element yoki komponentni ajratib oliş har doim ham oson emas. 
 
-One way to select a component is using the numbered position of that component. For example, to "grab" the first component of `shining_list` you type 
+Komponentni tanlaşning bir usuli uning tartib raqamidan foydalanişdir. Masalan, `shining_list` röyxatining birinçi komponentini oliş uçun quyidagini yozing: 
 
 ```
 shining_list[[1]]
 ```
 
-A quick way to check this out is typing it in the console. Important to remember: to select elements from vectors, you use single square brackets: `[ ]`. Don't mix them up!
+Buni tezda tekşiriş uçun ifodani konsolga kiriting. Muhim eslatma: vektordan elementlarni tanlaşda bitta juft kvadrat qavsdan foydalanasiz: `[ ]`. Ularni adaştirmang!
 
-You can also refer to the names of the components, with `[[ ]]` or with the `$` sign. Both will select the data frame representing the reviews: 
+Komponent nomidan ham `[[ ]]` yoki `$` belgisi bilan foydalanişingiz mumkin. Ikkala usul ham taqrizlarni ifodalovçi maʼlumotlar kadrini tanlaydi: 
 
 ```
 shining_list[["reviews"]]
 shining_list$reviews
 ``` 
 
-Besides selecting components, you often need to select specific elements out of these components. For example, with `shining_list[[2]][1]` you select from the second component, `actors` (`shining_list[[2]]`), the first element (`[1]`). When you type this in the console, you will see the answer is Jack Nicholson.
+Komponentlarni tanlaşdan taşqari, köpinça ularning muayyan elementlarini ham tanlaşga töğri keladi. Masalan, `shining_list[[2]][1]` yordamida ikkinçi komponent `actors` (`shining_list[[2]]`) i -ning birinçi elementi (`[1]`) tanlanadi. Buni konsolga kiritsangiz, javob Jack Nicholson ekanini körasiz.
 
 `@instructions`
-- Select from `shining_list` the vector representing the actors. Simply print out this vector.
-- Select from `shining_list` the second element in the vector representing the actors. Do a printout like before.
+- `shining_list` röyxatidan aktyorlar vektorini tanlang. Bu vektorni ekranga chiqaring.
+- `shining_list` röyxatidagi aktyorlar vektorining ikkinçi elementini tanlang. Uni avvalgidek ekranga chiqaring.
 
 `@hint`
-- To select the vector representing the actors, you can use `$actors`.
-- To select the third element in the vector representing the actors, you use `shining_list$actors[3]`. What needs to change to select the second element?
+- Aktyorlar vektorini tanlaş uçun `$actors` ifodasidan foydalanişingiz mumkin.
+- Aktyorlar vektorining uçinçi elementini tanlaş uçun `shining_list$actors[3]` ifodasidan foydalanasiz. Ikkinçi elementni tanlaş uçun nimani özgartiriş kerak?
 
 `@pre_exercise_code`
 ```{r}
@@ -405,19 +406,19 @@ shining_list$actors[2]
 
 `@sct`
 ```{r}
-msg <- "Do not remove or change the definition of `shining_list`, which is pre-loaded in the workspace!"
+msg <- "`shining_list` ro‘yxatining ish maydonida oldindan yuklangan ta’rifini o‘chirmang yoki o‘zgartirmang!"
 ex() %>% check_object("shining_list", undefined_msg = msg) %>% check_equal(incorrect_msg = msg)
 
-ex() %>% check_output_expr("shining_list$actors", missing_msg = "Have you correctly selected and printed out the vector representing actors? You can use `shining_list$actors`, for example.")
+ex() %>% check_output_expr("shining_list$actors", missing_msg = "Aktyorlarni ifodalovchi vektorni to‘g‘ri tanlab, chop etdingizmi? Masalan, `shining_list$actors` dan foydalanishingiz mumkin.")
 
-ex() %>% check_output_expr("shining_list$actors[2]", missing_msg = "To select the second actor from the vector representing actors, you should chain your selections: `shining_list$actors` represents the actors, so you can add a `[2]` to select the second element.")
+ex() %>% check_output_expr("shining_list$actors[2]", missing_msg = "Aktyorlar vektoridan ikkinchi aktyorni tanlash uchun tanlovlaringizni zanjir shaklida qo‘llang: `shining_list$actors` aktyorlarni ifodalaydi, shuning uchun ikkinchi elementni tanlash uchun unga `[2]` qo‘shishingiz mumkin.")
 
-success_msg("Great! Selecting elements from lists is rather easy isn't it? Continue to the next exercise.")
+success_msg("Ajoyib! Ro‘yxatlardan elementlarni tanlash ancha oson, shunday emasmi? Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Creating a new list for another movie
+## Boşqa film uçun yangi röyxat yaratiş
 
 ```yaml
 type: NormalExercise
@@ -425,9 +426,9 @@ key: ce10c83e5b
 xp: 100
 ```
 
-You found reviews of another, more recent, Jack Nicholson movie: The Departed!
+Siz Jack Nicholsonʼning yana bir, yanada yangi filmi uçun taqrizlarni topdingiz: The Departed!
 
-| Scores | Comments               |
+| Baholar | Izohlar               |
 |--------|------------------------|
 | 4.6    | <span translate="no">I would watch it again</span> |
 | 5      | <span translate="no">Amazing!</span>               |
@@ -435,20 +436,20 @@ You found reviews of another, more recent, Jack Nicholson movie: The Departed!
 | 5      | <span translate="no">One of the best movies</span> |
 | 4.2    | <span translate="no">Fascinating plot</span>       |
 
-It would be useful to collect together all the pieces of information about the movie, like the title, actors, and reviews into a single variable. Since these pieces of data are different shapes, it is natural to combine them in a list variable.
+Film haqidagi nomi, aktyorlari va taqrizlari kabi barça maʼlumotlarni bitta özgaruvçida jamlaş foydali böladi. Bu maʼlumotlar turli şaklda bölganligi uçun ularni röyxat özgaruvçisida birlaştiriş qulay.
 
-`movie_title`, containing the title of the movie, and `movie_actors`, containing the names of some of the actors in the movie, are available in your workspace.
+Iş muhitida film nomini öz içiga olgan `movie_title` va filmdagi ayrim aktyorlar ismlarini öz içiga olgan `movie_actors` mavjud.
 
 `@instructions`
-- Create two vectors, called `scores` and `comments`, that contain the information from the reviews shown in the table.
-- Find the average of the `scores` vector and save it as `avg_review`. 
-- Combine the `scores` and `comments` vectors into a data frame called `reviews_df`. 
-- Create a list, called `departed_list`, that contains the `movie_title`, `movie_actors`, reviews data frame as `reviews_df`, and the average review score as `avg_review`, and print it out.
+- Jadvalda körsatilgan taqriz maʼlumotlarini öz içiga olgan `scores` va `comments` nomli ikkita vektor yarating.
+- `scores` vektorining örtaça qiymatini toping va uni `avg_review` nomi bilan saqlang. 
+- `scores` va `comments` vektorlarini `reviews_df` nomli maʼlumotlar jadvaliga birlaştiring. 
+- `movie_title`, `movie_actors`, taqrizlar jadvali `reviews_df` va örtaça baho `avg_review`ʼni öz içiga olgan `departed_list` nomli röyxat yarating va uni ekranga çiqaring.
 
 `@hint`
-- You'll use the `c()` function to create the vectors. 
-- To find the average of a vector, pass the name of the vector to the `mean()` function. 
-- Use the `data.frame()` function to create the `reviews_df` data frame.
+- Vektorlarni yaratiş uçun `c()` funksiyasidan foydalaning. 
+- Vektorning örtaça qiymatini topiş uçun uning nomini `mean()` funksiyasiga uzating. 
+- `reviews_df` maʼlumotlar jadvalini yaratiş uçun `data.frame()` funksiyasidan foydalaning.
 
 `@pre_exercise_code`
 ```{r}
@@ -492,25 +493,25 @@ departed_list
 
 `@sct`
 ```{r}
-msg <- "Do not change or remove the preloaded objects."
+msg <- "Oldindan yuklangan obyektlarni o‘zgartirmang yoki olib tashlamang."
 
 ex() %>% check_object("movie_title") %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
 ex() %>% check_object("movie_actors")  %>% check_equal(eq_condition = "equal", incorrect_msg = msg)
-ex() %>% check_object("scores") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `scores` vector correctly?")
-ex() %>% check_object("comments") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `comments` vector correctly?")
+ex() %>% check_object("scores") %>% check_equal(eq_condition = "equal", incorrect_msg = "`scores` vektorini to‘g‘ri yaratdingizmi?")
+ex() %>% check_object("comments") %>% check_equal(eq_condition = "equal", incorrect_msg = "`comments` vektorini to‘g‘ri yaratdingizmi?")
 ex() %>% check_correct(
-  check_object(.,"avg_review") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create the `avg_review` object correctly?"),
+  check_object(.,"avg_review") %>% check_equal(eq_condition = "equal", incorrect_msg = "`avg_review` obyektini to‘g‘ri yaratdingizmi?"),
   check_function(.,"mean") %>% check_arg("x") %>% check_equal()
 )
 ex() %>% check_correct(
-  check_object(.,"reviews_df") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create `reviews_df` correctly?"),
+  check_object(.,"reviews_df") %>% check_equal(eq_condition = "equal", incorrect_msg = "`reviews_df` obyektini to‘g‘ri yaratdingizmi?"),
   check_function(.,"data.frame") %>% {
     check_arg(.,"..1") %>% check_equal()
     check_arg(.,"..2") %>% check_equal()
   }
 )
 ex() %>% check_correct(
-  check_object(.,"departed_list") %>% check_equal(eq_condition = "equal", incorrect_msg = "Did you create `departed_list` correctly?"),
+  check_object(.,"departed_list") %>% check_equal(eq_condition = "equal", incorrect_msg = "`departed_list` obyektini to‘g‘ri yaratdingizmi?"),
   check_function(.,"list") %>% {
     check_arg(.,"..1") %>% check_equal()
     check_arg(.,"..2") %>% check_equal()
@@ -518,7 +519,7 @@ ex() %>% check_correct(
     check_arg(.,"..4") %>% check_equal()
   }
 )
-ex() %>% check_output_expr("departed_list", missing_msg = "Did you print the `departed_list`?")
+ex() %>% check_output_expr("departed_list", missing_msg = "`departed_list` obyektini chop etdingizmi?")
 
-success_msg("Good work! You successfully created another list of movie information, and combined different components into a single list. Congratulations on finishing the course!")
+success_msg("Yaxshi ishladingiz! Film haqidagi ma’lumotlardan yana bir ro‘yxat yaratdingiz va turli qismlarni bitta ro‘yxatga birlashtirdingiz. Kursni tugatganingiz bilan tabriklaymiz!")
 ```
